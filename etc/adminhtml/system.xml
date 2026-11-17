@@ -1,0 +1,700 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="nebula" translate="label" sortOrder="900">
+            <label>Nebula</label>
+        </tab>
+        <section id="web">
+            <group id="default">
+                <field id="cms_no_route" translate="comment">
+                    <comment>Shown for every missing URL, with a 404 status and noindex. Free has no CMS translation: make one page per language and set each store view to its own page (Store View scope).</comment>
+                </field>
+            </group>
+        </section>
+        <section id="nebula_nft" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Nebula Frontend Theme (NFT)</label>
+            <!-- Attach to our own declared tab. Referencing an optional package's tab
+                 (e.g. qoliber_nebula) fatals the whole admin System Config page when that
+                 package is absent: Structure::getTabs() synthesises a tab with no id and
+                 Iterator::setElements() reads $lastElement['id']. NFT must configure
+                 standalone (see AGENTS.md: render/configure without optional Qoliber packages). -->
+            <tab>nebula</tab>
+            <resource>Nebula_NftCore::config</resource>
+            <group id="skin" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Skin</label>
+                <comment>A skin re-themes the whole storefront store-scoped with no rebuild: it applies design-token overrides (colours, radii, shadows), component-variant defaults, and feature flags. Skins are discovered from the theme's Magento_Theme/templates/skins/*.json manifests. An explicit brand colour or component choice below still overrides the skin. To reorder the groups, re-declare their sortOrder in your own module's system.xml, sequenced after Nebula_NftCore and Nebula_NftPro.</comment>
+                <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Active Skin</label>
+                    <comment>Choose a skin, or "Shipped default" to follow whichever skin this release ships as the default. For the bare token contract with no overrides, pick the Default skin.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\Skin</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+            </group>
+            <group id="announcement_bar" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Announcement Bar</label>
+                <comment><![CDATA[The bar above the header. Its messages come from <b>Siteation &gt; Store Usps &gt; Header Usps</b>; a message may hold a link, for example <code>&lt;a href="/delivery"&gt;Free delivery&lt;/a&gt;</code>.]]></comment>
+                <field id="alignment" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Alignment</label>
+                    <comment>Left and right swap in right-to-left languages. With the first message left and the rest right, a phone shows only the first message.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\BarAlignment</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+            </group>
+            <group id="appearance" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Appearance</label>
+                <field id="primary_color" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Primary Brand Color</label>
+                    <comment>CSS colour for the primary brand (e.g. #1d4ed8 or oklch(46% 0.2 265)). Hover/active tints and the readable text colour on top are derived automatically. Leave blank to use the theme default.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                </field>
+                <field id="secondary_color" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Secondary Brand Color</label>
+                    <comment>Optional. CSS colour for secondary accents. Leave blank for the theme default.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                </field>
+                <field id="tertiary_color" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Tertiary Brand Color</label>
+                    <comment>Optional. CSS colour for tertiary accents. Leave blank for the theme default.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                </field>
+                <field id="background_color" translate="label comment" type="text" sortOrder="32" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Body Background Color</label>
+                    <comment>Optional. CSS colour for the page background (e.g. #f7f7f0 or light-dark(#f7f7f0, #0b0f19)). Dark mode fallback is derived automatically if a single color is entered. Leave blank for theme default.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                </field>
+                <field id="surface_color" translate="label comment" type="text" sortOrder="34" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Surface Color</label>
+                    <comment>Optional. CSS colour for elevated surfaces/cards (e.g. #ffffff or light-dark(#ffffff, #111827)). Dark mode fallback is derived automatically if a single color is entered. Leave blank for theme default.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                </field>
+                <field id="header_background" translate="label comment" type="select" sortOrder="36" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Header Background</label>
+                    <comment>Select whether the header matches the body background or uses elevated surface styling.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderFooterBg</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_background" translate="label comment" type="select" sortOrder="38" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Background</label>
+                    <comment>Select whether the footer matches the body background or uses elevated surface styling.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderFooterBg</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_wordmark" translate="label comment" type="text" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Wordmark</label>
+                    <comment>Optional. A short line (for example your slogan) set in large display type across the footer, above the copyright row. Leave empty to show nothing.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_tagline" translate="label comment" type="text" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Tagline</label>
+                    <comment>A short line under the logo in the Columns and Minimal footers. Use | to start a new line. Leave empty to show "A modern storefront.".</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_centre_text" translate="label comment" type="text" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Centre Text</label>
+                    <comment>Optional. A short line shown in the middle of the copyright row. Leave empty to show nothing.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_back_to_top" translate="label comment" type="select" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Back to Top Link</label>
+                    <comment>Ends the copyright row with a link back to the top of the page.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="dark_mode_default" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Color Mode</label>
+                    <comment>Light, Dark, or Auto (follow the visitor's operating-system preference). Visitors can override with the toggle if it is enabled.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\DarkMode</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="dark_mode_toggle" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Light/Dark Toggle</label>
+                    <comment>Show a light/dark toggle in the header so visitors can switch and have their choice remembered.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+            </group>
+            <group id="components" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Components</label>
+                <field id="header_variant" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Header</label>
+                    <comment>Which header design renders site-wide. Left on the skin default, the active skin chooses.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderVariant</source_model>
+                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\HeaderVariantPicker</frontend_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="header_search_inline" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Inline Header Search</label>
+                    <comment>Centered header only. From 1024px wide, show the search as an open field at the left of the header instead of behind the search icon. Smaller screens keep the icon, which opens as set in Header Search Layout. Results of an open field drop from the bottom edge of the header at its full width, like the Header wide panel. No effect on the other headers: Classic and Clean always use the icon, Compact always shows the field from 1024px, and Stacked always shows it.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="header_search_layout" translate="label comment" type="select" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Header Search Layout</label>
+                    <comment>How the search opens from the header's search icon. Compact sheet under the icon: one card about 36rem wide, hanging from the icon, with the search field on top and the results below it (suggestions and categories on the left, one column of products on the right). Header wide panel: a panel that drops from the bottom edge of the header across its full width, the search field as its first row and the results below, with room for two product columns. On phones both open full width under the header with the results in one column. Used by the Classic and Clean headers at every width, and by the Compact header (and the Centered header with Inline Header Search on) below 1024px, where they show the icon. From 1024px those headers and the Stacked header show an open field, whose results follow the setting: a card about 36rem wide under the field for the sheet, the header's full width for the panel.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderSearchLayout</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="header_panel_display" translate="label comment" type="select" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Account and Cart Display</label>
+                    <comment>How the account menu and the mini cart open from their header icons. Popover under the icon: a card that hangs from the icon and closes on a click elsewhere or Escape (on phones the mini cart spans the header). Side panel: a full height panel that slides in from the end of the screen over a dimmed page, with a close button, and keeps keyboard focus inside until it closes. Applies to every header.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderPanelDisplay</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="header_hide_utility" translate="label comment" type="select" sortOrder="17" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide Header Utility Row</label>
+                    <comment>Leave out the slim row above the Stacked header (customer service link and currency switcher). The currency and language switchers then move into the header's actions. Other headers have no such row.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="header_search_placeholder" translate="label comment" type="text" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Header Search Placeholder</label>
+                    <comment>Optional. The hint text in the header search field, such as "Search tools, materials, brands...". Leave empty for "Search the store".</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="header_search_button" translate="label comment" type="select" sortOrder="18" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Header Search Button</label>
+                    <comment>Show a search icon button inside the end of the header search field. Without it, the field submits on Enter only.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="menu_variant" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Menu</label>
+                    <comment>Which main-navigation design renders in the header. Left on the skin default, the active skin chooses.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\MenuVariant</source_model>
+                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\MenuVariantPicker</frontend_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_variant" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer</label>
+                    <comment>Which footer design renders site-wide. Left on the skin default, the active skin chooses.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FooterVariant</source_model>
+                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\FooterVariantPicker</frontend_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="card_variant" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Card</label>
+                    <comment>Which product-card style renders in catalog grids and product widgets. Left on the skin default, the active skin chooses.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\CardVariant</source_model>
+                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\CardVariantPicker</frontend_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="gallery_variant" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Gallery</label>
+                    <comment>Which image gallery layout renders on the product page. Left on the skin default, the active skin chooses.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\GalleryVariant</source_model>
+                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\GalleryVariantPicker</frontend_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="pdp_details_variant" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Details</label>
+                    <comment>How the product page shows its details and more information: as tabs, or as stacked sections under a bar of links that jumps to each section on the page. Left on the skin default, the active skin chooses.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\PdpDetailsVariant</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+            </group>
+            <group id="logo" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Logo</label>
+                <comment>The header logo uses Magento's standard settings (Content &gt; Design &gt; Configuration &gt; Header). These options add a footer logo and dark-mode handling.</comment>
+                <field id="dark_src" translate="label comment" type="image" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Dark-Mode Logo Image</label>
+                    <comment>Optional. A logo shown when the storefront is in dark mode (swapped via CSS, no JS). Leave empty to keep the main logo in both modes; turn on Monochrome Header Logo if it is hard to read on a dark surface.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\Logo</backend_model>
+                    <base_url type="media" scope_info="1">logo</base_url>
+                </field>
+                <field id="header_monochrome" translate="label comment" type="select" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Monochrome Header Logo</label>
+                    <comment>Render the header logo in a single tone (black on light, white on dark) via a CSS filter. Useful when no dark-mode logo is uploaded.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="header_tagline" translate="label comment" type="text" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Header Tagline</label>
+                    <comment>Optional. A short line shown beside the header logo on wide screens, such as "Built for the way out." Leave empty to show nothing.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Logo In Footer</label>
+                    <comment>Show the store logo in the footer brand area. When off, the footer shows the store-name text instead.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="footer_monochrome" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Monochrome Footer Logo</label>
+                    <comment>Render the footer logo in a single tone (black on light, white on dark) via a CSS filter.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends><field id="footer_enabled">1</field></depends>
+                </field>
+                <field id="footer_src" translate="label comment" type="image" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Logo Image</label>
+                    <comment>Optional. A separate logo for the footer. Leave empty to reuse the header logo.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\Logo</backend_model>
+                    <base_url type="media" scope_info="1">logo</base_url>
+                    <depends><field id="footer_enabled">1</field></depends>
+                </field>
+            </group>
+            <group id="catalog" translate="label" type="text" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Catalog</label>
+                <field id="expand_first_filter" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Expand First Layered Navigation Filter</label>
+                    <comment>When enabled the first filter group opens on page load. All groups are collapsed otherwise.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="filters_presentation" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Layered Navigation Filters</label>
+                    <comment>Automatic shows the filters as a sidebar column on wide screens when the page layout has a sidebar, and as an off-canvas panel opened by the Filter button everywhere else. Off-canvas panel uses the panel at every width and on every layout.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FiltersPresentation</source_model>
+                </field>
+                <field id="show_card_swatches" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Swatches On Product Cards</label>
+                    <comment>Show the available colour swatches on product cards in the grid. Has no effect when Catalog > Storefront > Show Swatches in Product List is off.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_card_buttons" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Buy Button On Product Cards</label>
+                    <comment>Show an add-to-cart (or choose-options) button on product cards. When both this and swatches are off, the whole card is a single link.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="bundle_layout" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bundle Page Layout</label>
+                    <comment>How a bundle product page arranges its choices. A single bundle product can override this in its Design section.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\BundleLayout</source_model>
+                </field>
+                <field id="brand_line_attribute" translate="label comment" type="text" sortOrder="43" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Brand Line Attribute Code</label>
+                    <comment>Shows this attribute's value as a small line above the product name, for example brand. Leave empty for no brand line. Products without a value show none.</comment>
+                    <validate>validate-code</validate>
+                </field>
+                <field id="brand_line_aside" translate="label comment" type="text" sortOrder="44" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Brand Line Text</label>
+                    <comment>Shows this text at the end of the brand line, opposite the brand, for example "Available to discover". Leave empty for none. Has no effect on products without a brand line.</comment>
+                </field>
+                <field id="in_stock_text" translate="label comment" type="text" sortOrder="45" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>In Stock Text</label>
+                    <comment>Shows this text under the price of a product in stock when no low stock count applies, for example "Available to order". Leave empty for none.</comment>
+                </field>
+                <field id="show_card_in_stock_text" translate="label comment" type="select" sortOrder="45" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show In Stock Text On Product Cards</label>
+                    <comment>Shows the In Stock Text under the price on product cards, in the category grid and the product slider. Has no effect while In Stock Text is empty.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="card_size_attribute" translate="label comment" type="text" sortOrder="48" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Card Size Attribute Code</label>
+                    <comment>Shows this attribute's value as a size line on product cards, for example volume for "30 ml". Leave empty for no size line.</comment>
+                    <validate>validate-code</validate>
+                </field>
+                <field id="card_badge_attribute" translate="label comment" type="text" sortOrder="49" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Card Badge Attribute Code</label>
+                    <comment>Shows this attribute's value as a badge over the product card image, for example a text or dropdown attribute holding "New" or "The field edit". Dropdowns show the option label. Products without a value show no badge. Leave empty for no badges.</comment>
+                    <validate>validate-code</validate>
+                </field>
+                <field id="breadcrumb_category_path" translate="label comment" type="select" sortOrder="49" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Category Path In Product Breadcrumbs</label>
+                    <comment>When a product page is opened without a category in its URL, show the path to the product's deepest category in the breadcrumb instead of Home only.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="same_category_strip" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show More From This Category On Product Pages</label>
+                    <comment>Adds a row of other products from the product's category below related products, titled with the category name. Choose the last option to show it only in place of related products.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\SameCategoryStrip</source_model>
+                </field>
+                <field id="same_category_limit" translate="label comment" type="text" sortOrder="51" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>More From This Category Product Count</label>
+                    <comment>How many products the row shows. Leave empty for 8.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="same_category_strip" separator=",">1,2</field>
+                    </depends>
+                </field>
+                <field id="same_category_eyebrow" translate="label comment" type="text" sortOrder="52" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>More From This Category Label</label>
+                    <comment>The small label above the row's heading, for example Keep discovering. Leave empty for none. Translatable.</comment>
+                    <depends>
+                        <field id="same_category_strip" separator=",">1,2</field>
+                    </depends>
+                </field>
+                <field id="same_category_link" translate="label comment" type="select" sortOrder="53" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link To The Category From The Row</label>
+                    <comment>Adds an "Explore the collection" link to the category beside the row's heading.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="same_category_strip" separator=",">1,2</field>
+                    </depends>
+                </field>
+                <field id="brand_spotlight" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Brand Spotlight On Product Pages</label>
+                    <comment>Adds an aside below the product details with the brand, its range and a link to the brand's products in the product's category.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="brand_spotlight_brand_attribute" translate="label comment" type="text" sortOrder="61" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Brand Attribute Code</label>
+                    <comment>A dropdown attribute. Give its options a visual swatch image to use as the brand image; without one the product's last gallery image is used.</comment>
+                    <validate>validate-code</validate>
+                    <depends>
+                        <field id="brand_spotlight">1</field>
+                    </depends>
+                </field>
+                <field id="brand_spotlight_range_attribute" translate="label comment" type="text" sortOrder="62" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Range Attribute Code</label>
+                    <comment>Optional dropdown attribute shown under the brand name. Leave empty to show no range.</comment>
+                    <validate>validate-code</validate>
+                    <depends>
+                        <field id="brand_spotlight">1</field>
+                    </depends>
+                </field>
+                <field id="options_disclosure" translate="label comment" type="select" sortOrder="55" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Put Custom Options In A Disclosure On Product Pages</label>
+                    <comment>Wraps a product's custom options in a native expand and collapse section. A product with a required option, or with preselected values, always opens it.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="options_disclosure_label" translate="label comment" type="text" sortOrder="56" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Options Disclosure Label</label>
+                    <comment>The summary text shoppers click. Empty uses "Customize". Translate it per store view.</comment>
+                    <depends>
+                        <field id="options_disclosure">1</field>
+                    </depends>
+                </field>
+                <field id="options_disclosure_collapsed" translate="label comment" type="select" sortOrder="57" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Start Options Disclosure Collapsed</label>
+                    <comment>Off keeps it open on load.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="options_disclosure">1</field>
+                    </depends>
+                </field>
+                <field id="review_form_disclosure" translate="label comment" type="select" sortOrder="58" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Put The Review Form In A Disclosure On Product Pages</label>
+                    <comment>Shows the write a review form closed behind a native expand and collapse section. It opens when the page address points at the form (#review-form).</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="review_form_disclosure_label" translate="label comment" type="text" sortOrder="59" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Review Form Disclosure Label</label>
+                    <comment>The summary text shoppers click. Empty uses "Share your experience". Translate it per store view.</comment>
+                    <depends>
+                        <field id="review_form_disclosure">1</field>
+                    </depends>
+                </field>
+                <field id="bottom_block" translate="label comment" type="text" sortOrder="93" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Category Bottom Block CMS Block Identifier</label>
+                    <comment>A CMS block shown after the product grid and pagination on every category page. Leave empty for none. A category can pick its own block, or none, under Content; its subcategories follow it.</comment>
+                </field>
+                <field id="subcategory_nav" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Subcategory Nav</label>
+                    <comment>Shows the child categories as image cards above the category product grid. Only active children that are in the menu are listed. A category can switch it on or off for itself under Content.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="cart" translate="label" type="text" sortOrder="230" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Cart</label>
+                <field id="delivery_row" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Delivery Row In Cart Totals</label>
+                    <comment>Adds a Delivery row between the subtotal and tax while no shipping method is chosen. Once the shopper picks one, the shipping price shows in its place.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="delivery_row_label" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Delivery Row Label</label>
+                    <comment>Empty uses "Delivery". Translate it per store view.</comment>
+                    <depends>
+                        <field id="delivery_row">1</field>
+                    </depends>
+                </field>
+                <field id="delivery_row_value" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Delivery Row Value</label>
+                    <comment>Empty uses "Calculated at checkout". Translate it per store view.</comment>
+                    <depends>
+                        <field id="delivery_row">1</field>
+                    </depends>
+                </field>
+                <field id="eyebrow" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cart Eyebrow</label>
+                    <comment>A short line above the cart heading. Empty shows nothing.</comment>
+                </field>
+                <field id="empty_title" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Empty Cart Title</label>
+                    <comment>With a title, message or button text set, an empty cart shows this block instead of "You have no items in your shopping cart."</comment>
+                </field>
+                <field id="empty_message" translate="label" type="textarea" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Empty Cart Message</label>
+                </field>
+                <field id="empty_button_label" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Empty Cart Button Text</label>
+                    <comment>Empty shows no button.</comment>
+                </field>
+                <field id="empty_button_url" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Empty Cart Button Link</label>
+                    <comment>A path such as "sale.html" or a full URL. Empty links to the home page.</comment>
+                </field>
+                <field id="empty_image" translate="label comment" type="image" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Empty Cart Image</label>
+                    <comment>Optional. Shows the image beside the empty cart copy (above it on small screens). Empty keeps the centred block without an image.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system" scope_info="1">nebula/cart</upload_dir>
+                    <base_url type="media" scope_info="1">nebula/cart</base_url>
+                </field>
+            </group>
+            <group id="contact" translate="label" type="text" sortOrder="240" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Contact Page</label>
+                <field id="layout" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Contact Page Layout</label>
+                    <comment>Split puts a story panel on the left and the contact form on the right. The panel is the Story Block below; while that block is missing, disabled or empty the page stays single column.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\SplitFormLayout</source_model>
+                </field>
+                <field id="story_block" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Story Block</label>
+                    <comment model="Nebula\NftCore\Model\Config\Comment\StoryBlock"/>
+                    <source_model>Magento\Cms\Model\Config\Source\Block</source_model>
+                    <depends>
+                        <field id="layout">split</field>
+                    </depends>
+                </field>
+                <field id="eyebrow" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Eyebrow</label>
+                    <comment>Short line above the form heading. Empty shows none. Translate it per store view.</comment>
+                </field>
+                <field id="heading" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Heading</label>
+                    <comment>Empty uses "Contact Us". Translate it per store view.</comment>
+                </field>
+                <field id="intro" translate="label comment" type="text" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Intro</label>
+                    <comment>Line under the form heading. Empty uses "Jot us a note and we’ll get back to you as quickly as possible." Translate it per store view.</comment>
+                </field>
+                <field id="button_label" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Submit Button Label</label>
+                    <comment>Empty uses "Submit". Only this form changes, other forms keep their own label. Translate it per store view.</comment>
+                </field>
+            </group>
+            <group id="register" translate="label" type="text" sortOrder="251" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Create Account Page</label>
+                <field id="layout" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Create Account Page Layout</label>
+                    <comment>Split puts a story panel on the left and the form on the right. The panel is the Story Block below; while that block is missing, disabled or empty the page stays single column.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\SplitFormLayout</source_model>
+                </field>
+                <field id="story_block" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Story Block</label>
+                    <comment model="Nebula\NftCore\Model\Config\Comment\RegisterStoryBlock"/>
+                    <source_model>Magento\Cms\Model\Config\Source\Block</source_model>
+                    <depends>
+                        <field id="layout">split</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="forgot_password" translate="label" type="text" sortOrder="252" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Forgot Password Page</label>
+                <field id="layout" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Forgot Password Page Layout</label>
+                    <comment>Split puts a story panel on the left and the form on the right. The panel is the Story Block below; while that block is missing, disabled or empty the page stays single column.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\SplitFormLayout</source_model>
+                </field>
+                <field id="story_block" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Story Block</label>
+                    <comment model="Nebula\NftCore\Model\Config\Comment\ForgotPasswordStoryBlock"/>
+                    <source_model>Magento\Cms\Model\Config\Source\Block</source_model>
+                    <depends>
+                        <field id="layout">split</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="login" translate="label" type="text" sortOrder="250" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Sign In Page</label>
+                <field id="eyebrow" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Eyebrow</label>
+                    <comment>Short line above the sign in heading. Empty shows none. Translate it per store view.</comment>
+                </field>
+                <field id="heading" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Heading</label>
+                    <comment>Empty uses "Sign In". The button keeps its own "Sign In" label. Translate it per store view.</comment>
+                </field>
+                <field id="lead" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Lead</label>
+                    <comment>Line under the sign in heading. Empty shows none. Translate it per store view.</comment>
+                </field>
+            </group>
+            <group id="mobile_menu" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Mobile Menu</label>
+                <comment>Optional copy around the category list in the mobile menu. Leave a field empty to show nothing. Modules can add more blocks to the same slots.</comment>
+                <field id="heading" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading</label>
+                    <comment>A line above the menu. It scrolls with the list and is hidden while a submenu is open.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_text" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Button Text</label>
+                    <comment>A button pinned to the bottom of the menu, always visible. Needs a link as well.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="footer_url" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Button Link</label>
+                    <comment>A full URL or a path such as /contact.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+            </group>
+            <group id="menu_link" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Menu Link</label>
+                <comment>One extra link after the categories in the top menu and the mobile menu, such as a guide or a blog. It shows only when both text and link are set.</comment>
+                <field id="label" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link Text</label>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="url" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link</label>
+                    <comment>A full URL or a path such as /gear-guide.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="arrow" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Arrow</label>
+                    <comment>Add a ↗ after the text.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+            </group>
+            <group id="newsletter_band" translate="label comment" type="text" sortOrder="310" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Newsletter Band</label>
+                <comment>A full-width newsletter signup above the footer. While it is on, the small signup form inside the footer is hidden, so the page has one form.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Newsletter Band</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                </field>
+                <field id="eyebrow" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Eyebrow</label>
+                    <comment>Small label above the heading. Leave empty to show none.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="heading" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading</label>
+                    <comment>Leave empty for the default heading.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="text" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Text</label>
+                    <comment>Leave empty for the default text.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="consent" translate="label comment" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Consent Note</label>
+                    <comment>Shown under the form. Links (a), strong and em are kept; other HTML is escaped. Leave empty to show none.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="button_text" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Button Text</label>
+                    <comment>Leave empty for "Subscribe".</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="placeholder" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Placeholder</label>
+                    <comment>Leave empty for "Enter your email".</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+            <group id="home" translate="label" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Home Page</label>
+                <field id="theme_sections" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Theme Home Sections</label>
+                    <comment>The theme's own hero, features strip and promo above the home page content. Builder content is a page made with the Nebula content builder.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\HomeThemeSections</source_model>
+                </field>
+            </group>
+            <group id="performance" translate="label" type="text" sortOrder="400" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Performance</label>
+                <field id="speculation_method" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link Speculation</label>
+                    <comment>Emit browser Speculation Rules so same-origin links are prefetched/prerendered ahead of navigation. Private paths (cart, checkout, customer, ...) are always excluded.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\SpeculationMethod</source_model>
+                    <config_path>nebula_nft/speculation_rules/method</config_path>
+                </field>
+                <field id="speculation_eagerness" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Speculation Eagerness</label>
+                    <comment>How aggressively the browser preloads matching links.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\SpeculationEagerness</source_model>
+                    <config_path>nebula_nft/speculation_rules/eagerness</config_path>
+                    <depends><field id="speculation_method" separator=",">prefetch,prerender</field></depends>
+                </field>
+                <field id="bfcache" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Refresh on Back/Forward Cache Restore</label>
+                    <comment>When a shopper goes back to a page the browser kept in memory, refresh the cart, account and form key, and close open panels. Only takes effect when the server lets pages into the back/forward cache.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+        <section id="nebula_checkout">
+            <!-- Locked stubs for the checkout marketing settings that nebula/magento2-checkout-marketing
+                 (Pro) provides. Nebula_Checkout declares the section and group; each stub is
+                 hidden when that module is off. With Pro installed its fields merge over these by id. -->
+            <group id="marketing">
+                <field id="banner_cms_block" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Top Banner CMS Block</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="aside_cms_block" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order-Summary Aside CMS Block</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="footer_cms_block" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Bar CMS Block</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="usp_items" translate="label" type="textarea" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>USP / Value Strip (footer)</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="free_shipping_threshold" translate="label" type="text" sortOrder="37" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Free-Shipping Progress Threshold</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="show_banner" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Notification Banner</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="banner_text" translate="label" type="textarea" sortOrder="52" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Notification Text</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="banner_type" translate="label" type="select" sortOrder="54" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Notification Type</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="banner_from" translate="label" type="text" sortOrder="56" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show From</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="banner_to" translate="label" type="text" sortOrder="58" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Until</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="show_guarantee" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Guarantee Panel</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="guarantee_title" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Guarantee Title</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="guarantee_text" translate="label" type="textarea" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Guarantee Text</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="show_testimonial" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Testimonial</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="testimonial_quote" translate="label" type="textarea" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Testimonial Quote</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="testimonial_author" translate="label" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Testimonial Author</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+                <field id="testimonial_rating" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Testimonial Rating</label>
+                    <if_module_enabled>Nebula_Checkout</if_module_enabled>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

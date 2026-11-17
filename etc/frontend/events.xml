@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Bake the colour mode into <html data-color-mode> so the no-flash inline
+         script is byte-constant (statically hash-whitelisted, FPC/Varnish-safe). -->
+    <event name="layout_generate_blocks_after">
+        <observer name="nebula_nft_set_color_mode" instance="Nebula\NftCore\Observer\SetColorModeAttribute"/>
+    </event>
+    <event name="layout_load_before">
+        <observer name="nebula_nft_home_theme_sections" instance="Nebula\NftCore\Observer\HomeThemeSections"/>
+        <observer name="nebula_nft_filters_presentation" instance="Nebula\NftCore\Observer\FiltersPresentation"/>
+    </event>
+</config>

@@ -1,0 +1,49 @@
+{
+    "handle": "cms_index_index",
+    "blocks": [
+        {
+            "name": "nft.home.hero",
+            "type": "template",
+            "container": "content",
+            "template": "Magento_Theme::home/hero.phtml",
+            "arguments": {
+                "navigation": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\Navigation"}
+            }
+        },
+        {
+            "name": "nft.home.features",
+            "type": "template",
+            "container": "content",
+            "template": "Magento_Theme::home/features.phtml",
+            "arguments": {
+                "icons": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\Icons"}
+            },
+            "children": [
+                {
+                    "name": "nft.home.features.cms",
+                    "type": "cms_block",
+                    "as": "cms",
+                    "block_id": "nft_home_features"
+                }
+            ]
+        },
+        {
+            "name": "nft.home.promo",
+            "type": "template",
+            "container": "content",
+            "template": "Magento_Theme::home/promo.phtml",
+            "arguments": {
+                "icons": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\Icons"},
+                "create_account": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\CreateAccountLink"}
+            },
+            "children": [
+                {
+                    "name": "nft.home.promo.cms",
+                    "type": "cms_block",
+                    "as": "cms",
+                    "block_id": "nft_home_promo"
+                }
+            ]
+        }
+    ]
+}

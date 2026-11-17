@@ -1,0 +1,378 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Free product page heading: the brand line, no category eyebrow and no key facts. nft-pro prefers its own. -->
+    <preference for="Nebula\NftCore\Model\Product\HeadingProviderInterface"
+                type="Nebula\NftCore\Model\Product\HeadingProvider"/>
+
+    <!--
+        Every collector below is NFT's opinion about NFT's own storefront, and a module
+        installs into every store view. `etc/config.xml` hardens script-src and style-src
+        at `<default>` scope, which has no theme dimension, so the exception has to be made
+        at request time: OffNftBaselineCollector hands a store view on another theme its
+        permissive policy back, and the two hardening collectors do not contribute there at
+        all. FetchPolicyMerger ORs every flag, so widening is the only direction a collector
+        can move a policy — which is why config hardens and this list makes exceptions,
+        rather than the other way round.
+
+        Add `style-src-attr 'unsafe-inline'` to the CSP so the theme's dynamic
+        presentational style attributes (swatch colours, star widths) keep working
+        while `style-src` (config) locks down <style> elements. Registered GLOBALLY
+        (not in etc/frontend/di.xml) so it merges with Magento's base collector
+        list — an area-scoped array argument would REPLACE that list, dropping the
+        config/dynamic/whitelist collectors. The collector itself gates on the
+        frontend area (like Magento's own ConfigCollector reads the storefront
+        config), so the admin policy is untouched.
+    -->
+    <type name="Magento\Csp\Model\CompositePolicyCollector">
+        <arguments>
+            <argument name="collectors" xsi:type="array">
+                <!-- T-05: a store view that is not on NFT gets Magento's script-src/style-src back. -->
+                <item name="nftOffThemeBaseline" xsi:type="object" sortOrder="40">Nebula\NftCore\Model\Csp\OffNftBaselineCollector</item>
+                <item name="nftStyleSrcAttr" xsi:type="object" sortOrder="50">Nebula\NftCore\Model\Csp\StyleAttrCollector</item>
+                <!-- WS2: object-src 'none' (harden resource vectors, not inline styles). Frontend-area only. -->
+                <item name="nftResourceHardening" xsi:type="object" sortOrder="55">Nebula\NftCore\Model\Csp\ResourceHardeningCollector</item>
+                <!-- WS1: dev-mode-only Vite HMR relaxation (dev server origin + ws:). No-op unless HMR is enabled. -->
+                <!-- After the whitelist collector (sortOrder 2), because it REWRITES what that
+                     collector contributed: a bundled payment module puts a bare * on frame-src,
+                     and policies with one id are merged by union, so adding cannot subtract. -->
+                <item name="nftFrameSrcWildcard" xsi:type="object" sortOrder="57">Nebula\NftCore\Model\Csp\FrameSrcWildcardCollector</item>
+                <item name="nftViteHmr" xsi:type="object" sortOrder="60">Nebula\NftCore\Model\Csp\ViteHmrCollector</item>
+            </argument>
+        </arguments>
+    </type>
+    <!--
+        Keep the standalone Nebula_Checkout module's native checkout layout OUT of
+        the layout strip (the strip drops block declarations from module layout files;
+        without this it would delete the native `checkout.native` block on the NFT
+        theme). This opt-out lives HERE, in nft-core, because nft-core owns the
+        layout strip relationship. (Only takes effect when both packages are present,
+        i.e. on the NFT stack.) The NFT theme qualifies through the strip package's
+        own default theme list, so nft-core declares no theme here.
+    -->
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="excludedFiles" xsi:type="array">
+                <!--
+                    What is left here is what kept blocks cannot carry.
+
+                    A module that needs its own blocks kept through the strip declares them itself,
+                    in the keptBlocks argument of StripRules in its own di.xml, and needs no entry
+                    in this file. Passkey's four account handles and both landing page modules were
+                    converted that way (nebula-frontend#146). The two entries below were not, and
+                    the reason is the same in both cases: keptBlocks keeps blocks and nothing
+                    else, deliberately, and neither of these files can be reduced to a list of
+                    block names.
+
+                    Do not "finish the job" by deleting these. Each one is load bearing and the
+                    failure is silent.
+                -->
+                <!--
+                    Nebula_Checkout: the whole native checkout page.
+
+                    Two things here are outside kept blocks. The <head> carries the checkout's own
+                    token contract and skin, and the module is deliberately standalone and
+                    engine-agnostic, so it cannot reach NFT's module.css contract the way a Nebula
+                    package can; the layout <css> is its only route on the themes it promises to
+                    work on. And the block nests the containers that are its published extension
+                    points, which a keptBlocks list does not describe.
+                -->
+                <item name="Nebula_Checkout" xsi:type="array">
+                    <item name="checkout_index_index.xml" xsi:type="boolean">true</item>
+                </item>
+                <!--
+                    Nebula_Passkey: the login page only. Its other four handles now carry
+                    their own declarations in the passkey module.
+
+                    This one cannot follow them because it does not only declare blocks. It swaps
+                    the template on core's own login form:
+
+                        <referenceBlock name="customer_form_login" template="..."/>
+
+                    and the strip keeps a referenceBlock only as a name-only shell. That is markup,
+                    not an asset, so the module.css route that carried the stylesheet cannot carry
+                    it either, and there is no block name that describes it.
+
+                    The swap is not cosmetic. Core's login form cannot be arranged from the outside
+                    once a second sign-in affordance is added; three attempts from the layout each
+                    fixed one relationship and broke another. Removing this entry restores core's
+                    form and those defects with it.
+
+                    Same placement rationale as before: passkey is a free-tier Nebula package and
+                    must not know NFT exists, so the opt-out lives here. Harmless when passkey is
+                    absent; this is a config list, not a dependency.
+                -->
+                <item name="Nebula_Passkey" xsi:type="array">
+                    <item name="customer_account_login.xml" xsi:type="boolean">true</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Nebula\NftCore\Block\Globals">
+        <arguments>
+            <argument name="sectionConfig" xsi:type="object">SectionInvalidationConfigData</argument>
+        </arguments>
+    </type>
+
+    <!--
+        Guest section snapshot. One item per section: mode "live" takes the guest value from
+        the customer section pool, mode "fixed" emits the JSON object in "json". A section not
+        listed is seeded as {}. Third parties add a section with one item.
+    -->
+    <type name="Nebula\NftCore\ViewModel\GuestSectionSnapshot">
+        <arguments>
+            <argument name="sections" xsi:type="array">
+                <item name="cart" xsi:type="array">
+                    <item name="mode" xsi:type="string">live</item>
+                </item>
+                <item name="customer" xsi:type="array">
+                    <item name="mode" xsi:type="string">live</item>
+                </item>
+                <item name="wishlist" xsi:type="array">
+                    <item name="mode" xsi:type="string">live</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        Speculation rules. Paths are below the store root and exclude themselves and everything
+        under them, file types are extensions, markers are CSS selectors of links to leave alone.
+        Add one item to any list to extend it. Templates opt a link out with data-nebula-no-speculate.
+    -->
+    <type name="Nebula\NftCore\Model\Speculation\RuleSet">
+        <arguments>
+            <argument name="excludedPaths" xsi:type="array">
+                <item name="checkout" xsi:type="string">checkout</item>
+                <item name="customer" xsi:type="string">customer</item>
+                <item name="wishlist" xsi:type="string">wishlist</item>
+                <item name="sales" xsi:type="string">sales</item>
+                <item name="paypal" xsi:type="string">paypal</item>
+                <item name="compare" xsi:type="string">catalog/product_compare</item>
+                <item name="review_post" xsi:type="string">review/product/post</item>
+                <item name="newsletter_manage" xsi:type="string">newsletter/manage</item>
+                <item name="store_switch" xsi:type="string">stores/store/redirect</item>
+                <item name="search" xsi:type="string">search</item>
+                <item name="catalogsearch" xsi:type="string">catalogsearch</item>
+            </argument>
+            <argument name="excludedFileTypes" xsi:type="array">
+                <item name="pdf" xsi:type="string">pdf</item>
+                <item name="zip" xsi:type="string">zip</item>
+            </argument>
+            <argument name="excludedLinkMarkers" xsi:type="array">
+                <item name="opt_out" xsi:type="string">[data-nebula-no-speculate]</item>
+                <item name="download" xsi:type="string">[download]</item>
+                <item name="nofollow" xsi:type="string">[rel~="nofollow"]</item>
+                <item name="new_context" xsi:type="string">[target]:not([target="_self"])</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Option B: CLI to compile JSON page definitions into Magento layout XML. -->
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="siteationNftLayoutGenerate" xsi:type="object">Nebula\NftCore\Console\Command\LayoutGenerate</item>
+                <item name="siteationNftTailwindSources" xsi:type="object">Nebula\NftCore\Console\Command\TailwindSourcesGenerate</item>
+                <!-- One command: regenerate the generated Tailwind inputs, then compile. -->
+                <item name="siteationNftBuild" xsi:type="object">Nebula\NftCore\Console\Command\Build</item>
+                <item name="siteationNftCspAudit" xsi:type="object">Nebula\CspUtilities\Console\Command\CspAudit</item>
+                <item name="siteationNftViteHmr" xsi:type="object">Nebula\NftCore\Console\Command\ViteHmr</item>
+                <!-- Names theme rows claiming a directory this install does not have, before
+                     somebody selects one and the storefront throws about a missing parameter. -->
+                <item name="siteationNftThemeAudit" xsi:type="object">Nebula\NftCore\Console\Command\ThemeAudit</item>
+                <item name="siteationNftSkinFontsDownload" xsi:type="object">Nebula\NftCore\Console\Command\SkinFontsDownload</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        Tailwind source generator (docs/architecture/tailwind-architecture.md, Phase 2).
+        themeCodes lists the theme builds that receive a generated/nebula-source.css partial.
+        Add a theme code here to target another build.
+    -->
+    <type name="Nebula\NftCore\Model\Tailwind\SourceGenerator">
+        <arguments>
+            <argument name="themeCodes" xsi:type="array">
+                <item name="nft" xsi:type="string">frontend/Nebula/Nft</item>
+            </argument>
+        </arguments>
+    </type>
+
+
+    <!--
+        Component-variant option sources (Plan C / proposal 06). One Variant
+        source per type, configured only with its `type`; the available variants
+        and labels come from the JSON-manifest Registry (the manifests live next
+        to each variant template at Magento_Theme/templates/variants/<type>/<key>.json).
+        Adding a variant = drop the phtml + manifest, no di.xml edit. ThemeConfig
+        reads the same Registry to validate the stored key.
+    -->
+    <virtualType name="Nebula\NftCore\Model\Config\Source\HeaderVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+        <arguments>
+            <argument name="type" xsi:type="string">header</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\Config\Source\FooterVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+        <arguments>
+            <argument name="type" xsi:type="string">footer</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\Config\Source\MenuVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+        <arguments>
+            <argument name="type" xsi:type="string">menu</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\Config\Source\CardVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+        <arguments>
+            <argument name="type" xsi:type="string">card</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\Config\Source\GalleryVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+        <arguments>
+            <argument name="type" xsi:type="string">gallery</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\Config\Source\PdpDetailsVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+        <arguments>
+            <argument name="type" xsi:type="string">pdp-details</argument>
+        </arguments>
+    </virtualType>
+
+    <!--
+        Admin thumbnail pickers (proposal 06, Phase 2b). One VariantPicker per
+        type; renders the variant registry's preview cards over the standard
+        select. Wired as the field frontend_model in adminhtml/system.xml.
+    -->
+    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\HeaderVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+        <arguments>
+            <argument name="type" xsi:type="string">header</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\MenuVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+        <arguments>
+            <argument name="type" xsi:type="string">menu</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\FooterVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+        <arguments>
+            <argument name="type" xsi:type="string">footer</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\CardVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+        <arguments>
+            <argument name="type" xsi:type="string">card</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\GalleryVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+        <arguments>
+            <argument name="type" xsi:type="string">gallery</argument>
+        </arguments>
+    </virtualType>
+    <!--
+        The module-asset contract. One registry class, two configurations: a module ships a file at
+        a known path under its own view/frontend/web/, and the theme emits the tag for it. Adding a
+        further kind is a virtualType here, not a second class. `css/nft.css` is the stylesheet for
+        a module that also runs on Luma: its `module.css` stays Luma-facing and `nft.css` restyles it
+        with this theme's tokens.
+
+        The paths are deliberately fixed filenames rather than directory globs. A module with more
+        than one stylesheet or bundle concatenates or imports them itself; the alternative is a
+        contract whose surface grows with somebody else's file naming.
+    -->
+    <virtualType name="Nebula\NftCore\Model\ModuleAsset\CssRegistry" type="Nebula\NftCore\Model\ModuleAsset\Registry">
+        <arguments>
+            <argument name="modulePath" xsi:type="string">view/frontend/web/css/module.css</argument>
+            <argument name="assetIdFormat" xsi:type="string">%s::css/module.css</argument>
+            <argument name="cacheId" xsi:type="string">nebula_nft_module_css_registry</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\ModuleAsset\NftCssRegistry" type="Nebula\NftCore\Model\ModuleAsset\Registry">
+        <arguments>
+            <argument name="modulePath" xsi:type="string">view/frontend/web/css/nft.css</argument>
+            <argument name="assetIdFormat" xsi:type="string">%s::css/nft.css</argument>
+            <argument name="cacheId" xsi:type="string">nebula_nft_nft_css_registry</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\ModuleAsset\JsRegistry" type="Nebula\NftCore\Model\ModuleAsset\Registry">
+        <arguments>
+            <argument name="modulePath" xsi:type="string">view/frontend/web/js/module.js</argument>
+            <argument name="assetIdFormat" xsi:type="string">%s::js/module.js</argument>
+            <argument name="cacheId" xsi:type="string">nebula_nft_module_js_registry</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Nebula\NftCore\Block\Assets">
+        <arguments>
+            <argument name="moduleCss" xsi:type="object">Nebula\NftCore\Model\ModuleAsset\CssRegistry</argument>
+            <argument name="moduleNftCss" xsi:type="object">Nebula\NftCore\Model\ModuleAsset\NftCssRegistry</argument>
+            <argument name="moduleJs" xsi:type="object">Nebula\NftCore\Model\ModuleAsset\JsRegistry</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\NftCore\Model\Listing\FilterKey">
+        <arguments>
+            <argument name="productImage" xsi:type="object">Magento\Swatches\Model\Plugin\ProductImage\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\NftCore\Model\Card\CardLabels">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="badge" xsi:type="object">Nebula\NftCore\Model\Card\BadgeProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Nebula\NftCore\Model\Product\NotSalableReasons">
+        <arguments>
+            <argument name="providers" xsi:type="array"/>
+        </arguments>
+    </type>
+    <!-- Global, not frontend only: mails are also sent from admin and cron. -->
+    <type name="Magento\Email\Model\Template\Filter">
+        <plugin name="nebula_nft_email_store_colours" type="Nebula\NftCore\Plugin\Email\StoreColours"/>
+    </type>
+    <!-- Global: theme registration runs from setup:upgrade and from admin requests in developer mode. -->
+    <type name="Magento\Theme\Model\Theme\Registration">
+        <plugin name="nebula_nft_theme_registration_guard" type="Nebula\NftCore\Plugin\Theme\RegistrationGuard"/>
+    </type>
+    <!-- Global, so `config:set` accepts the generated nebula_nft/tokens/* paths as well as the admin form. -->
+    <type name="Magento\Config\Model\Config\Structure\Data">
+        <plugin name="nebula_nft_core_token_fields" type="Nebula\NftCore\Plugin\Config\TokenFields"/>
+    </type>
+    <!-- Global: StoreColours builds ThemeConfig in the email filter plugin, which also runs in cron, admin and webapi. -->
+    <type name="Nebula\NftCore\ViewModel\ThemeConfig">
+        <arguments>
+            <argument name="tokenValues" xsi:type="object">Nebula\NftCore\Model\Token\TokenValues</argument>
+        </arguments>
+    </type>
+    <!-- Layout A only. NFT Pro prefers its resolver for layouts B and C. -->
+    <preference for="Nebula\NftCore\Model\BundleLayoutInterface"
+                type="Nebula\NftCore\Model\BundleLayout"/>
+    <!--
+        Split form pages beyond Contact (which has its own ContactLayout for the form copy). Each
+        reads nebula_nft/<group>/layout and story_block; the Story Block note links the page's
+        default block while the setting is unset.
+    -->
+    <virtualType name="Nebula\NftCore\ViewModel\RegisterSplitForm" type="Nebula\NftCore\ViewModel\SplitFormPage">
+        <arguments>
+            <argument name="group" xsi:type="string">register</argument>
+            <argument name="defaultStoryBlock" xsi:type="string">nft_register_story</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\Config\Comment\RegisterStoryBlock" type="Nebula\NftCore\Model\Config\Comment\StoryBlock">
+        <arguments>
+            <argument name="defaultBlock" xsi:type="string">nft_register_story</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\ViewModel\ForgotPasswordSplitForm" type="Nebula\NftCore\ViewModel\SplitFormPage">
+        <arguments>
+            <argument name="group" xsi:type="string">forgot_password</argument>
+            <argument name="defaultStoryBlock" xsi:type="string">nft_forgot_password_story</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\NftCore\Model\Config\Comment\ForgotPasswordStoryBlock" type="Nebula\NftCore\Model\Config\Comment\StoryBlock">
+        <arguments>
+            <argument name="defaultBlock" xsi:type="string">nft_forgot_password_story</argument>
+        </arguments>
+    </virtualType>
+</config>

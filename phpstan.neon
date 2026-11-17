@@ -1,0 +1,80 @@
+# PHPStan static-analysis gate for nebula/magento2-nft-core.
+#
+# Run from this package dir (or via `composer analyse`). The analyser needs the
+# host Magento autoloader to resolve magento/framework + generated code, so it is
+# bootstrapped relatively below. In this repo that means the canonical dev Magento
+# checkout; in CI the module is composer-installed into a Magento skeleton and the
+# same relative path resolves (see WS3 / okf/architecture/static-analysis.md).
+includes:
+    # Magento-aware reflection/rules (DataObject magic getters, ObjectManager return
+    # types, collection-via-factory + service-contract rules). Installed as a
+    # require-dev. Path is relative to PHPStan's own install dir (%rootDir% =
+    # <vendor>/phpstan/phpstan), so it resolves in both dev (host Magento vendor)
+    # and standalone CI (./vendor) without a hardcoded project-relative depth.
+    - %rootDir%/../../bitexpert/phpstan-magento/extension.neon
+
+parameters:
+    # The declared floor from composer.json, not the installed interpreter. Without
+    # it PHPStan analyses against whatever PHP the machine has (8.4 here) and the
+    # floor the manifest promises is verified nowhere. Keep in step with
+    # `require.php`; an 8.4-only feature is then an error at the point it lands.
+    phpVersion: 80300
+
+    level: 6
+    paths:
+        - .
+    excludePaths:
+        - registration.php
+        - dev/phpstan-bootstrap.php
+    # Portable autoloader resolution (works standalone in CI + installed in dev Magento).
+    bootstrapFiles:
+        - dev/phpstan-bootstrap.php
+        # Generates Magento's *Factory / *Proxy classes for the analyser. A host
+        # Magento supplies them from generated/code/; a bare package checkout (the
+        # monorepo root harness, or standalone CI) has no generated/ dir, so without
+        # this every `SomethingFactory` reads as an unknown class. Path is relative to
+        # PHPStan's own install dir, like the extension include above.
+        - %rootDir%/../../bitexpert/phpstan-magento/autoload.php
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # --- Nebula admin seam ---
+        # The category form plugin targets an interface of the Nebula admin, which nft-core does
+        # not depend on. Only those plugins and their tests may name it.
+        -
+            message: '#Nebula\\Component\\Api\\V1\\DefinitionResolverInterface#'
+            paths:
+                - Plugin/Nebula/CategoryFormFields.php
+                - Plugin/Nebula/CategoryFieldPlacements.php
+                - Test/Unit/CategoryFormFieldsTest.php
+                - Test/Unit/CategoryFieldPlacementsTest.php
+
+        # --- Nebula Pro seam ---
+        # The cross stack seam test reflects Pro classes, which nft-core does not require.
+        -
+            message: '#Class Nebula\\(Image|CategoryHero|CmsFrontend)\\.+ not found\.#'
+            path: Test/Unit/CrossStackSeamTest.php
+
+        # --- Magento framework typing gaps (not our code) ---
+        # Concrete Store/Product models declare these; the *Interface does not.
+        - '#Call to an undefined method Magento\\Store\\Api\\Data\\StoreInterface::#'
+        - '#Call to an undefined method Magento\\Catalog\\Api\\Data\\ProductInterface::#'
+        # Helpers/blocks/models typed against concrete classes accept the interface at runtime.
+        - '#expects Magento\\Catalog\\Model\\Product, Magento\\Catalog\\Api\\Data\\ProductInterface given#'
+        - '#expects Magento\\Sales\\Model\\Order, Magento\\Sales\\Api\\Data\\OrderInterface given#'
+        # AbstractCollection::addAttributeToFilter() accepts an int condition at runtime.
+        - '#Parameter \#2 \$condition of method Magento\\Eav\\Model\\Entity\\Collection\\AbstractCollection::addAttributeToFilter\(\) expects array\|string\|null, int given#'
+        # --- Defensive guards vs optimistic framework/magic-getter return types (our code) ---
+        # getCatalogConfig() is a layout-set magic getter, genuinely unset on search pages
+        # ("00" affordance key) — the null guard is essential though it types as non-null.
+        -
+            message: '#Ternary operator condition is always true\.#'
+            path: Block/Product/ListItem.php
+        # ThemeProvider::getThemeByFullPath() is declared non-null but yields an empty
+        # virtual theme when the theme is absent; the guard is a real safety check.
+        -
+            message: '#Negated boolean expression is always false\.#'
+            path: Setup/RecurringData.php
+        # $secureRenderer is non-null here but collides with the nullable parent-property phpdoc.
+        -
+            message: '#PHPDoc type for property .*VariantPicker::\$secureRenderer .* is not subtype of native type#'
+            path: Block/Adminhtml/System/Config/VariantPicker.php

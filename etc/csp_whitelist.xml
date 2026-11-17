@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!--
+    Static inline-script hashes for the NFT theme.
+
+    Inline scripts inside CACHEABLE HTML must be allowed by a static hash, not a
+    per-request nonce: nonces are stripped from full-page cache and cannot be
+    regenerated on a Varnish/CDN hit (PHP never runs), so a nonce'd inline script
+    is blocked under enforce on every cache hit. A content hash is static, so it
+    lives in the cached header and works with builtin cache, Varnish and CDNs.
+    See docs/nft-csp-posture.html.
+
+    Only byte-constant scripts belong here. The no-flash colour-mode setter reads
+    its input from <html data-color-mode> (set by Observer\SetColorModeAttribute),
+    so it is identical on every request and store — safe to hash statically.
+
+    REGENERATE if you edit the no-flash script in
+    Magento_Theme/templates/partials/theme-head.phtml:
+      render the homepage, then in the browser console:
+        btoa(String.fromCharCode(...new Uint8Array(
+          await crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode(
+              document.querySelector('script:not([src]):not([type])').textContent)))))
+      or use `bin/magento nebula:nft:csp-audit` guidance.
+-->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="nft_no_flash_color_mode" type="hash" algorithm="sha256">oE7FsEH+xkC9uTqjbrD83K0CYQQZfjvREFvykrt76oY=</value>
+            </values>
+        </policy>
+        <!--
+            The one static inline <style> in the theme: root.phtml's
+            [x-cloak]{display:none!important}. Byte-constant, so a static sha256 is
+            FPC/Varnish-safe (same reasoning as the script hash above). REGENERATE
+            if you edit that rule:
+              printf '%s' '[x-cloak]{display:none!important}' \
+                | openssl dgst -sha256 -binary | openssl base64
+        -->
+        <policy id="style-src">
+            <values>
+                <value id="nft_x_cloak" type="hash" algorithm="sha256">vyFdSy3irtzNiyivK5ejdyk7Bl+p4Z0nLk+w3jLUKO8=</value>
+                <value id="nft_google_fonts_css" type="host">fonts.googleapis.com</value>
+            </values>
+        </policy>
+        <!--
+            A skin that names a Google Fonts stylesheet (Block\Assets::skinFonts) loads the CSS from
+            fonts.googleapis.com and the font files it points at from fonts.gstatic.com. The
+            stylesheet host is the only one Skin\Registry accepts, so these two are all it needs.
+        -->
+        <policy id="font-src">
+            <values>
+                <value id="nft_google_fonts_files" type="host">fonts.gstatic.com</value>
+            </values>
+        </policy>
+        <!--
+            The video embed hosts NFT's own markup points at.
+
+            Two places in the estate emit third-party iframes: this package's
+            ViewModel/GalleryData normalises product gallery videos to youtube-nocookie.com/embed and
+            player.vimeo.com, and Nebula Pro's `video` CMS component resolves the same two
+            providers. Neither declared the hosts they need.
+
+            They have rendered anyway, on hosts contributed by modules enabled for unrelated
+            reasons: Magento_ProductVideo adds *.youtube.com and player.vimeo.com,
+            Magento_PageBuilder adds *.youtube.com and *.youtube-nocookie.com. That is coverage by
+            inheritance from modules a merchant may disable, and NFT ships
+            csp/mode/storefront/report_only 0 where Magento defaults to 1, so a missing host here
+            is a blocked iframe rather than a console line. The most likely module to lose is the
+            one this stack exists to replace.
+
+            Additive, so it changes nothing on an install that still has those modules. It is the
+            difference between working by inheritance and working by declaration. The hosts belong
+            to whoever owns the storefront policy, which is NFT, so nebula-pro does not declare
+            them (nebula-frontend#201).
+        -->
+        <policy id="frame-src">
+            <values>
+                <value id="nft_youtube" type="host">*.youtube.com</value>
+                <value id="nft_youtube_nocookie" type="host">*.youtube-nocookie.com</value>
+                <value id="nft_vimeo" type="host">player.vimeo.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

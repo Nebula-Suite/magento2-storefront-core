@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Nebula NFT — frontend router.
+ *
+ * The base-layout reset strips Magento's Knockout cart blocks, which is where
+ * the stock gift-message save (KO -> REST) lived. NFT re-adds the cart gift
+ * options as a native server-rendered form; this route gives that form a
+ * first-class POST endpoint (nft/cart/giftMessage) instead of plugging the
+ * core cart controller.
+ *
+ * Every NFT endpoint that replaces a legacy KO/GraphQL/REST call hangs off this
+ * route: nft/cart/giftMessage, nft/order/cancel, nft/product/media,
+ * nft/search/suggest. Adding one here is the sanctioned alternative to reaching
+ * for GraphQL, which a growing number of shops block at the edge.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="nft" frontName="nft">
+            <module name="Nebula_NftCore"/>
+        </route>
+    </router>
+</config>

@@ -1,0 +1,268 @@
+/*
+ * Nebula NFT core — module stylesheet for the category page's subcategory nav and editorial grid tile.
+ * Plain CSS on the token contract with literal fallbacks, served by Magento with no theme build.
+ */
+
+@layer properties, theme, base, nft-prose, components, utilities;
+
+@layer components {
+
+/* columns.top has no wrapper, so the nav matches the page title's own box (max-w-7xl, px-4/6/8). */
+.nft-subcats {
+    box-sizing: border-box;
+    max-width: var(--container-page, 80rem);
+    margin: 0 auto 1.5rem;
+    padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+    .nft-subcats {
+        padding-inline: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nft-subcats {
+        padding-inline: 2rem;
+    }
+}
+
+.nft-subcats ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(8.5rem, 40%);
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0 0 0.5rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+}
+
+@media (min-width: 768px) {
+    .nft-subcats ul {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        gap: 1rem;
+        overflow: visible;
+    }
+}
+
+.nft-subcats li {
+    scroll-snap-align: start;
+}
+
+.nft-subcats a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--color-fg, #111827);
+    text-decoration: none;
+}
+
+/* The --link-arrow glyph token, shared with the CMS card link; unset, no arrow. */
+.nft-subcats a::after {
+    content: var(--link-arrow, none);
+}
+
+.nft-subcats a:focus-visible {
+    outline: 2px solid var(--ring-focus, #2563eb);
+    outline-offset: 2px;
+    border-radius: var(--radius-surface, 0.5rem);
+}
+
+.nft-subcats a > span:first-child {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-surface, 0.5rem);
+    background: color-mix(in oklab, var(--color-fg, #111827) 6%, var(--color-surface, #ffffff));
+    border: 1px solid var(--color-border, #e5e7eb);
+}
+
+.nft-subcats a > span:first-child img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.nft-subcats a:hover > span:first-child img {
+    transform: scale(1.04);
+}
+
+.nft-subcats a > span:last-child {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.nft-subcats a:hover > span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nft-subcats a > span:first-child img {
+        transition: none;
+    }
+}
+
+/* Skin flag "subcats": "chips". One wrapping row of compact chips (thumbnail, name, arrow) instead of tall image cards. */
+:root[data-nft-flag-subcats="chips"] .nft-subcats ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    overflow: visible;
+}
+
+:root[data-nft-flag-subcats="chips"] .nft-subcats a {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--color-border, #e5e7eb);
+    transition: border-color 0.2s;
+}
+
+:root[data-nft-flag-subcats="chips"] .nft-subcats a:hover {
+    border-color: var(--color-fg, #111827);
+}
+
+:root[data-nft-flag-subcats="chips"] .nft-subcats a::after {
+    content: "\2197\FE0E" / "";
+}
+
+:root[data-nft-flag-subcats="chips"] .nft-subcats a > span:first-child {
+    flex: none;
+    inline-size: 3rem;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 0;
+}
+
+:root[data-nft-flag-subcats="chips"] .nft-subcats a > span:first-child img {
+    object-fit: contain;
+}
+
+:root[data-nft-flag-subcats="chips"] .nft-subcats a > span:last-child {
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+/* The listing pins a promo band or tile to a row through --grid-row (product/list.phtml). */
+.nft-grid-promo,
+.nft-grid-tile {
+    grid-row: var(--grid-row, auto);
+}
+
+/* A full width row tile and a named container, so a skin lays out the inside with @container nft-tile. */
+.nft-grid-tile {
+    grid-column: 1 / -1;
+    container: nft-tile / inline-size;
+    padding: var(--grid-tile-padding, 1.5rem);
+    overflow: hidden;
+    border-radius: var(--radius-surface, 0.5rem);
+    background: var(--grid-tile-bg, var(--color-surface, #ffffff));
+    border: var(--grid-tile-border, 1px solid var(--color-border, #e5e7eb));
+    color: var(--color-fg, #111827);
+}
+
+.nft-grid-tile > div {
+    display: contents;
+}
+
+/* Every rotating block shares one grid cell, so the tile is as tall as the tallest and never shifts. */
+.nft-grid-tile--stack {
+    display: grid;
+}
+
+.nft-grid-tile--stack > div {
+    display: block;
+    grid-area: 1 / 1;
+}
+
+.nft-grid-tile--stack > div:not([data-active]) {
+    visibility: hidden;
+}
+
+.nft-grid-tile > div > :first-child {
+    margin-block-start: 0;
+}
+
+.nft-grid-tile > div > :last-child {
+    margin-block-end: 0;
+}
+
+.nft-category-bottom {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-block-start: 3rem;
+}
+
+/* The banner's focal point, set per category as --banner-focal (category/banner.phtml). */
+.category-banner > img {
+    object-position: var(--banner-focal, 50% 50%);
+}
+
+/*
+ * Sticky header (skin flag `header-position: sticky`). The rows above the header bar (the USP
+ * topbar) scroll away and the bar stays: module.js publishes their height as --nft-header-inset
+ * and the bar's as --nft-header-stuck. Without JavaScript the whole header sticks.
+ * Sticky keeps the header in flow, so nothing below it moves.
+ */
+:root[data-nft-flag-header-position="sticky"] {
+    scroll-padding-block-start: calc(var(--nft-header-stuck, 0px) + 1rem);
+}
+
+:root[data-nft-flag-header-position="sticky"]:has(.c-jump-nav) {
+    scroll-padding-block-start: calc(var(--nft-header-stuck, 0px) + 4rem);
+}
+
+:root[data-nft-flag-header-position="sticky"] .page-header {
+    position: sticky;
+    inset-block-start: calc(-1 * var(--nft-header-inset, 0px));
+    z-index: 40;
+    background-color: var(--color-bg, #ffffff);
+}
+
+/* Parts that stick to the viewport's top edge stick below the header instead. */
+:root[data-nft-flag-header-position="sticky"] .c-jump-nav {
+    inset-block-start: var(--nft-header-stuck, 0px);
+}
+
+@media (width >= 64rem) {
+    :root[data-nft-flag-header-position="sticky"] .c-pdp-details > .c-brand-spotlight {
+        inset-block-start: calc(var(--nft-header-stuck, 0px) + 1rem);
+    }
+}
+
+@container bundle (inline-size >= 48rem) {
+    :root[data-nft-flag-header-position="sticky"] .bundle-summary {
+        inset-block-start: calc(var(--nft-header-stuck, 0px) + 1rem);
+    }
+}
+
+@container c-pdp (inline-size >= 64rem) {
+    :root[data-nft-flag-header-position="sticky"] :is(
+        .c-pdp--bundle-a > div:first-of-type,
+        .c-pdp--bundle-c > div:first-of-type,
+        .gallery--indexed .gallery-thumbs,
+        :is(.c-pdp--gallery-stack, .c-pdp--gallery-stack-index, .c-pdp--gallery-grid, .c-pdp--gallery-hero-grid):not([data-bundle-layout]) > div:last-of-type
+    ) {
+        inset-block-start: calc(var(--nft-header-stuck, 0px) + 1rem);
+    }
+
+    :root[data-nft-flag-header-position="sticky"] .gallery--indexed .gallery-thumbs {
+        max-block-size: calc(100dvh - var(--nft-header-stuck, 0px) - 2rem);
+    }
+
+    :root[data-nft-flag-header-position="sticky"] .gallery--indexed .gallery-slide {
+        scroll-margin-block-start: calc(var(--nft-header-stuck, 0px) + 1rem);
+    }
+}
+}

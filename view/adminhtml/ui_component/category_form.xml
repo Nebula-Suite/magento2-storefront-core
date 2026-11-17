@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="content">
+        <field name="nebula_grid_promo_block" sortOrder="60" formElement="select">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Grid Promo Block</label>
+                <notice translate="true">A CMS block shown as a band inside the product grid on the first page. Use shop setting follows Nebula NFT > Catalog.</notice>
+            </settings>
+        </field>
+        <field name="nebula_grid_promo_position" sortOrder="61" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Grid Promo After Row</label>
+                <notice translate="true">The band follows this many rows of products. Leave empty to use the shop setting.</notice>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="nebula_grid_tile_block" sortOrder="62" formElement="multiselect">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Grid Editorial Tile Blocks</label>
+                <notice translate="true">CMS blocks shown as one full width tile in the product grid on the first page. Pick several to rotate them (when rotation is on under Nebula NFT > Catalog). Leave empty to follow the shop setting.</notice>
+            </settings>
+        </field>
+        <field name="nebula_grid_tile_row" sortOrder="63" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Grid Editorial Tile Row</label>
+                <notice translate="true">The grid row the tile takes. Leave empty to use the shop setting.</notice>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="nebula_subcategory_nav" sortOrder="64" formElement="select">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Subcategory Nav</label>
+                <notice translate="true">The child categories as image cards above the product grid. Use shop setting follows Nebula NFT > Catalog.</notice>
+            </settings>
+        </field>
+        <field name="nebula_pdp_band_block" sortOrder="65" formElement="select">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Product Page Band Block</label>
+                <notice translate="true">A CMS block shown as a band below the details on the pages of products in this category. Use shop setting follows the parent category, then Nebula NFT > Catalog.</notice>
+            </settings>
+        </field>
+        <field name="nebula_bottom_block" sortOrder="65" formElement="select">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Category Bottom Block</label>
+                <notice translate="true">A CMS block shown after the product grid and pagination on this category's pages. Use shop setting follows the parent category, then Nebula NFT > Catalog.</notice>
+            </settings>
+        </field>
+        <field name="nebula_accent_color" sortOrder="66" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Accent Colour</label>
+                <notice translate="true">A hex, rgb() or hsl() colour for the pages of products in this category, offered to the theme as --category-accent. Leave empty to keep the theme's own colour.</notice>
+            </settings>
+        </field>
+    </fieldset>
+    <fieldset name="design">
+        <field name="nebula_gallery_variant" sortOrder="215" formElement="select">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Product Gallery</label>
+                <notice translate="true">The image gallery layout on the pages of products in this category. When a product sits in several categories, the deepest one that sets a layout wins.</notice>
+            </settings>
+        </field>
+    </fieldset>
+</form>

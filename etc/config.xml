@@ -1,0 +1,223 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <!--
+            CSP hardening (M3). Tighten the storefront script-src beyond Magento's
+            permissive default (which allows BOTH 'unsafe-inline' and 'unsafe-eval'):
+              - inline 0  → drop 'unsafe-inline'; injected inline scripts are no
+                            longer allowed. The theme's only inline scripts
+                            (theme-head no-flash, speculation rules) render through
+                            $secureRenderer, so Magento adds their sha256 hashes to
+                            the policy automatically.
+              - dynamic 0 → NOT nonce/'strict-dynamic'. Keeping 'self' effective is
+                            deliberate: it lets same-origin bundles (nft-core.js and
+                            the deferred feature bundles) and any module's own
+                            same-origin scripts load without per-tag nonces —
+                            robust for a distributable theme. 'strict-dynamic' would
+                            ignore 'self' and force a nonce on every <script src>.
+              - eval 0    → drop 'unsafe-eval' (P2, done). The theme runs the
+                            @alpinejs/csp Alpine build (web/ts/core.ts), whose
+                            evaluator needs no Function()/eval. x-data is bare
+                            (config via JSON islands), iframe/x-html directives were
+                            reworked (x-nfthtml). See docs/nft-csp-p2-plan.html.
+            Net storefront policy: script-src 'self' <sha256 inline hashes>
+            (+ core-whitelisted third-party hosts) — no 'unsafe-inline', no
+            'unsafe-eval'. A strict, eval-free script policy.
+            Mode is now ENFORCE (csp/mode/storefront/report_only 0) — flipped
+            2026-07-12 after a full report-only pass verified 0 script/style
+            violations across home/category/PDP/cart/checkout/login/contact/
+            search/compare on FPC MISS and HIT, plus add-to-cart and place-order.
+            reCAPTCHA (Google), product video (YouTube) and the analytics hosts
+            (Gtag/Analytics/Adwords) are whitelisted by their OWN core modules'
+            csp_whitelist.xml (merged when enabled), so NFT needs no additions.
+            To roll back to report-only, set report_only 1 (admin or config).
+
+            style-src hardening (P1). Same split as scripts, but styles need two
+            directives because content hashes only cover <style> ELEMENTS, never
+            style="" ATTRIBUTES:
+              - style-src self 1 / inline 0 → drop 'unsafe-inline' for elements.
+                The one static inline <style> ([x-cloak]) is allowed by a static
+                sha256 in csp_whitelist.xml; the dynamic skin and brand-colour
+                :root vars render through $secureRenderer (theme-head.phtml), which
+                adds their content hash per response. Injected <style> elements
+                are blocked.
+              - style-src-attr 'unsafe-inline' (added by Model\Csp\StyleAttrCollector,
+                frontend only) → keep the dynamic presentational style attributes
+                (swatch colours, review-star widths) working. Their values are
+                per-product/per-rating and cannot be hashed; moving them to JS
+                (CSSOM) would only trade the attr allowance for a FOUC. Style
+                attributes carry far less XSS leverage than <style> elements, so
+                this is the pragmatic strict posture.
+        -->
+        <csp>
+            <mode>
+                <storefront>
+                    <!-- Enforce the storefront policy (Magento default is report-only 1). -->
+                    <report_only>0</report_only>
+                </storefront>
+            </mode>
+            <policies>
+                <storefront>
+                    <scripts>
+                        <policy_id>script-src</policy_id>
+                        <self>1</self>
+                        <inline>0</inline>
+                        <eval>0</eval>
+                        <dynamic>0</dynamic>
+                    </scripts>
+                    <styles>
+                        <policy_id>style-src</policy_id>
+                        <self>1</self>
+                        <inline>0</inline>
+                    </styles>
+                </storefront>
+            </policies>
+        </csp>
+        <checkout>
+            <cart>
+                <!--
+                    Minicart variant image. The stock minicart flyout consumes Magento's
+                    `cart` customerData section, whose per-item `product_image` is resolved
+                    by ConfigurableProduct's ItemResolver from this key. Magento's default
+                    (`parent`) shows the configurable's base image, so selecting the orange
+                    shirt still showed the gray parent thumbnail. `itself` shows the chosen
+                    variant's own image, aligning the customerData minicart with the theme's
+                    cart page and the standalone checkout summary (both resolve the variant
+                    directly). Merchant-overridable in admin.
+                -->
+                <configurable_product_image>itself</configurable_product_image>
+            </cart>
+        </checkout>
+        <design>
+            <footer>
+                <!-- Magento_Theme defaults this to its own "Magento, Inc." line. An empty element does not override it in the merge, a single space does, and footerCopyright() trims it. -->
+                <copyright> </copyright>
+            </footer>
+        </design>
+        <nebula_nft>
+            <components>
+                <header_search_layout>panel</header_search_layout>
+                <header_panel_display>popover</header_panel_display>
+            </components>
+            <appearance>
+                <!-- Brand colours have no default: unset reads as empty, so the
+                     theme @theme defaults apply and no override <style> is emitted
+                     until an admin sets one. Light mode out of the box, toggle on. -->
+                <dark_mode_default>light</dark_mode_default>
+                <dark_mode_toggle>1</dark_mode_toggle>
+            </appearance>
+            <!--
+                The four component variants have NO default here, deliberately.
+
+                ThemeConfig::variant() resolves an explicit merchant choice first, then the active
+                skin's `variants` block, then the registry default. A default in this file is read
+                back by scopeConfig->getValue() as an ordinary stored value, indistinguishable from
+                a merchant's choice at that call site, so shipping one made the skin branch
+                unreachable: from 2026-07-14 until 2026-09-09 a skin manifest's `variants` block did
+                nothing on any install.
+
+                The shipped default now lives in one place, the variant manifests' `default` flag,
+                which Registry::default() returns and which is the last resort in the same
+                resolution. It carries the same four keys this block used to
+                (classic/inline/simple/standard), so an install with no skin is unaffected.
+            -->
+            <logo>
+                <!-- Footer logo on by default; nothing monochrome. Header logo uses Magento's design/header/* settings; dark_src empty (main logo in both modes). -->
+                <header_monochrome>0</header_monochrome>
+                <footer_enabled>1</footer_enabled>
+                <footer_monochrome>0</footer_monochrome>
+                <header_tagline/>
+            </logo>
+            <menu_link>
+                <label/>
+                <url/>
+                <arrow>0</arrow>
+            </menu_link>
+            <catalog>
+                <!-- Layered navigation: all filters collapsed on load by default. -->
+                <expand_first_filter>0</expand_first_filter>
+                <filters_presentation>auto</filters_presentation>
+                <!-- Product cards: show swatches and the buy button (Magento-like default). -->
+                <show_card_swatches>1</show_card_swatches>
+                <show_card_buttons>1</show_card_buttons>
+                <bundle_layout>a</bundle_layout>
+                <brand_line_attribute/>
+                <brand_line_aside/>
+                <in_stock_text/>
+                <show_card_in_stock_text>0</show_card_in_stock_text>
+                <card_size_attribute/>
+                <card_badge_attribute/>
+                <same_category_strip>0</same_category_strip>
+                <breadcrumb_category_path>0</breadcrumb_category_path>
+                <options_disclosure>0</options_disclosure>
+                <options_disclosure_label/>
+                <options_disclosure_collapsed>0</options_disclosure_collapsed>
+                <review_form_disclosure>0</review_form_disclosure>
+                <review_form_disclosure_label/>
+                <same_category_limit/>
+                <same_category_eyebrow/>
+                <same_category_link>0</same_category_link>
+                <brand_spotlight>0</brand_spotlight>
+                <brand_spotlight_brand_attribute>brand</brand_spotlight_brand_attribute>
+                <brand_spotlight_range_attribute/>
+                <bottom_block/>
+                <subcategory_nav>0</subcategory_nav>
+            </catalog>
+            <cart>
+                <delivery_row>0</delivery_row>
+                <delivery_row_label/>
+                <delivery_row_value/>
+                <eyebrow/>
+                <empty_title/>
+                <empty_message/>
+                <empty_button_label/>
+                <empty_button_url/>
+                <empty_image/>
+            </cart>
+            <contact>
+                <layout>single</layout>
+                <story_block>nft_contact_story</story_block>
+                <eyebrow/>
+                <heading/>
+                <intro/>
+                <button_label/>
+            </contact>
+            <register>
+                <layout>single</layout>
+                <story_block>nft_register_story</story_block>
+            </register>
+            <forgot_password>
+                <layout>single</layout>
+                <story_block>nft_forgot_password_story</story_block>
+            </forgot_password>
+            <login>
+                <eyebrow/>
+                <heading/>
+                <lead/>
+            </login>
+            <announcement_bar>
+                <alignment>center</alignment>
+            </announcement_bar>
+            <newsletter_band>
+                <enabled>0</enabled>
+            </newsletter_band>
+            <mobile_menu>
+                <heading/>
+                <footer_text/>
+                <footer_url/>
+            </mobile_menu>
+            <home>
+                <theme_sections>builder</theme_sections>
+            </home>
+            <performance>
+                <bfcache>1</bfcache>
+            </performance>
+            <speculation_rules>
+                <!-- Prefetch same-origin links on hover by default (low risk; private
+                     paths are excluded in di.xml). Set method to empty to disable. -->
+                <method>prefetch</method>
+                <eagerness>moderate</eagerness>
+            </speculation_rules>
+        </nebula_nft>
+    </default>
+</config>

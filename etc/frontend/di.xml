@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--
+        Emit the Speculation-Rules header (external ruleset) on frontend HTML
+        pages via the HeaderManager provider list, so it is applied on Http send
+        for both cache MISS and HIT (FPC/Varnish/CDN-safe), like the core
+        security headers. Merges into the base header provider list.
+    -->
+    <type name="Magento\Framework\App\Response\HeaderManager">
+        <arguments>
+            <argument name="headerProviderList" xsi:type="array">
+                <item name="nft-speculation-rules" xsi:type="object">Nebula\NftCore\Model\Response\HeaderProvider\SpeculationRules</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\View\Result\Page">
+        <plugin name="nebula_nft_noindex_not_found" type="Nebula\NftCore\Plugin\Result\NoindexNotFound"/>
+    </type>
+    <!--
+        T-05: NFT's enforce mode is NFT's, not the installation's. `etc/config.xml` ships
+        `csp/mode/storefront/report_only 0` at `<default>` scope, which reaches every store
+        view; this hands report-only back on a view running another theme, unless the
+        merchant has stored a value of their own at any scope, in which case their choice
+        stands. Frontend-only, so the admin mode is untouched.
+    -->
+    <type name="Magento\Csp\Model\Mode\ConfigManager">
+        <plugin name="nft_storefront_mode_follows_the_theme"
+                type="Nebula\NftCore\Plugin\Csp\StorefrontMode"
+                sortOrder="10"/>
+    </type>
+    <type name="Magento\CatalogWidget\Block\Product\ProductsList">
+        <plugin name="nft_not_salable_cache_key" type="Nebula\NftCore\Plugin\CatalogWidget\NotSalableCacheKey"/>
+        <plugin name="nft_card_cache_key" type="Nebula\NftCore\Plugin\CatalogWidget\CardCacheKey"/>
+    </type>
+    <type name="Magento\Customer\Controller\Account\Logout">
+        <plugin name="nft_logout_lands_on_home" type="Nebula\NftCore\Plugin\Customer\LogoutLandsOnHome"/>
+    </type>
+    <type name="Magento\Catalog\Helper\Data">
+        <plugin name="nft_breadcrumb_category_path" type="Nebula\NftCore\Plugin\Catalog\BreadcrumbCategoryPath"/>
+    </type>
+    <type name="Magento\Catalog\Model\Config">
+        <plugin name="nft_card_field_attributes" type="Nebula\NftCore\Plugin\Catalog\CardFieldAttributes"/>
+    </type>
+    <type name="Nebula\NftCore\Observer\HomeThemeSections">
+        <arguments>
+            <argument name="page" xsi:type="object">Magento\Cms\Model\Page</argument>
+        </arguments>
+    </type>
+    <!--
+        A builder made static block or page prints its raw JSON when the builder is not installed, and
+        the unbroken line makes the whole page scroll sideways.
+    -->
+    <type name="Magento\Cms\Block\Block">
+        <plugin name="nft_hide_unrendered_builder_block"
+                type="Nebula\NftCore\Plugin\Cms\HideUnrenderedBuilderBlock"/>
+    </type>
+    <type name="Magento\Cms\Block\Page">
+        <plugin name="nft_hide_unrendered_builder_page"
+                type="Nebula\NftCore\Plugin\Cms\HideUnrenderedBuilderBlock"/>
+    </type>
+    <type name="Magento\Cms\Block\Widget\Block">
+        <plugin name="nft_hide_unrendered_builder_widget_block"
+                type="Nebula\NftCore\Plugin\Cms\HideUnrenderedBuilderBlock"/>
+    </type>
+    <!--
+        The card never calls CurrentCustomer, but building one builds App\View, which installs a new
+        layout builder. Created mid render (the content product carousel), the next layout build()
+        then regenerates the page structure and drops every block created so far.
+    -->
+    <type name="Nebula\NftCore\Block\Product\Listing\ConfigurableCard">
+        <arguments>
+            <argument name="currentCustomer" xsi:type="object">Magento\Customer\Helper\Session\CurrentCustomer\Proxy</argument>
+        </arguments>
+    </type>
+    <!-- Layered page handles and the handle that turns their filters into the off-canvas panel. -->
+    <type name="Nebula\NftCore\Observer\FiltersPresentation">
+        <arguments>
+            <argument name="offcanvasHandles" xsi:type="array">
+                <item name="catalog_category_view_type_layered" xsi:type="string">nft_filters_offcanvas_category</item>
+                <item name="catalogsearch_result_index" xsi:type="string">nft_filters_offcanvas_search</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

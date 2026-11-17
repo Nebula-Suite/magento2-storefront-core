@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Nebula NFT — category bottom block: an authored CMS block after the product grid and
+ * pagination, on every page of the listing. Renders nothing when no block applies or the block
+ * is missing or disabled. The block's components carry the look; module.css only sets the width.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+
+use Nebula\NftCore\Block\Category\BottomBlock;
+use Nebula\NftCore\ViewModel\CategoryBottom;
+
+/** @var CategoryBottom|null $bottom */
+$bottom = $block->getData('category_bottom');
+/** @var BottomBlock|false $cmsBlock */
+$cmsBlock = $block->getChildBlock('bottom_cms_block');
+if (!$bottom instanceof CategoryBottom || !$cmsBlock) {
+    return;
+}
+
+$cmsBlock->setData('category_identities', $bottom->categoryIdentities());
+$identifier = $bottom->identifier();
+if ($identifier === null) {
+    return;
+}
+
+$html = trim((string) $cmsBlock->setBlockId($identifier)->toHtml());
+if ($html === '') {
+    return;
+}
+?>
+<div class="nft-category-bottom"><?= /* @noEscape */ $html ?></div>

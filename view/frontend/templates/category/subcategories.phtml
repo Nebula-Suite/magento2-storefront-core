@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Nebula NFT — subcategory nav: the current category's children as image cards above the product grid.
+ * Renders nothing when the nav is off for this category or there are no children. Styled by module.css.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Nebula\NftCore\ViewModel\SubcategoryNav;
+
+/** @var SubcategoryNav|null $nav */
+$nav = $block->getData('subcategory_nav');
+$items = $nav instanceof SubcategoryNav ? $nav->items() : [];
+if ($items === []) {
+    return;
+}
+?>
+<nav class="nft-subcats" aria-label="<?= $escaper->escapeHtmlAttr(__('Subcategories')) ?>">
+    <ul role="list">
+        <?php foreach ($items as $item) : ?>
+            <li>
+                <a href="<?= $escaper->escapeUrl($item['url']) ?>">
+                    <span>
+                        <?php if ($item['src'] !== '') : ?>
+                            <img src="<?= $escaper->escapeUrl($item['src']) ?>"
+                                 srcset="<?= $escaper->escapeHtmlAttr($item['srcset']) ?>"
+                                 sizes="(min-width: 768px) 12rem, 40vw"
+                                 alt="" width="240" height="300" loading="lazy" decoding="async">
+                        <?php endif; ?>
+                    </span>
+                    <span><?= $escaper->escapeHtml($item['name']) ?></span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</nav>
