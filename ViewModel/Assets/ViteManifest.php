@@ -18,7 +18,7 @@ use Nebula\NftCore\Model\Theme\FallbackDirs;
  *
  * Because filenames are content-hashed, a rebuilt bundle is a NEW url, so the
  * browser never serves a stale bundle — this replaces the fragile
- * `static/version<N>` workaround (see HANDOVER.md) with proper cache-busting.
+ * `static/version<N>` workaround with proper cache-busting.
  *
  * The manifest is read once per request, from the FIRST theme in the active fallback chain that
  * ships one (T-06). A child theme with its own `web/dist` therefore serves its own hashes, and a

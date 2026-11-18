@@ -11,7 +11,7 @@ use Magento\Framework\Message\ManagerInterface;
 /**
  * Sends a signed out customer to the home page with a success message instead of core's
  * empty logoutSuccess page. The header reset is not done here: the customerData store
- * wipes its cache when the page's isLoggedIn flag changes (see skills/nft-customer-data).
+ * wipes its cache when the page's isLoggedIn flag changes.
  */
 class LogoutLandsOnHome
 {

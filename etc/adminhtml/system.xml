@@ -17,7 +17,7 @@
                  (e.g. qoliber_nebula) fatals the whole admin System Config page when that
                  package is absent: Structure::getTabs() synthesises a tab with no id and
                  Iterator::setElements() reads $lastElement['id']. NFT must configure
-                 standalone (see AGENTS.md: render/configure without optional Qoliber packages). -->
+                 standalone (render/configure without optional Qoliber packages). -->
             <tab>nebula</tab>
             <resource>Nebula_NftCore::config</resource>
             <group id="skin" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
