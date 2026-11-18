@@ -46,24 +46,24 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 - **Pro settings show locked in Free.** Without `Nebula_NftPro`, every config path in `ProTier::CONFIG_PATHS` renders disabled with a `nebula-pro-badge` and no inherit checkbox, and a section save drops Pro paths and Pro option values. Variant pickers show Pro variants greyed and unpickable, including ones whose manifest no longer ships in Free. On Nebula's category form every `ProTier::CATEGORY_ATTRIBUTES` field is disabled with a Pro note. `VariantPicker` and `CategoryFormFields` take `Edition`; a `di.xml` constructing them positionally must add it.
 - **Pro tier list and edition marker.** `Nebula\NftCore\Model\Edition::isPro()` is true when `Nebula_NftPro` is enabled. `Nebula\NftCore\Model\Edition\ProTier` lists the Pro config paths, variants, category attributes and option values; anything not listed is Free.
 - **`css/nft.css` module asset.** A module that also runs on Luma ships its Luma-facing `module.css` and an NFT-only `view/frontend/web/css/nft.css`. `Block\Assets::moduleStylesheets()` links every `nft.css` after every `module.css`, collected by a third `Registry` virtualType (`NftCssRegistry`). Nebula_Passkey is the first user.
-- **Key fact tile formats (#944).** `nebula_nft/catalog/key_fact_tile_formats` (store scope, one line per
+- **Key fact tile formats.** `nebula_nft/catalog/key_fact_tile_formats` (store scope, one line per
   attribute code, `length_mm = Length | {value} mm`) gives the product page tiles their own label and value
   format. Either part may be left out; attributes without a line, the placement under the name and the
   specifications table keep the attribute label and raw value. `ProductHeading::tileFacts()`.
-- **Account and Cart Display (#1023).** `nebula_nft/components/header_panel_display` picks how the header
+- **Account and Cart Display.** `nebula_nft/components/header_panel_display` picks how the header
   account menu and mini cart open: `popover` (under the icon, the default) or `side` (a modal side panel,
   a native `<dialog>`). Any other stored value reads as the popover. `ThemeConfig::headerPanelDisplay()`.
   The side panels open through `commandfor`/`command`, with a script fallback for browsers without it
   (Firefox before 144, Safari before 26.2).
-- **Header Search Layout (#939).** `nebula_nft/components/header_search_layout` picks how the search
+- **Header Search Layout.** `nebula_nft/components/header_search_layout` picks how the search
   opens from the header icon: `sheet` (Compact sheet under the icon) or `panel` (Header wide panel, the
   default). Any other stored value reads as the panel, and the data patch `MigrateHeaderSearchLayoutValues`
   rewrites the retired `takeover` value onto `panel` so the admin select matches the storefront.
-- **In stock line on product cards (#916).** `nebula_nft/catalog/show_card_in_stock_text` (default off) shows
+- **In stock line on product cards.** `nebula_nft/catalog/show_card_in_stock_text` (default off) shows
   the In Stock Text under the price on salable cards, in the category grid, search and the product slider,
   with the PDP's `c-stock-line` styling. A plugin on `ListItem::getStockLine()` can return a low stock
   message instead.
-- **Category accent colour on the product page (#912).** A category can carry `nebula_accent_color` (a hex,
+- **Category accent colour on the product page.** A category can carry `nebula_accent_color` (a hex,
   rgb() or hsl() colour, set under Promotions > Product page). The product page emits it as
   `--category-accent` on `.c-pdp-page` (wrapping the gallery, jump bar and band), taken from the category at `eyebrow_category_depth`, whatever the eyebrow
   source. No value, no property. Surface and ink are the skin's to derive. Needs the data patch
@@ -72,13 +72,13 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 - **Category path in product breadcrumbs.** `nebula_nft/catalog/breadcrumb_category_path` (default
   off): a product page opened without a category in its URL shows Home, the path to the product's
   deepest active category (the one `CategoryResolver` picks for the strip and brand spotlight) and
-  the product, instead of Home and the product (#868).
+  the product, instead of Home and the product.
 - **Product eyebrow source and badge.** `nebula_nft/catalog/eyebrow_source` (`brand` by default, `category`
   or `none`) picks the line above the product name. `category` links the product's category at
   `eyebrow_category_depth` (1 is the top menu category), optionally prefixed with its two digit menu
   position (`eyebrow_category_position`). `eyebrow_badge_attribute` shows an attribute value as a pill at
-  the end of the line. `ViewModel\ProductHeading::categoryEyebrow()` and `badge()` read them (#869).
-- **Category bottom block (#866).** `nebula_nft/catalog/bottom_block` (default empty, so off) names a
+  the end of the line. `ViewModel\ProductHeading::categoryEyebrow()` and `badge()` read them.
+- **Category bottom block.** `nebula_nft/catalog/bottom_block` (default empty, so off) names a
   CMS block shown after the product grid and pagination on every page of a category listing. A
   category overrides it with `nebula_bottom_block` (a block, "No bottom block", or follow the parent
   category, then the shop setting), so subcategories show their department's block.
@@ -87,9 +87,9 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 - `Model\Search\ProductSuggestions`: the header dropdown's layer-based product lookup as a service, shared
   by `nft/search/suggest` and Nebula_Find's `find/suggest`.
 - **`ThemeConfig::headerClasses()`**: the `classes` slots of the resolved header manifest, so a
-  header template takes its restylable classes from the manifest (#727).
+  header template takes its restylable classes from the manifest.
 
-- **Key facts as tiles and an in stock line on the product page (#870).**
+- **Key facts as tiles and an in stock line on the product page.**
   `nebula_nft/catalog/key_fact_placement` (default `title`, today's list under the name) takes `tiles`:
   the SKU, and the brand when `brand_line_attribute` is set, stay as rows under the name, and the
   `key_fact_attributes` facts show as tiles after the short description. `in_stock_text` (default empty)
@@ -101,14 +101,14 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   the other card fields, so the attribute needs no Used in Product Listing flag.
 - **Subcategory nav follows the page container token.** `.nft-subcats` reads `--container-page`
   (fallback `80rem`), so it stays aligned when a skin widens the page.
-- **Readable text on the admin secondary colour (#1053).** Setting the secondary brand colour now also
+- **Readable text on the admin secondary colour.** Setting the secondary brand colour now also
   emits `--color-on-secondary` (white or near black by luminance).
 - **Readable text on the admin tertiary colour.** Setting the tertiary brand colour now also emits
   `--color-on-tertiary` (white or near black by luminance), as the primary colour does for on-primary.
-- **Grid tile chrome tokens (#679).** `.nft-grid-tile` takes `--grid-tile-padding` (default
+- **Grid tile chrome tokens.** `.nft-grid-tile` takes `--grid-tile-padding` (default
   `1.5rem`), `--grid-tile-border` (default a 1px `--color-border` line) and `--grid-tile-bg` (default
   `--color-surface`), so a skin can run the tile flush and tinted. Unset, it renders as before.
-- **Metric adjusted skin font fallback (#580).** The font download also writes a
+- **Metric adjusted skin font fallback.** The font download also writes a
   `<Family> fallback` face that reshapes a local font (Arial, Georgia and a few more) with
   `size-adjust` and the ascent, descent and line gap overrides measured from the webfont, and the
   font token names it right after the family, so the page no longer shifts when the webfont swaps in.
@@ -120,38 +120,38 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 - **Skin layout flags.** A skin manifest's `flags` entries whose name and string value are
   `[a-z0-9-]` words render as `<html data-nft-flag-<name>="<value>">`, so a skin selects an NFT
   layout option by name instead of shipping CSS. Nothing else in `flags` is emitted.
-- **More from this category heading (#635).** `nebula_nft/catalog/same_category_eyebrow` (default
+- **More from this category heading.** `nebula_nft/catalog/same_category_eyebrow` (default
   empty) sets a translatable label above the "More from <category>" heading, and
   `same_category_link` (default off) adds an "Explore the collection" link to the category beside
   it. `SameCategory::getEyebrow()` and `getCategoryLink()` read them.
-- **Listing card for content product lists (#633).** `Block\Product\ProductCards` loads products by id
+- **Listing card for content product lists.** `Block\Product\ProductCards` loads products by id
   with the listing attributes and indexed prices, and hands out the `ListItem` card wired as on the
   category grid, so a list outside the catalog renders the same card with its brand, chips and size.
-- **Product page brand line text (#638).** `nebula_nft/catalog/brand_line_aside` (default empty) sets a
+- **Product page brand line text.** `nebula_nft/catalog/brand_line_aside` (default empty) sets a
   text shown at the end of the brand line, opposite the brand, per store view. It shows only on
   products that have a brand line. `ProductHeading::brandAside()` reads it, and the theme styles it
   with `.c-pdp__brand-aside`.
-- **Empty cart image (#639).** `nebula_nft/cart/empty_image` (empty by default) takes an image upload
+- **Empty cart image.** `nebula_nft/cart/empty_image` (empty by default) takes an image upload
   (jpg, png, gif, webp, avif) for the empty cart block. `ViewModel\CartConfig::emptyImageUrl()` resolves it
   from `pub/media/nebula/cart/` or, for a seeded file, the media root, and returns an empty string when the
   file is missing.
-- **Cart eyebrow and empty cart block (#622).** `nebula_nft/cart/eyebrow` sets a line above the cart
+- **Cart eyebrow and empty cart block.** `nebula_nft/cart/eyebrow` sets a line above the cart
   heading. `empty_title`, `empty_message`, `empty_button_label` and `empty_button_url` set a block an
   empty cart shows in place of the stock message; `empty_button_url` takes a store path or a full URL
   and falls back to the home page. All are empty by default, which renders nothing new.
   `ViewModel\CartConfig` reads them.
-- **Sign in form copy (#617).** `nebula_nft/login/eyebrow`, `heading` and `lead` (all empty by default)
+- **Sign in form copy.** `nebula_nft/login/eyebrow`, `heading` and `lead` (all empty by default)
   set the line above the sign in heading, the heading itself and a line under it per store view. Empty
   keeps no eyebrow, "Sign In" and no lead. The submit button keeps its own "Sign In" label.
   `ViewModel\LoginForm` reads them.
-- **Newsletter band button and placeholder (#864).** `nebula_nft/newsletter_band/button_text` and
+- **Newsletter band button and placeholder.** `nebula_nft/newsletter_band/button_text` and
   `placeholder` (empty by default) set the band's subscribe label and email placeholder per store view.
   Empty keeps "Subscribe" and "Enter your email". The footer form is unchanged.
-- **Newsletter band setting (#613).** `nebula_nft/newsletter_band/enabled` (default off) shows a full
+- **Newsletter band setting.** `nebula_nft/newsletter_band/enabled` (default off) shows a full
   width newsletter signup above the footer. `eyebrow`, `heading`, `text` and `consent` set its copy per
   store view; an empty heading or text falls back to the theme default, and the consent note keeps
   links. `ViewModel\NewsletterBand` reads them.
-- **Product card brand, chips and size (#553).** Product cards (listing, search, related, upsell,
+- **Product card brand, chips and size.** Product cards (listing, search, related, upsell,
   cross-sell and the catalog widget) can show three optional attribute lines, all off by default.
   `nebula_nft/catalog/show_card_brand` (default off) shows the product page's
   `brand_line_attribute` above the name. `card_chip_attributes` (default empty) lists up to two
@@ -160,16 +160,16 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   `Plugin\Catalog\CardFieldAttributes` adds their codes to the listing collections so no card
   loads a product. `Model\Product\AttributeText` resolves option labels from the cached option
   list instead of one query per value, and `ProductHeading` now uses it too.
-- **Cart delivery row (#593).** `nebula_nft/cart/delivery_row` (default off) adds a Delivery row,
+- **Cart delivery row.** `nebula_nft/cart/delivery_row` (default off) adds a Delivery row,
   "Calculated at checkout", to the cart totals while a physical quote has no shipping method. Once one
   is chosen the shipping total shows in its place. `delivery_row_label` and `delivery_row_value` set
   the wording (default empty, which reads "Delivery" and "Calculated at checkout", translatable).
-- **Product page band (#599).** A CMS block shown as a full width band below the product details,
+- **Product page band.** A CMS block shown as a full width band below the product details,
   above reviews. `nebula_nft/catalog/pdp_band` (default off) and `pdp_band_block` set it per store; a
   category overrides it with `nebula_pdp_band_block` (a block, "No band", or the shop setting), and
   a subcategory with no value follows its parent. The category is the one `CategoryResolver` picks.
   `ViewModel\PdpBand` resolves the block, and the theme styles its markup with `.c-pdp-band`.
-- **Product profile panel (#598).** An opt in panel at the end of the product buy box built from
+- **Product profile panel.** An opt in panel at the end of the product buy box built from
   attributes named in config (`nebula_nft/catalog/profile_enabled`, default off): a title attribute
   (`profile_title_attribute`, its label is the caption), comma separated fact attributes
   (`profile_fact_attributes`), a chip list from a multiselect or comma separated text attribute
@@ -177,11 +177,11 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   label above the title is `profile_eyebrow` (default "Product profile"). Parts without a value are
   left out, and a product with no title, facts or chips renders no panel. `Block\Product\Profile`
   renders it; `Model\Product\AttributeText` turns an attribute code into its label and display text.
-- **Subcategory image nav (#591).** The current category's children as image cards above the product
+- **Subcategory image nav.** The current category's children as image cards above the product
   grid: active, in menu, in position order, a tinted box where a child has no image. Off by default
   (`nebula_nft/catalog/subcategory_nav`); a category forces it on or off with
   `nebula_subcategory_nav`. `ViewModel\SubcategoryNav` builds the cards, styled in `module.css`.
-- **Grid editorial tile (#591, #630).** CMS blocks shown as one full width tile on a grid row of a
+- **Grid editorial tile.** CMS blocks shown as one full width tile on a grid row of a
   category's first product page. `nebula_nft/catalog/grid_tile` (default off), `grid_tile_block`,
   `grid_tile_row` (empty means row 2) and `grid_tile_rotation` (`off` or `rotate`) set it per store; a
   category overrides the blocks and row with `nebula_grid_tile_block` (now a multiselect, stored comma
@@ -193,62 +193,62 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   `nebula_grid_tile_position`) is read for one release when no row is set, converted to a row for four
   columns, and is no longer editable. `ViewModel\GridTile` resolves the slot, and `GridTile::placement()`
   moves a tile on the promo band's row one row down.
-- **Contact form copy (#605).** `nebula_nft/contact/eyebrow`, `heading` and `button_label` (all empty by
+- **Contact form copy.** `nebula_nft/contact/eyebrow`, `heading` and `button_label` (all empty by
   default) set the line above the contact form heading, the heading itself and the submit label per store view.
   Empty keeps no eyebrow, "Contact Us" and "Submit", so other forms keep their own "Submit".
 - **Review form disclosure.** `nebula_nft/catalog/review_form_disclosure` (default off) puts the
   product page write a review form behind a native details/summary, closed on load. `review_form_disclosure_label`
   sets the summary text (default "Share your experience", translatable). A link to `#review-form` opens it.
-- **Custom options disclosure (#595).** `nebula_nft/catalog/options_disclosure` (default off) wraps the product page
+- **Custom options disclosure.** `nebula_nft/catalog/options_disclosure` (default off) wraps the product page
   custom options in a native details/summary. `options_disclosure_label` sets the summary text (default
   "Customize", translatable) and `options_disclosure_collapsed` starts it closed. A required option or a
   preselected value always renders it open.
-- **Product page brand line, key facts and related fallback (#592).**
+- **Product page brand line, key facts and related fallback.**
   `nebula_nft/catalog/brand_line_attribute` (default empty) shows an attribute's value above the
   product name. `key_fact_attributes` lists the attributes under the name, in order, with a
   label and value per fact (default empty, which keeps the built-in SKU, color, material and size). `same_category_strip` gains a third
   value, 2, that shows the "More from <category>" row only when the product has no related
   products, and `same_category_limit` sets its product count. `ViewModel\ProductHeading` reads
   the brand line and the facts.
-  Key facts skip a configurable product's super attributes, so they never repeat its swatches (#607).
-- **Grid promo band (#565).** A CMS block shown as a full width row after row N of a category's
+  Key facts skip a configurable product's super attributes, so they never repeat its swatches.
+- **Grid promo band.** A CMS block shown as a full width row after row N of a category's
   first product page. `nebula_nft/catalog/grid_promo` (default off), `grid_promo_block` and
   `grid_promo_position` (default 2 rows) set it per store; a category overrides both with
   `nebula_grid_promo_block` (a block, "No promo", or the shop setting) and
   `nebula_grid_promo_position`. `ViewModel\GridPromo` resolves the slot.
-- **Contact page split layout (#560).** `nebula_nft/contact/layout` picks single (the form only,
+- **Contact page split layout.** `nebula_nft/contact/layout` picks single (the form only,
   default) or split, which puts the `nft_contact_story` CMS block on the left and the form on the
   right. `ViewModel\ContactLayout` resolves the setting, and an unknown value or an empty story
   block keeps the single column.
-- **Product page CMS slots and a same category strip (#559).** Two widget containers on the product
+- **Product page CMS slots and a same category strip.** Two widget containers on the product
   page, `nft.product.buybox.after` and `nft.product.details.after`, and an opt in "More from
   <category>" row (`nebula_nft/catalog/same_category_strip`, default off). The layout composer now
   accepts `as` and `label` on a container.
-- **Theme home sections setting (#551).** `nebula_nft/home/theme_sections` decides whether the
+- **Theme home sections setting.** `nebula_nft/home/theme_sections` decides whether the
   home page keeps the theme's hero, features strip and promo: hide them when the page holds Nebula
   Content builder content (default), always show, or always hide. The observer adds the
   `nft_home_sections_off` handle, which the theme uses to remove the three blocks.
-- **Product highlights panel (#557).** `ViewModel\ProductHighlights` builds a product page panel from
+- **Product highlights panel.** `ViewModel\ProductHighlights` builds a product page panel from
   attributes mapped under `nebula_nft/product_highlights`: a heading, a title attribute, fact attributes,
   one list attribute (multiselect options, or text split per line) and a link to the current or deepest
   category. Off by default; unknown codes and empty values are left out. The category link alone never
   makes a panel: at least one title, fact or list value is required.
-- **Bundle page layout setting (#297).** `nebula_nft/catalog/bundle_layout` picks layout A, B or C
+- **Bundle page layout setting.** `nebula_nft/catalog/bundle_layout` picks layout A, B or C
   for bundle product pages at store view scope, default A. A bundle product can override it with
   the `nebula_bundle_layout` attribute (Design section, store view scope, "Use shop setting" by
   default). `Model\BundleLayout` resolves the product value, else the shop setting, else A.
-- **`ViewModel\ProductStrip` (#295).** Records for the recently viewed and recently compared
+- **`ViewModel\ProductStrip`.** Records for the recently viewed and recently compared
   strips, with the price in the base currency, and the current currency's rate, format and labels
   for the page that shows them.
 
-- **`DownloadableData::cards()` (#291).** One card per downloadable link (title, initials, price
+- **`DownloadableData::cards()`.** One card per downloadable link (title, initials, price
   label, checked state, sample URL) for the link picker, and an `i18n.chooseLink` string in the
   live-price payload.
 
 - **`ViewModel\OptionalViewModel`**, a resolver for view models from packages the stack does
   not require: `get($class)` returns the shared instance or null when the class is missing or
   unbuildable, cached per class. Exists so theme layouts can stop naming external classes as
-  object arguments, where a missing class is a storefront-wide 500 (#153).
+  object arguments, where a missing class is a storefront-wide 500.
 - **`ViewModel\OrderPages`**, for the customer account's order pages: each line's chosen options
   (read by Nebula_Checkout's `OrderItemOptions` when the checkout is installed, a soft seam covered
   by `CrossStackSeamTest`) and the tabs to an order's invoices, shipments and refunds. The
@@ -321,7 +321,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   provider, with an admin *Performance* group (method / eagerness; defaults `prefetch` / `moderate`,
   private paths, the store switcher and search results (`catalogsearch`) excluded). Links are also excluded by markup (`.no-preload`,
   `.do-not-prerender`, `[download]`, `[rel~=nofollow]`, `[target]`, set in di.xml as
-  `excludeSelectors`), the ruleset is tagged `nebula-nft`, and eagerness offers `immediate` (#344).
+  `excludeSelectors`), the ruleset is tagged `nebula-nft`, and eagerness offers `immediate`.
 - **Admin appearance configuration** — brand primary/secondary/tertiary colours, default colour mode and
   light/dark toggle, a logo group (dark-mode logo, monochrome header/footer logo, footer logo on/off), and a
   catalog group (expand first layered filter, show card swatches, show card buy button).
@@ -330,23 +330,23 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 
 ### Changed
 
-- **Root custom properties in a `<style>` tag (#1081).** The skin and brand-colour custom properties no longer
+- **Root custom properties in a `<style>` tag.** The skin and brand-colour custom properties no longer
   ride a `style` attribute on `<html>` (about 120 declarations on one element). `Block\ThemeHead::rootVarsCss()`
   returns them as one `:root{…}` rule, which the theme's `theme-head.phtml` renders through `$secureRenderer`,
   so the content hash lands in `style-src` and `Plugin\PageCachePolicies` replays it on a cache hit.
   `Observer\SetColorModeAttribute` keeps only the `data-*` attributes. Computed values are unchanged.
 
-- **Promotions tab on Nebula's category form (#651).** Every NFT category field now sits in one top level
+- **Promotions tab on Nebula's category form.** Every NFT category field now sits in one top level
   Promotions tab after Content, in all four views, split into Category hero (empty here, Pro's launcher
   goes in it), Product grid, Product page and Menu and navigation. The product gallery leaves Design, the
   subcategory nav and menu text no longer sit in Display Settings and General, and the stray Content tab is
   gone. Each section has a stable id (`nebula_promotions_*`). `nebula_grid_tile_position` is read only, its
   note pointing to Tile Row.
-- **Card swatches honour core's "Show Swatches in Product List" (#305).** With
+- **Card swatches honour core's "Show Swatches in Product List".** With
   `catalog/frontend/show_swatches_in_product_list` off, product cards show no swatches whatever
   `nebula_nft/catalog/show_card_swatches` says; NFT's toggle can only narrow core's.
 - **`Block\SwatchSize`** hands the theme's view.xml `swatch_image` and `swatch_thumb` sizes to the swatch
-  templates as CSS custom properties (#305).
+  templates as CSS custom properties.
 - `Block/Globals` renders the real `isLoggedIn` state, read from `httpContext` `CONTEXT_AUTH` so it stays
   FPC-safe, letting the customer-data store reconcile auth on load. Without it the header could stay
   logged-in after logout.
@@ -359,7 +359,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 
 - **The home hero hands the h1 to the content**. `HomeThemeSections` adds
   the `nft_home_hero_h2` handle when the hero stays above content that prints its own h1.
-- **Header Search Layout reaches the in-row field (#1019).** With the compact sheet chosen, the results of the field
+- **Header Search Layout reaches the in-row field.** With the compact sheet chosen, the results of the field
   in the Compact, Centered (Inline Header Search) and Stacked headers hang from the field as a card about 36rem
   wide from 1024px up, instead of dropping across the full header. The wide panel keeps today's drop.
 - **Child themes resolve like themes (T-06).** The Vite manifest, the skin and variant registries and
