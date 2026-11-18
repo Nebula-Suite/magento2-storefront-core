@@ -21,7 +21,7 @@ use Psr\Log\LoggerInterface;
  * Core demotes any physical theme it cannot find on disk and never reverses that. A demoted theme
  * without a physical ancestor takes the whole storefront down with "Unable to find a physical
  * ancestor", and because theme rows are cached without tags the outage only shows after the next
- * cache flush (nebula-frontend#1380).
+ * cache flush.
  */
 class RegistrationGuard
 {

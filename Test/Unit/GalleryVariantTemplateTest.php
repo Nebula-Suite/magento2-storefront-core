@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * The PDP gallery template on every gallery manifest the tier ships. The registry gives each
  * manifest a default `template`, so a variant without its own phtml must still render the generic
- * gallery instead of fetching a file that does not exist (Siteation/nebula-frontend#1322).
+ * gallery instead of fetching a file that does not exist.
  */
 final class GalleryVariantTemplateTest extends TestCase
 {

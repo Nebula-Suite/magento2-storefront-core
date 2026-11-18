@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The menu dispatcher on both tiers: inline is the Free default, and the left, shop, megamenu and
- * departments variants ship with Nebula_NftPro (Siteation/nebula-frontend#1292).
+ * departments variants ship with Nebula_NftPro.
  */
 final class MenuTierRenderTest extends TestCase
 {

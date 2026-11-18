@@ -22,7 +22,7 @@ use Nebula\NftCore\ViewModel\ThemeConfig;
 use Psr\Log\LoggerInterface;
 
 /**
- * Free and Pro render assertions for the tier seams (Siteation/nebula-frontend#1282).
+ * Free and Pro render assertions for the tier seams.
  *
  * CI runs every unit suite twice: the Pro job with the whole harness, and the Free job with
  * `nebula/magento2-nft-pro` removed from it, which is the harness's equivalent of
@@ -40,7 +40,7 @@ use Psr\Log\LoggerInterface;
  */
 trait TierRendering
 {
-    /** Equals Edition::PRO_MODULE (Siteation/nebula-frontend#1283). */
+    /** Equals Edition::PRO_MODULE. */
     private const PRO_MODULE = 'Nebula_NftPro';
 
     /**

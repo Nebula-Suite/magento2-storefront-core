@@ -59,7 +59,7 @@
                     A module that needs its own blocks kept through the strip declares them itself,
                     in the keptBlocks argument of StripRules in its own di.xml, and needs no entry
                     in this file. Passkey's four account handles and both landing page modules were
-                    converted that way (nebula-frontend#146). The two entries below were not, and
+                    converted that way. The two entries below were not, and
                     the reason is the same in both cases: keptBlocks keeps blocks and nothing
                     else, deliberately, and neither of these files can be reduced to a list of
                     block names.

@@ -23,7 +23,7 @@ use Nebula\NftCore\ViewModel\ShippingEstimator;
 require_once __DIR__ . '/_files/generated-code.php';
 
 /**
- * The cart totals' Delivery row (nebula-frontend#593).
+ * The cart totals' Delivery row.
  *
  * Core lists no shipping line until a method is chosen, so the cart total reads as if delivery
  * were free. The placeholder fills that gap and must give way to the real shipping line the

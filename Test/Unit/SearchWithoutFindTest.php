@@ -11,7 +11,7 @@ use Nebula\NftCore\ViewModel\OptionalViewModel;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The Free search result page and its filters, with Nebula_Find absent (Siteation/nebula-frontend#1298).
+ * The Free search result page and its filters, with Nebula_Find absent.
  *
  * Find is Pro. The theme reaches it only through an empty child block and OptionalViewModel, so
  * without it the page renders core's results and core's filter links.

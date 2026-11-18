@@ -73,7 +73,7 @@
             Additive, so it changes nothing on an install that still has those modules. It is the
             difference between working by inheritance and working by declaration. The hosts belong
             to whoever owns the storefront policy, which is NFT, so nebula-pro does not declare
-            them (nebula-frontend#201).
+            them.
         -->
         <policy id="frame-src">
             <values>

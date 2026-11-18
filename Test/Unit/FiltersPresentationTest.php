@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Sidebar or off-canvas layered filters (Siteation/nebula-frontend#943).
+ * Sidebar or off-canvas layered filters.
  *
  * Filters only reached the page through a sidebar column, so a one column category or search
  * page had none. Automatic keeps the sidebar where the layout has one; the off-canvas setting

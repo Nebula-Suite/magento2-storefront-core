@@ -16,7 +16,7 @@ use Symfony\Component\Console\Output\OutputInterface;
  * passed`, thrown from the view fallback the first time a template is looked up. The sentence
  * describes a missing parameter; the cause is a theme row claiming a directory the install does
  * not have. Nothing connects the two, and the distance between them sent a careful reading of the
- * framework to a proposed framework patch (nebula-frontend#190).
+ * framework to a proposed framework patch.
  *
  * Exit code is deliberate: a row nobody selected is reported and passes, because it costs nothing
  * until it is chosen; a row selected at any scope fails, because that scope's storefront is

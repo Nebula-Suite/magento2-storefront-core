@@ -19,7 +19,7 @@ use Nebula\NftCore\Model\ActiveTheme;
  * the page may frame anything. NFT ships `csp/mode/storefront/report_only 0` against Magento's
  * default of `1`, and accepts a real cost for enforcing — an undeclared host is a broken feature
  * rather than a console line — so paying that on `script-src` and `style-src` while `frame-src`
- * permits everything is not a coherent posture (nebula-frontend#211).
+ * permits everything is not a coherent posture.
  *
  * WHY IT IS SAFE TO DROP, and why only this directive. Braintree's `frame-src` list names eight
  * hosts beside the wildcard and every one is MERCHANT-side: `www.paypal.com`,

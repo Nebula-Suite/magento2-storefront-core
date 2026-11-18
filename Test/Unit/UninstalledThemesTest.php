@@ -27,7 +27,7 @@ require_once __DIR__ . '/_files/generated-code.php';
  * The distinction this whole check rests on is between a theme row that CLAIMS a directory and one
  * that does not. A virtual theme Magento creates carries no `theme_path`, so it claims nothing and
  * must never appear here; a physical theme whose files vanished keeps its path when Magento flips
- * it to virtual, and that row is the one that throws on activation (nebula-frontend#190).
+ * it to virtual, and that row is the one that throws on activation.
  */
 class UninstalledThemesTest extends TestCase
 {
@@ -43,7 +43,7 @@ class UninstalledThemesTest extends TestCase
 
     /**
      * The shape `createVirtualTheme()` produces. `theme_path` is null, so `getFullPath()` is null,
-     * so it claims no directory. It is broken in other ways (nebula-frontend#1380), but not this one.
+     * so it claims no directory. It is broken in other ways, but not this one.
      */
     public function testAThemeWithNoPathIsNotReported(): void
     {

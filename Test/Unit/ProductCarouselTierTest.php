@@ -8,8 +8,8 @@ use Nebula\NftCore\Test\Unit\Support\TierRendering;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The Nebula Content product carousel renders with the listing card only in Pro
- * (Siteation/nebula-frontend#1297). Free ships no override, so Nebula_CmsFrontend draws its own
+ * The Nebula Content product carousel renders with the listing card only in Pro.
+ * Free ships no override, so Nebula_CmsFrontend draws its own
  * carousel, and no Free file names the Pro card block.
  */
 final class ProductCarouselTierTest extends TestCase

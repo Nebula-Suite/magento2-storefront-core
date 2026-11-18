@@ -8,8 +8,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 
 /**
- * Whether the layered filters show as a sidebar column or as an off-canvas panel
- * (Siteation/nebula-frontend#943).
+ * Whether the layered filters show as a sidebar column or as an off-canvas panel.
  *
  * Automatic keeps the sidebar wherever the page has a sidebar column and uses the panel
  * everywhere else. An empty page layout means the page takes its layout from layout XML,

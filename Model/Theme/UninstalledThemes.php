@@ -20,12 +20,12 @@ use Magento\Theme\Model\ResourceModel\Theme\CollectionFactory;
  * A theme row carrying a `theme_path` is claiming a directory on disk. When that directory is not
  * registered, every template lookup under that theme throws
  * `Required parameter 'theme_dir' was not passed` from the view fallback, and nothing in that
- * sentence says the theme's files are not installed (nebula-frontend#190).
+ * sentence says the theme's files are not installed.
  *
  * A virtual theme Magento creates itself is not listed: `createVirtualTheme()` leaves `theme_path`
  * null, so it claims no directory. That does not make it usable. Its static files are served under
  * `_theme<id>`, which the static resource handler rejects, so the storefront renders unstyled
- * (measured on 2.4.9, nebula-frontend#1380). NFT skins are not virtual themes. The shape listed here
+ * (measured on 2.4.9). NFT skins are not virtual themes. The shape listed here
  * is a row with a path and no files, which Magento manufactures itself:
  * `Theme\Registration::checkPhysicalThemes()` takes a PHYSICAL theme whose files have vanished and
  * flips its type to virtual, touching nothing else, so the path stays behind.

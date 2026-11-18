@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The product page jump bar on both tiers: Free keeps the tabs details, Pro offers the jump
- * variants and renders the bar from its own template (Siteation/nebula-frontend#1295).
+ * variants and renders the bar from its own template.
  */
 final class JumpBarTierRenderTest extends TestCase
 {

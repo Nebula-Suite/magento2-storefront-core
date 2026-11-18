@@ -732,7 +732,7 @@ class ThemeConfigSkinTest extends TestCase
 
     /**
      * `/` and `*` are both allowed, so a comment opener could survive inside maths and comment out the
-     * rest of the style attribute (Siteation/nebula-frontend#833).
+     * rest of the style attribute.
      *
      * @param string $value
      */
@@ -768,7 +768,7 @@ class ThemeConfigSkinTest extends TestCase
     /**
      * Size tokens add inside their maths, `clamp(2rem, 1.2rem + 2vw, 2.8rem)`, so a `+` there must
      * survive. Stripping it left `1.2rem  2vw`, an invalid value, and the token silently fell back
-     * to unset (Siteation/nebula-frontend#825).
+     * to unset.
      *
      * @param string $value
      */

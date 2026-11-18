@@ -14,8 +14,7 @@ use Nebula\NftCore\Model\Csp\FrameSrcWildcardCollector;
 
 /**
  * A bundled payment module puts a bare `*` on `frame-src`, which makes every other host in that
- * directive decoration. This removes it on an NFT storefront and must do nothing else
- * (nebula-frontend#211).
+ * directive decoration. This removes it on an NFT storefront and must do nothing else.
  *
  * The assertions that matter are the ones about what it leaves alone: the other hosts, the other
  * directives, and every store view that is not NFT's.
