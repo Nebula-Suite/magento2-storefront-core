@@ -375,4 +375,12 @@
             <argument name="defaultBlock" xsi:type="string">nft_forgot_password_story</argument>
         </arguments>
     </virtualType>
+
+    <!--
+        Search Synonyms groups on OpenSearch; core applies them only in the MySQL adapter. Global so
+        quick search, the suggest endpoints and GraphQL expand a term the same way.
+    -->
+    <type name="Magento\Elasticsearch\SearchAdapter\Query\Builder\MatchQuery">
+        <plugin name="nebula_nft_search_synonyms" type="Nebula\NftCore\Plugin\Search\SynonymExpansion"/>
+    </type>
 </config>

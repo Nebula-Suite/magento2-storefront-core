@@ -15,6 +15,7 @@
         "magento/module-cms": "*",
         "magento/module-store": "*",
         "magento/module-directory": "*",
+        "magento/module-elasticsearch": "*",
         "magento/module-swatches": "*",
         "magento/module-checkout": "*",
         "magento/module-gift-message": "*",

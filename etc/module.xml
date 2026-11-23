@@ -22,6 +22,7 @@
             <module name="Magento_Sales"/>
             <module name="Magento_Search"/>
             <module name="Magento_CatalogSearch"/>
+            <module name="Magento_Elasticsearch"/>
         </sequence>
     </module>
 </config>
