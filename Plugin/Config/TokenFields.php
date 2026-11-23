@@ -21,7 +21,7 @@ class TokenFields
 
     /** @var array<string, string> */
     private const COMMENTS = [
-        Definition::TYPE_COLOR => 'A CSS colour such as #1d4ed8, oklch(46% 0.2 265) or light-dark(#111827, #f3f4f6). Leave blank to use the theme default.',
+        Definition::TYPE_COLOR => 'A CSS colour such as #1d4ed8, oklch(46% 0.2 265) or light-dark(#111827, #f3f4f6). A single colour sets light mode and dark mode keeps the default. Leave blank to use the theme default.',
         Definition::TYPE_LENGTH => 'A length such as 6px, 0.5rem or 0. Leave blank to use the theme default.',
         Definition::TYPE_SHADOW => 'A box shadow such as 0 1px 3px rgb(0 0 0 / 0.2), or none. Leave blank to use the theme default.',
     ];

@@ -54,9 +54,7 @@ class TokenValues
 
             if ($definition->lightDark !== null) {
                 $defaults = ColorMath::lightDarkParts($base[$name] ?? '') ?? $definition->lightDark;
-                $value = $definition->lightDarkRole === 'text'
-                    ? ColorMath::wrapLightDarkText($value, $defaults['dark'], $defaults['light'])
-                    : ColorMath::wrapLightDark($value, $defaults['dark'], $defaults['light']);
+                $value = ColorMath::wrapLightDark($value, $defaults['dark']);
             }
             $values[$name] = $value;
 

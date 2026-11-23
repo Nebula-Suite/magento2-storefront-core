@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Nebula\NftCore\Test\Unit;
 
+use Nebula\NftCore\Model\Token\ColorMath;
 use Nebula\NftCore\Model\Token\ContrastCheck;
 use Nebula\NftCore\Model\Token\TokenList;
 use PHPUnit\Framework\TestCase;
@@ -72,5 +73,16 @@ class ContrastCheckTest extends TestCase
         $this->assertNull($ratios['color-on-primary/color-primary/light']);
         $this->assertNull($ratios['color-on-secondary/color-secondary/dark']);
         $this->assertNull($ratios['color-on-tertiary/color-tertiary/light']);
+    }
+
+    public function testADarkSingleBackgroundColourBreaksLightModeContrast(): void
+    {
+        $ratios = $this->ratios([
+            'color-fg' => 'light-dark(#111827, #f3f4f6)',
+            'color-bg' => ColorMath::wrapLightDark('#1b1418', '#0b0f19'),
+        ]);
+
+        $this->assertLessThan(ContrastCheck::MIN_RATIO, $ratios['color-fg/color-bg/light']);
+        $this->assertGreaterThanOrEqual(ContrastCheck::MIN_RATIO, $ratios['color-fg/color-bg/dark']);
     }
 }

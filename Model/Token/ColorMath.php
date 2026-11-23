@@ -177,53 +177,16 @@ final class ColorMath
     }
 
     /**
-     * Wrap a configured color with light-dark() fallback for light/dark mode.
-     * If the value is already a light-dark() expression, leave it untouched.
-     * If single color:
-     *   - If light (luminance > 0.5 or unparsed non-dark): light-dark(configured, defaultDark)
-     *   - If dark (luminance <= 0.5): light-dark(defaultLight, configured)
-     */
-    public static function wrapLightDark(string $color, string $defaultDark, string $defaultLight): string
-    {
-        if (str_starts_with($color, 'light-dark(')) {
-            return $color;
-        }
-
-        $rgb = self::hexToRgb($color);
-        if ($rgb !== null) {
-            $channels = array_map(static function (int $value): float {
-                $channel = $value / 255;
-                return $channel <= 0.03928 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
-            }, $rgb);
-            $luminance = 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
-            if ($luminance <= 0.5) {
-                return "light-dark({$defaultLight}, {$color})";
-            }
-        }
-
-        return "light-dark({$color}, {$defaultDark})";
-    }
-
-    /**
-     * `wrapLightDark()` for a text colour: a light colour is the dark mode value, a dark colour the
-     * light mode value.
+     * Wrap a configured colour in `light-dark()`. A single colour is always the light mode value,
+     * however dark it is; the dark mode value stays the default. A `light-dark()` value is untouched.
      *
      * @param string $color
      * @param string $defaultDark
-     * @param string $defaultLight
      * @return string
      */
-    public static function wrapLightDarkText(string $color, string $defaultDark, string $defaultLight): string
+    public static function wrapLightDark(string $color, string $defaultDark): string
     {
-        if (str_starts_with($color, 'light-dark(')) {
-            return $color;
-        }
-
-        $luminance = self::luminance($color);
-
-        return $luminance !== null && $luminance > 0.5
-            ? "light-dark({$defaultLight}, {$color})"
-            : "light-dark({$color}, {$defaultDark})";
+        return str_starts_with($color, 'light-dark(') ? $color : "light-dark({$color}, {$defaultDark})";
     }
 
     /**

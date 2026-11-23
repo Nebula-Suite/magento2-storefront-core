@@ -26,8 +26,6 @@ final class Definition
      * @param bool $withOnColor also write `--color-on-<suffix>`, a readable text colour on top of it
      * @param array{light: string, dark: string}|null $lightDark wrap a single colour in
      *        `light-dark()` with these as the other mode's default
-     * @param string $lightDarkRole `background` puts a dark colour in the dark slot, `text` puts a
-     *        light colour there, because light text belongs to dark mode
      */
     public function __construct(
         public readonly string $name,
@@ -39,8 +37,7 @@ final class Definition
         public readonly ?array $lightDark = null,
         public readonly string $group = 'colors',
         public readonly int $sortOrder = 0,
-        public readonly string $comment = '',
-        public readonly string $lightDarkRole = 'background'
+        public readonly string $comment = ''
     ) {
         if (!preg_match(self::NAME_PATTERN, $name)) {
             throw new InvalidArgumentException(sprintf('Token name "%s" is not a custom property name.', $name));

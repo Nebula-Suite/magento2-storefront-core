@@ -135,4 +135,32 @@ class ColorMathTest extends TestCase
             'a colour it cannot parse' => ['oklch(46% 0.2 265)', '#ffffff'],
         ];
     }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function singleColourProvider(): array
+    {
+        return [
+            'pale' => ['#f2f6f5', 'light-dark(#f2f6f5, #0b0f19)'],
+            'mid' => ['#808080', 'light-dark(#808080, #0b0f19)'],
+            'dark' => ['#656148', 'light-dark(#656148, #0b0f19)'],
+            'black' => ['#000000', 'light-dark(#000000, #0b0f19)'],
+            'not a hex colour' => ['oklch(30% 0.1 250)', 'light-dark(oklch(30% 0.1 250), #0b0f19)'],
+        ];
+    }
+
+    #[DataProvider('singleColourProvider')]
+    public function testASingleColourIsAlwaysTheLightModeValue(string $color, string $expected): void
+    {
+        $this->assertSame($expected, ColorMath::wrapLightDark($color, '#0b0f19'));
+    }
+
+    public function testALightDarkValueIsLeftUntouched(): void
+    {
+        $this->assertSame(
+            'light-dark(#111111, #eeeeee)',
+            ColorMath::wrapLightDark('light-dark(#111111, #eeeeee)', '#0b0f19')
+        );
+    }
 }

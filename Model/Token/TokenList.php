@@ -52,7 +52,6 @@ class TokenList
             'type' => Definition::TYPE_COLOR,
             'configPath' => 'nebula_nft/tokens/color_fg',
             'lightDark' => ['light' => '#111827', 'dark' => '#f3f4f6'],
-            'lightDarkRole' => 'text',
             'sortOrder' => 110,
         ],
         'color-muted' => [
@@ -60,7 +59,6 @@ class TokenList
             'type' => Definition::TYPE_COLOR,
             'configPath' => 'nebula_nft/tokens/color_muted',
             'lightDark' => ['light' => '#4b5563', 'dark' => '#b9c2cf'],
-            'lightDarkRole' => 'text',
             'sortOrder' => 120,
         ],
         'color-border' => [
@@ -161,8 +159,7 @@ class TokenList
                 : null,
             (string) ($spec['group'] ?? 'colors'),
             (int) ($spec['sortOrder'] ?? 1000),
-            (string) ($spec['comment'] ?? ''),
-            (string) ($spec['lightDarkRole'] ?? 'background')
+            (string) ($spec['comment'] ?? '')
         );
     }
 }

@@ -7,7 +7,7 @@
 "Card Corner Radius","Rayon des coins des cartes"
 "Card Shadow","Ombre des cartes"
 "Popover Shadow","Ombre des fenêtres contextuelles"
-"A CSS colour such as #1d4ed8, oklch(46% 0.2 265) or light-dark(#111827, #f3f4f6). Leave blank to use the theme default.","Une couleur CSS comme #1d4ed8, oklch(46% 0.2 265) ou light-dark(#111827, #f3f4f6). Laissez vide pour utiliser la valeur par défaut du thème."
+"A CSS colour such as #1d4ed8, oklch(46% 0.2 265) or light-dark(#111827, #f3f4f6). A single colour sets light mode and dark mode keeps the default. Leave blank to use the theme default.","Une couleur CSS comme #1d4ed8, oklch(46% 0.2 265) ou light-dark(#111827, #f3f4f6). Une seule couleur définit le mode clair et le mode sombre garde la valeur par défaut. Laissez vide pour utiliser la valeur par défaut du thème."
 "A length such as 6px, 0.5rem or 0. Leave blank to use the theme default.","Une longueur comme 6px, 0.5rem ou 0. Laissez vide pour utiliser la valeur par défaut du thème."
 "A box shadow such as 0 1px 3px rgb(0 0 0 / 0.2), or none. Leave blank to use the theme default.","Une ombre comme 0 1px 3px rgb(0 0 0 / 0.2), ou none. Laissez vide pour utiliser la valeur par défaut du thème."
 "Skins","Skins"

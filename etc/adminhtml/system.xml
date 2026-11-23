@@ -59,12 +59,12 @@
                 </field>
                 <field id="background_color" translate="label comment" type="text" sortOrder="32" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Body Background Color</label>
-                    <comment>Optional. CSS colour for the page background (e.g. #f7f7f0 or light-dark(#f7f7f0, #0b0f19)). Dark mode fallback is derived automatically if a single color is entered. Leave blank for theme default.</comment>
+                    <comment>Optional. CSS colour for the page background (e.g. #f7f7f0 or light-dark(#f7f7f0, #0b0f19)). A single colour sets light mode and dark mode keeps the default, unless you enter light-dark(light, dark). Leave blank for theme default.</comment>
                     <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="surface_color" translate="label comment" type="text" sortOrder="34" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Surface Color</label>
-                    <comment>Optional. CSS colour for elevated surfaces/cards (e.g. #ffffff or light-dark(#ffffff, #111827)). Dark mode fallback is derived automatically if a single color is entered. Leave blank for theme default.</comment>
+                    <comment>Optional. CSS colour for elevated surfaces/cards (e.g. #ffffff or light-dark(#ffffff, #111827)). A single colour sets light mode and dark mode keeps the default, unless you enter light-dark(light, dark). Leave blank for theme default.</comment>
                     <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="header_background" translate="label comment" type="select" sortOrder="36" showInDefault="1" showInWebsite="1" showInStore="1">

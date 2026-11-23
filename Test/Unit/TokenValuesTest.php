@@ -28,22 +28,19 @@ class TokenValuesTest extends TestCase
             [
                 'color-primary' => '#0c640d',
                 'color-on-primary' => '#ffffff',
-                'color-bg' => 'light-dark(#f7f7f0, #0b0f19)',
+                'color-bg' => 'light-dark(#656148, #0b0f19)',
             ],
             $this->values([
                 'nebula_nft/appearance/primary_color' => '0c640d',
-                'nebula_nft/appearance/background_color' => '#0b0f19',
+                'nebula_nft/appearance/background_color' => '#656148',
             ])
         );
     }
 
-    /**
-     * Text is the other way round from a background: a light text colour is the dark mode value.
-     */
-    public function testALightTextColourGoesToDarkMode(): void
+    public function testASingleTextColourIsTheLightModeValueWhateverItsLuminance(): void
     {
         self::assertSame(
-            ['color-fg' => 'light-dark(#111827, #eeeeee)'],
+            ['color-fg' => 'light-dark(#eeeeee, #f3f4f6)'],
             $this->values(['nebula_nft/tokens/color_fg' => '#eeeeee'])
         );
         self::assertSame(
@@ -63,7 +60,7 @@ class TokenValuesTest extends TestCase
         );
 
         self::assertSame(
-            ['color-bg' => 'light-dark(#f0f1e5, #1b1418)', 'color-fg' => 'light-dark(#2a2a2a, #eeeeee)'],
+            ['color-bg' => 'light-dark(#f0f1e5, #1b1418)', 'color-fg' => 'light-dark(#eeeeee, #f5f5f5)'],
             (new TokenValues($scopeConfig, new TokenList()))->values([
                 'color-bg' => 'light-dark(#fcfaf7, #1b1418)',
                 'color-fg' => 'light-dark(#2a2a2a, #f5f5f5)',
