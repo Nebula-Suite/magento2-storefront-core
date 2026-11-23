@@ -2,9 +2,7 @@
     "name": "nebula/magento2-nft-core",
     "description": "Companion module for the Nebula NFT frontend theme: view models, DI, layout strip wiring.",
     "type": "magento2-module",
-    "license": [
-        "proprietary"
-    ],
+    "license": ["OSL-3.0", "AFL-3.0"],
     "config": {
         "sort-packages": true
     },
