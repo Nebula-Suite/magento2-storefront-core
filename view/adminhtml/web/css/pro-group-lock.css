@@ -1,0 +1,10 @@
+.nebula-config-group-pro-locked .nebula-fieldset-header {
+    pointer-events: none;
+    cursor: default;
+}
+
+.nebula-config-group-pro-locked .nebula-fieldset-body,
+.nebula-config-group-pro-locked .nebula-fieldset-pin,
+.nebula-config-group-pro-locked .nebula-fieldset-chevron {
+    display: none;
+}

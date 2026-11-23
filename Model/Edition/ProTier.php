@@ -81,6 +81,16 @@ class ProTier
         'nebula_checkout/marketing/testimonial_rating',
     ];
 
+    /**
+     * Config groups that are Pro as a whole on Free: the Pro fields are not rendered and the group
+     * is locked. The listed field ids are Free fields that alone leave nothing to configure.
+     *
+     * @var array<string,list<string>> group path => Free field ids
+     */
+    public const LOCKED_GROUPS = [
+        'nebula_checkout/marketing' => ['style'],
+    ];
+
     /** @var array<string,list<string>> variant type => Pro keys */
     public const VARIANTS = [
         'header' => ['centered', 'clean', 'stacked'],
