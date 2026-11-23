@@ -198,9 +198,8 @@ class ThemeConfig implements ArgumentInterface
     }
 
     /**
-     * How the search behind the header icon opens: the header wide panel (default) or the compact
-     * sheet under the icon. Any other stored value, such as the retired `takeover`, reads as the
-     * panel.
+     * How the search behind the header icon opens: the compact sheet under the icon (default) or the
+     * header wide panel. Any other stored value, such as the retired `takeover`, reads as the sheet.
      *
      * @return string
      */
@@ -208,7 +207,7 @@ class ThemeConfig implements ArgumentInterface
     {
         $layout = (string) $this->scopeConfig->getValue(self::XML_HEADER_SEARCH_LAYOUT, ScopeInterface::SCOPE_STORE);
 
-        return $layout === self::SEARCH_LAYOUT_SHEET ? $layout : self::SEARCH_LAYOUT_PANEL;
+        return $layout === self::SEARCH_LAYOUT_PANEL ? $layout : self::SEARCH_LAYOUT_SHEET;
     }
 
     /**

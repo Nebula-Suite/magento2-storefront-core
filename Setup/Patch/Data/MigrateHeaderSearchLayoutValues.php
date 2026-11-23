@@ -9,10 +9,10 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Nebula\NftCore\ViewModel\ThemeConfig;
 
 /**
- * Rewrite a stored Header Search Layout that is no longer an option onto the header wide panel.
+ * Rewrite a stored Header Search Layout that is no longer an option onto the compact sheet.
  *
  * The first release of the setting offered a `takeover` layout that the approved design does not
- * include. ThemeConfig already renders any unknown value as the panel, but the admin select would
+ * include. ThemeConfig already renders any unknown value as the sheet, but the admin select would
  * show its first option for a value it does not list, so the form would say one thing while the
  * storefront does another. Rewriting the row keeps both in step. Idempotent: a second run matches
  * nothing.
@@ -34,7 +34,7 @@ class MigrateHeaderSearchLayoutValues implements DataPatchInterface
         $connection = $this->moduleDataSetup->getConnection();
         $connection->update(
             $this->moduleDataSetup->getTable('core_config_data'),
-            ['value' => ThemeConfig::SEARCH_LAYOUT_PANEL],
+            ['value' => ThemeConfig::SEARCH_LAYOUT_SHEET],
             [
                 'path = ?' => self::PATH,
                 'value NOT IN (?)' => [ThemeConfig::SEARCH_LAYOUT_SHEET, ThemeConfig::SEARCH_LAYOUT_PANEL],

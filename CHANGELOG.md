@@ -56,9 +56,8 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   The side panels open through `commandfor`/`command`, with a script fallback for browsers without it
   (Firefox before 144, Safari before 26.2).
 - **Header Search Layout.** `nebula_nft/components/header_search_layout` picks how the search
-  opens from the header icon: `sheet` (Compact sheet under the icon) or `panel` (Header wide panel, the
-  default). Any other stored value reads as the panel, and the data patch `MigrateHeaderSearchLayoutValues`
-  rewrites the retired `takeover` value onto `panel` so the admin select matches the storefront.
+  opens from the header icon: `sheet` (Compact sheet under the icon, the default) or `panel` (Header wide panel). Any other stored value reads as the sheet, and the data patch `MigrateHeaderSearchLayoutValues`
+  rewrites the retired `takeover` value onto `sheet` so the admin select matches the storefront.
 - **In stock line on product cards.** `nebula_nft/catalog/show_card_in_stock_text` (default off) shows
   the In Stock Text under the price on salable cards, in the category grid, search and the product slider,
   with the PDP's `c-stock-line` styling. A plugin on `ListItem::getStockLine()` can return a low stock

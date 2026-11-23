@@ -11,19 +11,19 @@ use Nebula\NftCore\Setup\Patch\Data\MigrateHeaderSearchLayoutValues;
 use PHPUnit\Framework\TestCase;
 
 /**
- * A stored layout the source no longer offers (the retired takeover) lands on the header wide
- * panel, so the admin select and the storefront agree.
+ * A stored layout the source no longer offers (the retired takeover) lands on the compact
+ * sheet, so the admin select and the storefront agree.
  */
 final class MigrateHeaderSearchLayoutValuesTest extends TestCase
 {
-    public function testRewritesEveryValueOutsideTheTwoLayoutsOntoThePanel(): void
+    public function testRewritesEveryValueOutsideTheTwoLayoutsOntoTheSheet(): void
     {
         $connection = $this->createMock(AdapterInterface::class);
         $connection->expects($this->once())
             ->method('update')
             ->with(
                 'core_config_data',
-                ['value' => 'panel'],
+                ['value' => 'sheet'],
                 [
                     'path = ?' => 'nebula_nft/components/header_search_layout',
                     'value NOT IN (?)' => ['sheet', 'panel'],

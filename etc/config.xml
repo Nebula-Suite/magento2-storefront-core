@@ -96,7 +96,7 @@
         </design>
         <nebula_nft>
             <components>
-                <header_search_layout>panel</header_search_layout>
+                <header_search_layout>sheet</header_search_layout>
                 <header_panel_display>popover</header_panel_display>
             </components>
             <appearance>

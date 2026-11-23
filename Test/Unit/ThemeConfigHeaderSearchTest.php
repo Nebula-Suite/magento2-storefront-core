@@ -59,17 +59,17 @@ final class ThemeConfigHeaderSearchTest extends TestCase
         $this->assertTrue($this->themeConfig($scopeConfig)->headerSearchButton());
     }
 
-    public function testLayoutDefaultsToPanelAndAcceptsSheet(): void
+    public function testLayoutDefaultsToSheetAndAcceptsPanel(): void
     {
         $this->assertSame('sheet', $this->layoutFor('sheet'));
         $this->assertSame('panel', $this->layoutFor('panel'));
-        $this->assertSame('panel', $this->themeConfig($this->createStub(ScopeConfigInterface::class))->headerSearchLayout());
+        $this->assertSame('sheet', $this->themeConfig($this->createStub(ScopeConfigInterface::class))->headerSearchLayout());
     }
 
-    public function testRetiredTakeoverAndUnknownValuesReadAsThePanel(): void
+    public function testRetiredTakeoverAndUnknownValuesReadAsTheSheet(): void
     {
-        $this->assertSame('panel', $this->layoutFor('takeover'));
-        $this->assertSame('panel', $this->layoutFor('anything'));
+        $this->assertSame('sheet', $this->layoutFor('takeover'));
+        $this->assertSame('sheet', $this->layoutFor('anything'));
     }
 
     public function testSourceOffersExactlyTheTwoDesignedLayouts(): void
