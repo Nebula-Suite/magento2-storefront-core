@@ -7,9 +7,11 @@ namespace Nebula\NftCore\Test\Unit;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\DataObject;
 use Magento\Framework\Event\Observer;
+use Magento\Framework\Module\Manager;
 use Magento\Framework\View\Layout\ProcessorInterface;
 use Magento\Framework\View\LayoutInterface;
 use Nebula\NftCore\Model\Config\Source\HomeThemeSections as Source;
+use Nebula\NftCore\Model\Edition;
 use Nebula\NftCore\Model\Home\ThemeSections;
 use Nebula\NftCore\Observer\HomeThemeSections;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -80,12 +82,41 @@ class HomeThemeSectionsTest extends TestCase
         self::assertSame($renders, $this->resolver($mode)->shouldRender($content));
     }
 
-    public function testTheSourceOffersEveryModeOnce(): void
+    public function testProOffersEveryModeOnce(): void
     {
-        $values = array_column((new Source())->toOptionArray(), 'value');
+        $values = array_column($this->source(true)->toOptionArray(), 'value');
 
         self::assertSame(ThemeSections::BUILDER, $values[0], 'the default mode leads the list');
         self::assertEqualsCanonicalizing(ThemeSections::MODES, $values);
+    }
+
+    #[DataProvider('freeModes')]
+    public function testFreeReadsBuilderModeAsShow(mixed $mode): void
+    {
+        self::assertTrue($this->resolver($mode, false)->shouldRender(self::BUILDER));
+    }
+
+    /**
+     * @return array<string, array{0: mixed}>
+     */
+    public static function freeModes(): array
+    {
+        return ['unset' => [null], 'stored builder' => ['builder'], 'unknown' => ['sometimes']];
+    }
+
+    public function testFreeHidesTheBuilderMode(): void
+    {
+        $values = array_column($this->source(false)->toOptionArray(), 'value');
+
+        self::assertSame([ThemeSections::SHOW, ThemeSections::HIDE], $values);
+    }
+
+    private function source(bool $pro): Source
+    {
+        $modules = $this->createStub(Manager::class);
+        $modules->method('isEnabled')->willReturn($pro);
+
+        return new Source(new Edition($modules));
     }
 
     // ── observer ───────────────────────────────────────────────────────────────────────────────
@@ -119,14 +150,17 @@ class HomeThemeSectionsTest extends TestCase
      * @param mixed $mode
      * @return ThemeSections
      */
-    private function resolver(mixed $mode): ThemeSections
+    private function resolver(mixed $mode, bool $pro = true): ThemeSections
     {
         $config = $this->createStub(ScopeConfigInterface::class);
         $config->method('getValue')->willReturnCallback(
             static fn (string $path): mixed => $path === ThemeSections::XML_PATH ? $mode : null
         );
 
-        return new ThemeSections($config);
+        $modules = $this->createStub(Manager::class);
+        $modules->method('isEnabled')->willReturn($pro);
+
+        return new ThemeSections($config, new Edition($modules));
     }
 
     /**

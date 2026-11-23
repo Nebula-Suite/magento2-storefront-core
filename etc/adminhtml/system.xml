@@ -594,8 +594,8 @@
             <group id="home" translate="label" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Home Page</label>
                 <field id="theme_sections" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Theme Home Sections</label>
-                    <comment>The theme's own hero, features strip and promo above the home page content. Builder content is a page made with the Nebula content builder.</comment>
+                    <label>Home Page Demo Content</label>
+                    <comment>The example hero, features strip and promo that the default skin shows on the home page. Keep them while you try Nebula, hide them once the home page has your own content.</comment>
                     <source_model>Nebula\NftCore\Model\Config\Source\HomeThemeSections</source_model>
                 </field>
             </group>

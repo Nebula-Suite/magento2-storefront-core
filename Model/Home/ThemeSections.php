@@ -6,13 +6,15 @@ namespace Nebula\NftCore\Model\Home;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
+use Nebula\NftCore\Model\Edition;
 
 /**
- * Whether the home page keeps the theme's own hero, features strip and promo.
+ * Whether the home page keeps the demo hero, features strip and promo of the default skin.
  *
- * The shop setting under Stores > Configuration > Nebula NFT > Home page picks one of
- * three modes: always show them, always hide them, or hide them only when the home
- * page holds builder content (the default). An unknown value reads as the default.
+ * The shop setting under Stores > Configuration > Nebula > Nebula Frontend Theme (NFT) > Home Page
+ * picks one of three modes: show them, hide them, or hide them only when the home page holds
+ * builder content. The builder mode needs the Content Builder, so it is the default on Pro only;
+ * on Free it reads as show. An unset or unknown value reads as the edition's default.
  */
 class ThemeSections
 {
@@ -35,7 +37,8 @@ class ThemeSections
     public const HANDLE_HERO_H2 = 'nft_home_hero_h2';
 
     public function __construct(
-        private readonly ScopeConfigInterface $scopeConfig
+        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly Edition $edition
     ) {
     }
 
@@ -50,7 +53,12 @@ class ThemeSections
     {
         $mode = (string) $this->scopeConfig->getValue(self::XML_PATH, ScopeInterface::SCOPE_STORE, $storeId);
 
-        return match (in_array($mode, self::MODES, true) ? $mode : self::BUILDER) {
+        $mode = in_array($mode, self::MODES, true) ? $mode : self::BUILDER;
+        if ($mode === self::BUILDER && !$this->edition->isPro()) {
+            $mode = self::SHOW;
+        }
+
+        return match ($mode) {
             self::SHOW => true,
             self::HIDE => false,
             default => !self::isBuilderContent($content),

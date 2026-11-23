@@ -206,9 +206,6 @@
                 <footer_text/>
                 <footer_url/>
             </mobile_menu>
-            <home>
-                <theme_sections>builder</theme_sections>
-            </home>
             <performance>
                 <bfcache>1</bfcache>
             </performance>
