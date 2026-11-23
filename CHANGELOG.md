@@ -262,12 +262,12 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 
 #### Build
 
-- **`bin/magento nebula:nft:build`** — one command that regenerates the theme's generated Tailwind
+- **`bin/magento nebula:nft:build`**: one command that regenerates the theme's generated Tailwind
   inputs and then compiles the theme assets, in that order. The Magento side calls the Node one
   because only it can resolve where the theme is without counting `../` levels. `--scanned-only`
   leaves the module-derived files alone, `--no-compile` stops after regenerating, and a Composer
   install with no `node_modules` is reported as the supported state it is.
-- **`Model/Tailwind/TemplateClassScanner::files()`** — the file list the scan reads, made public so a
+- **`Model/Tailwind/TemplateClassScanner::files()`**: the file list the scan reads, made public so a
   staleness check has the same answer rather than a second opinion.
 
 #### Skin and variant engines
@@ -276,7 +276,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   `Magento_Theme/templates/skins/*.json` (`key`, `label`, `tokens`, `variants`, `flags`, `order`,
   `default`), cached under its own id/tag. A store-scoped `nebula_nft/skin/active` field exposes them in
   admin. Token overrides merge into `ViewModel/ThemeConfig::cssVarDeclarations()` and ride the existing
-  `<html style="--…">` route, so a skin can override **any** token — CSP-clean, FPC-safe, no rebuild.
+  `<html style="--…">` route, so a skin can override **any** token, CSP-clean, FPC-safe, no rebuild.
   A skin is a token set and never ships CSS; the stylesheet is always the theme's one build. Ships
   `default` and `midnight` (demo) manifests.
 - **Variant engine.** `Model/Variant/Registry`, `Model/Config/Source/Variant` and
@@ -305,14 +305,14 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   can ship a token-consuming stylesheet with no theme edit and no Tailwind dependency.
 - **JSON layout composer.** `Model/LayoutComposer` + `Model/LayoutDefinitionValidator` +
   `bin/magento nebula:nft-layout:generate` compile small JSON page definitions into standard Magento
-  layout XML at runtime — page composition in JSON, with no parallel rendering engine.
+  layout XML at runtime, page composition in JSON, with no parallel rendering engine.
 
 #### Storefront data and features
 
 - Curated view models for templates and Alpine: `GalleryData`, `SwatchData`, `ListingSwatches`,
   `CatalogConfig`, `CustomerSectionData`, `Navigation`, `Price`, `ProductImage`, `Directory`,
   `ShippingEstimator`, `DownloadableData`, `CategoryBanner`, `Locale`, `Store`, `StoreConfig`, `Cookie`,
-  `Icons`, `Logo`, `LoginAsCustomer`, `ReCaptcha`, `BundleData` — surfaced through the `#nft-globals` and
+  `Icons`, `Logo`, `LoginAsCustomer`, `ReCaptcha`, `BundleData`, surfaced through the `#nft-globals` and
   `#nft-section-data` JSON-island contract (`Block/Globals`, `Block/SectionData`).
 - **Listing performance.** Per-item cacheable listing cards (`Block/Product/ListItem`, with a cache key
   covering customer group, currency and category-vs-search context), `Block/Product/Listing/ConfigurableCard`,
@@ -322,7 +322,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   private paths, the store switcher and search results (`catalogsearch`) excluded). Links are also excluded by markup (`.no-preload`,
   `.do-not-prerender`, `[download]`, `[rel~=nofollow]`, `[target]`, set in di.xml as
   `excludeSelectors`), the ruleset is tagged `nebula-nft`, and eagerness offers `immediate`.
-- **Admin appearance configuration** — brand primary/secondary/tertiary colours, default colour mode and
+- **Admin appearance configuration**: brand primary/secondary/tertiary colours, default colour mode and
   light/dark toggle, a logo group (dark-mode logo, monochrome header/footer logo, footer logo on/off), and a
   catalog group (expand first layered filter, show card swatches, show card buy button).
 - `Setup/RecurringData` enables the NFT theme on `setup:upgrade`, once per install.
@@ -386,7 +386,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 - **Adding a skin or variant manifest no longer needs a full cache flush.** `Model/Skin/Registry` and
   `Model/Variant/Registry` saved their discovered sets under private tags (`nebula_nft_skins`,
   `nebula_nft_variants`) that nothing anywhere cleaned, and which appeared in no `cache:status`,
-  no `cache:clean` and no Cache Management screen — while reading in the source exactly like targeted
+  no `cache:clean` and no Cache Management screen, while reading in the source exactly like targeted
   invalidation somebody had implemented. Both now save through Magento's `collections` cache type, so
   `bin/magento cache:clean collections` picks a new manifest up. Not a cache type of this module's
   own, deliberately: a newly declared type arrives **disabled** on an existing install and
@@ -433,7 +433,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 
 ### Removed
 
-- **The native checkout moved to `nebula/magento2-checkout`** — `Block/Checkout`, the four `nft/checkout/*`
+- **The native checkout moved to `nebula/magento2-checkout`**: `Block/Checkout`, the four `nft/checkout/*`
   JSON controllers, `ReCaptchaValidator`, `MollieRedirectResolver` and the checkout admin configuration all
   left this package. Installing the NFT stack still gets a checkout; it is now a standalone, theme-agnostic
   module.
@@ -454,7 +454,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 
 ### Development
 
-- PHPStan **level 6 with a zero baseline**, running in CI through the monorepo's root Composer harness — a
+- PHPStan **level 6 with a zero baseline**, running in CI through the monorepo's root Composer harness, a
   gate that could not exist before the monorepo, because this package's siblings could not resolve in
   standalone CI.
 
