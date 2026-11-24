@@ -112,6 +112,78 @@
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
+                <field id="heading_font_family" translate="label comment" type="text" sortOrder="400" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading Font</label>
+                    <comment>The family name, such as Inter or Playfair Display. Leave blank to keep the skin's font. Saving downloads the font into pub/media/nebula/fonts, so pages never ask a font host.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFamily</backend_model>
+                </field>
+                <field id="heading_font_provider" translate="label comment" type="select" sortOrder="401" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading Font Source</label>
+                    <comment>Where the font is downloaded from on save. Uploaded file serves a woff2 you upload below.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FontProvider</source_model>
+                </field>
+                <field id="heading_font_file" translate="label comment" type="file" sortOrder="402" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading Font File</label>
+                    <comment>A woff2 file. For a variable font, enter its weight range below.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFile</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">nebula/fonts/local</upload_dir>
+                    <depends><field id="heading_font_provider">local</field></depends>
+                </field>
+                <field id="heading_font_weights" translate="label comment" type="text" sortOrder="403" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading Font Weights</label>
+                    <comment>Single weights such as 400, 700, or a range such as 100 900 for a variable font. Fontsource and Google Fonts serve ranges. An uploaded file takes one weight or one range.</comment>
+                </field>
+                <field id="heading_font_styles" translate="label" type="multiselect" sortOrder="404" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading Font Styles</label>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FontStyle</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+                <field id="heading_font_fallback" translate="label comment" type="select" sortOrder="405" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading Font Fallback</label>
+                    <comment>Shown while the font loads, sized to match it so the page does not shift.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FontFallback</source_model>
+                </field>
+                <field id="heading_font_preload" translate="label comment" type="select" sortOrder="406" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Preload Heading Font</label>
+                    <comment>Starts the download before the stylesheets. Turn off when many weights or styles are listed.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="body_font_family" translate="label comment" type="text" sortOrder="420" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Body Font</label>
+                    <comment>The family name, such as Inter or Playfair Display. Leave blank to keep the skin's font. Saving downloads the font into pub/media/nebula/fonts, so pages never ask a font host.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFamily</backend_model>
+                </field>
+                <field id="body_font_provider" translate="label comment" type="select" sortOrder="421" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Body Font Source</label>
+                    <comment>Where the font is downloaded from on save. Uploaded file serves a woff2 you upload below.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FontProvider</source_model>
+                </field>
+                <field id="body_font_file" translate="label comment" type="file" sortOrder="422" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Body Font File</label>
+                    <comment>A woff2 file. For a variable font, enter its weight range below.</comment>
+                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFile</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">nebula/fonts/local</upload_dir>
+                    <depends><field id="body_font_provider">local</field></depends>
+                </field>
+                <field id="body_font_weights" translate="label comment" type="text" sortOrder="423" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Body Font Weights</label>
+                    <comment>Single weights such as 400, 700, or a range such as 100 900 for a variable font. Fontsource and Google Fonts serve ranges. An uploaded file takes one weight or one range.</comment>
+                </field>
+                <field id="body_font_styles" translate="label" type="multiselect" sortOrder="424" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Body Font Styles</label>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FontStyle</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+                <field id="body_font_fallback" translate="label comment" type="select" sortOrder="425" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Body Font Fallback</label>
+                    <comment>Shown while the font loads, sized to match it so the page does not shift.</comment>
+                    <source_model>Nebula\NftCore\Model\Config\Source\FontFallback</source_model>
+                </field>
+                <field id="body_font_preload" translate="label comment" type="select" sortOrder="426" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Preload Body Font</label>
+                    <comment>Starts the download before the stylesheets. Turn off when many weights or styles are listed.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
             </group>
             <group id="components" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Components</label>

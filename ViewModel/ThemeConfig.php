@@ -11,6 +11,7 @@ use Magento\Store\Model\ScopeInterface;
 use Nebula\NftCore\Model\Config\Source\DarkMode;
 use Nebula\NftCore\Model\Config\Source\HeaderFooterBg;
 use Nebula\NftCore\Model\Css\ValueSanitizer;
+use Nebula\NftCore\Model\Font\FontGenerator;
 use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
 use Nebula\NftCore\Model\Token\ColorMath;
 use Nebula\NftCore\Model\Token\TokenList;
@@ -79,11 +80,15 @@ class ThemeConfig implements ArgumentInterface
 
     private readonly TokenValues $tokenValues;
 
+    /** @var array{css: string, variables: array<string,string>, preloads: list<string>}|null */
+    private ?array $configuredFonts = null;
+
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly Registry $variantRegistry,
         private readonly SkinRegistry $skinRegistry,
-        ?TokenValues $tokenValues = null
+        ?TokenValues $tokenValues = null,
+        private readonly ?FontGenerator $fontGenerator = null
     ) {
         $this->tokenValues = $tokenValues ?? new TokenValues($scopeConfig, new TokenList());
     }
@@ -525,6 +530,10 @@ class ThemeConfig implements ArgumentInterface
             $variables[substr($name, 2)] = $value;
         }
 
+        foreach ($this->configuredFonts()['variables'] as $name => $stack) {
+            $variables[ltrim((string) $name, '-')] = (string) $stack;
+        }
+
         return array_replace($variables, $this->tokenValues->values($variables));
     }
 
@@ -585,11 +594,41 @@ class ThemeConfig implements ArgumentInterface
     public function fontPreloads(): array
     {
         $preloads = [];
-        foreach ($this->activeSkin()['fonts']['roles'] ?? [] as $font) {
+        $configured = $this->configuredFonts()['variables'];
+        foreach ($this->activeSkin()['fonts']['roles'] ?? [] as $role => $font) {
+            if (isset($configured['--font-' . $role])) {
+                continue;
+            }
             array_push($preloads, ...($font['preload'] ?? []));
         }
 
         return array_values(array_unique($preloads));
+    }
+
+    /**
+     * The `@font-face` rules of the fonts set in Appearance, '' when none is set.
+     */
+    public function configuredFontFaceCss(): string
+    {
+        return $this->configuredFonts()['css'];
+    }
+
+    /**
+     * Media paths of the Appearance font files to preload.
+     *
+     * @return list<string>
+     */
+    public function configuredFontPreloads(): array
+    {
+        return $this->configuredFonts()['preloads'];
+    }
+
+    /**
+     * @return array{css: string, variables: array<string,string>, preloads: list<string>}
+     */
+    private function configuredFonts(): array
+    {
+        return $this->configuredFonts ??= $this->fontGenerator?->stored() ?? ['css' => '', 'variables' => [], 'preloads' => []];
     }
 
     /**

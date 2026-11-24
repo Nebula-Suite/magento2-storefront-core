@@ -43,12 +43,13 @@ class ThemeHead extends Template
     }
 
     /**
-     * The skin and token custom properties as one `:root{…}` rule, or '' when none are configured.
+     * The `@font-face` rules of the Appearance fonts, then the skin and token custom properties as
+     * one `:root{…}` rule, or '' when none are configured.
      * The template renders it through $secureRenderer, which adds the sha256 of this exact content
      * to the response's style-src.
      */
     public function rootVarsCss(): string
     {
-        return $this->rootCss->build($this->themeConfig->rootVariables());
+        return $this->themeConfig->configuredFontFaceCss() . $this->rootCss->build($this->themeConfig->rootVariables());
     }
 }

@@ -343,6 +343,7 @@
     <type name="Nebula\NftCore\ViewModel\ThemeConfig">
         <arguments>
             <argument name="tokenValues" xsi:type="object">Nebula\NftCore\Model\Token\TokenValues</argument>
+            <argument name="fontGenerator" xsi:type="object">Nebula\NftCore\Model\Font\FontGenerator</argument>
         </arguments>
     </type>
     <!-- Layout A only. NFT Pro prefers its resolver for layouts B and C. -->

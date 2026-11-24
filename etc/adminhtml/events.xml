@@ -2,6 +2,7 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
     <event name="admin_system_config_changed_section_nebula_nft">
         <observer name="nebula_nft_warn_low_contrast" instance="Nebula\NftCore\Observer\WarnLowContrast"/>
+        <observer name="nebula_nft_generate_fonts" instance="Nebula\NftCore\Observer\GenerateFonts"/>
         <observer name="nebula_nft_clean_page_cache" instance="Nebula\NftCore\Observer\CleanPageCache"/>
     </event>
 </config>

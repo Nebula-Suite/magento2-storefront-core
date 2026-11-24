@@ -100,6 +100,16 @@
                 <header_panel_display>popover</header_panel_display>
             </components>
             <appearance>
+                <heading_font_provider>fontsource</heading_font_provider>
+                <heading_font_weights>700</heading_font_weights>
+                <heading_font_styles>normal</heading_font_styles>
+                <heading_font_fallback>sans-serif</heading_font_fallback>
+                <heading_font_preload>1</heading_font_preload>
+                <body_font_provider>fontsource</body_font_provider>
+                <body_font_weights>400, 700</body_font_weights>
+                <body_font_styles>normal</body_font_styles>
+                <body_font_fallback>sans-serif</body_font_fallback>
+                <body_font_preload>1</body_font_preload>
                 <!-- Brand colours have no default: unset reads as empty, so the
                      theme @theme defaults apply and no override <style> is emitted
                      until an admin sets one. Light mode out of the box, toggle on. -->

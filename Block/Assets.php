@@ -185,6 +185,9 @@ class Assets extends Template
             $tags .= '<link rel="preload" href="' . $this->escapeUrl($this->getViewFileUrl($assetId))
                 . '" as="font" type="font/woff2" crossorigin>';
         }
+        foreach ($this->themeConfig->configuredFontPreloads() as $url) {
+            $tags .= '<link rel="preload" href="' . $this->escapeUrl($url) . '" as="font" type="font/woff2" crossorigin>';
+        }
 
         return $tags;
     }
