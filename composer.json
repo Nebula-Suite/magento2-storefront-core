@@ -8,7 +8,9 @@
     },
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "fylgja/fonts-provider": "^1.0",
         "fylgja/props-builder": "^2.3",
+        "guzzlehttp/guzzle": "^7.4",
         "magento/framework": "~103.0.9",
         "magento/module-theme": "*",
         "magento/module-catalog": "*",

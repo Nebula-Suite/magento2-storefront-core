@@ -11,7 +11,6 @@ use Magento\Store\Model\ScopeInterface;
 use Nebula\NftCore\Model\Config\Source\DarkMode;
 use Nebula\NftCore\Model\Config\Source\HeaderFooterBg;
 use Nebula\NftCore\Model\Css\ValueSanitizer;
-use Nebula\NftCore\Model\Skin\FallbackFace;
 use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
 use Nebula\NftCore\Model\Token\ColorMath;
 use Nebula\NftCore\Model\Token\TokenList;
@@ -612,7 +611,7 @@ class ThemeConfig implements ArgumentInterface
     {
         $declarations = [];
         foreach ($this->activeSkin()['fonts']['roles'] ?? [] as $role => $font) {
-            $adjusted = empty($font['download']['fallback']) ? [] : [FallbackFace::familyName($font['family'])];
+            $adjusted = empty($font['download']['fallback']) ? [] : [$font['family'] . ' fallback'];
             $stack = ValueSanitizer::sanitize(implode(', ', [$font['family'], ...$adjusted, ...($font['fallbacks'] ?? [])]));
             if ($stack !== '') {
                 $declarations[] = '--font-' . $role . ':' . $stack;

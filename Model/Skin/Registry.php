@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Nebula\NftCore\Model\Skin;
 
+use Fylgja\FontsProvider\Metrics\FallbackBuilder;
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
@@ -406,7 +407,7 @@ class Registry
             )) ?: ['normal'],
             'subsets' => $this->strings($font['subsets'] ?? [], self::FONT_SUBSET_PATTERN) ?: ['latin'],
             'fallback' => ($font['adjustFallback'] ?? true) !== false
-                && FallbackFace::systemFont($this->strings($font['fallbacks'] ?? [], self::FAMILY_PATTERN)) !== null,
+                && FallbackBuilder::pickFallback($this->strings($font['fallbacks'] ?? [], self::FAMILY_PATTERN)) !== null,
         ];
     }
 

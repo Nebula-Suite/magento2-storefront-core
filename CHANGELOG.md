@@ -121,7 +121,9 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
 - **Skin font download.** `nebula:nft:skin-fonts:download <skin>` fetches the woff2 files of a
   role that declares `"provider": "fontsource"` into the skin module and writes its `@font-face`
   rules into `module.css`. Each role fetches only its own weight, style and subset combinations,
-  redirects off the Fontsource hosts are refused, and a missing variant is a warning, not a failure.
+  files come only from the Fontsource CDN, and a weight, style or subset Fontsource does not have
+  fails the command before anything is written. Fetching, measuring and the fallback face come from
+  Fylgja's Fonts Provider (new dependency `fylgja/fonts-provider` ^1.0, on Magento's Guzzle 7).
 - **Skin layout flags.** A skin manifest's `flags` entries whose name and string value are
   `[a-z0-9-]` words render as `<html data-nft-flag-<name>="<value>">`, so a skin selects an NFT
   layout option by name instead of shipping CSS. Nothing else in `flags` is emitted.
