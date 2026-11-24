@@ -9,6 +9,23 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.2.0]
+
+### Added
+
+- **Font picker in Storefront Appearance.** Heading and body font fields per scope for Fontsource, Google Fonts, Bunny Fonts, Fontshare and an uploaded woff2, with fallback and style options. After a save the fonts download into `pub/media/nebula/fonts` and the `@font-face` CSS and preloads are stored per scope; a run with warnings keeps the last good result. Saving a font also cleans the page and block caches. (`Model\Font\FontGenerator`, `Model\Font\FontSettings`, `Observer\GenerateFonts`; translations in nl_NL, de_DE, fr_FR and pl_PL.)
+
+### Changed
+
+- **Skin fonts build on Fylgja's Fonts Provider.** `FontsourceClient` and `FallbackFace` are gone; fetching, measuring and the fallback face come from `fylgja/fonts-provider` ^1.0 (new dependency) on Magento's Guzzle 7. The `nebula:nft:skin-fonts:download` command, manifest format, file names and the managed `module.css` block stay the same.
+
+### Fixed
+
+- **Corrupt stored font data no longer breaks the storefront.** `FontGenerator` guards against stored font settings it cannot read.
+- **Trailing `-default` token names are kept in `RootCss`.**
+
+## [1.0.0]
+
 First release. `magento2-nft-core` is the companion module for the NFT storefront theme: view models,
 blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme's admin configuration.
 
@@ -122,8 +139,7 @@ blocks, controllers, DI, CSP collectors, the JSON-layout composer, and the theme
   role that declares `"provider": "fontsource"` into the skin module and writes its `@font-face`
   rules into `module.css`. Each role fetches only its own weight, style and subset combinations,
   files come only from the Fontsource CDN, and a weight, style or subset Fontsource does not have
-  fails the command before anything is written. Fetching, measuring and the fallback face come from
-  Fylgja's Fonts Provider (new dependency `fylgja/fonts-provider` ^1.0, on Magento's Guzzle 7).
+  fails the command before anything is written.
 - **Skin layout flags.** A skin manifest's `flags` entries whose name and string value are
   `[a-z0-9-]` words render as `<html data-nft-flag-<name>="<value>">`, so a skin selects an NFT
   layout option by name instead of shipping CSS. Nothing else in `flags` is emitted.
