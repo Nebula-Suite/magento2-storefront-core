@@ -28,8 +28,11 @@ class FontSettingsTest extends TestCase
         return new FontSettings($config);
     }
 
-    private function generator(FontSettings $settings): FontGenerator
+    private function generator(FontSettings $settings, ?string $generated = null): FontGenerator
     {
+        $scopeConfig = $this->createStub(ScopeConfigInterface::class);
+        $scopeConfig->method('getValue')->willReturn($generated);
+
         $dir = $this->createStub(WriteInterface::class);
         $dir->method('getAbsolutePath')->willReturn(sys_get_temp_dir() . '/nft-font-settings');
         $filesystem = $this->createStub(Filesystem::class);
@@ -40,7 +43,7 @@ class FontSettingsTest extends TestCase
             new FontsProviderFactory(),
             $filesystem,
             $this->createStub(StoreManagerInterface::class),
-            $this->createStub(ScopeConfigInterface::class),
+            $scopeConfig,
             $this->createStub(WriterInterface::class),
             new Json()
         );
@@ -109,6 +112,14 @@ class FontSettingsTest extends TestCase
 
         $this->assertNotEmpty($errors);
         $this->assertStringStartsWith('Body font', $errors[0]);
+    }
+
+    public function testCorruptStoredFontDataGivesTheEmptySet(): void
+    {
+        $empty = ['css' => '', 'variables' => [], 'preloads' => []];
+
+        $this->assertSame($empty, $this->generator($this->settings([]), '{not json')->stored());
+        $this->assertSame($empty, $this->generator($this->settings([]), '')->stored());
     }
 
     public function testFontPathsAreRecognised(): void

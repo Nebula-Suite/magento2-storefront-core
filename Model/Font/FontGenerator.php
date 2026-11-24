@@ -143,7 +143,11 @@ class FontGenerator
         if ($raw === '') {
             return $empty;
         }
-        $data = $this->json->unserialize($raw);
+        try {
+            $data = $this->json->unserialize($raw);
+        } catch (\InvalidArgumentException) {
+            return $empty;
+        }
 
         return is_array($data) ? array_replace($empty, array_intersect_key($data, $empty)) : $empty;
     }
