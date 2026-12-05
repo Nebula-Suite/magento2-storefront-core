@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Added
+
+- `ViewModel\LineDisplay` dispatches `nebula_nft_line_display` so a module can replace a cart or order line's displayed name, unit price and row total. The theme's cart and order view use it.
+
 ## [1.2.0]
 
 ### Added
