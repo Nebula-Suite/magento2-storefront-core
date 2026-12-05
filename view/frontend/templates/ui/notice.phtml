@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Inline notice (`.c-notice`): a static status/notice line, not a popover and not a live region.
+ * Data: tone (forced, info, valid, error), text, optional action {label, url}, optional domId (so an
+ * input can point aria-describedby at it) and optional hook (a data attribute name a script finds the
+ * notice by to rewrite its text; a hooked notice renders hidden while empty).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$action = $block->getData('action');
+$hook = (string)$block->getData('hook');
+$text = (string)$block->getData('text');
+$id = (string)$block->getData('domId');
+?>
+<p class="c-notice" data-tone="<?= $escaper->escapeHtmlAttr((string)$block->getData('tone')) ?>" role="note"
+    <?php if ($id !== '') :
+?>id="<?= $escaper->escapeHtmlAttr($id) ?>"<?php endif; ?>
+    <?php if ($hook !== '') :
+?><?= $escaper->escapeHtmlAttr($hook) ?><?= $text === '' ? ' hidden' : '' ?><?php endif; ?>>
+    <?= $escaper->escapeHtml($text) ?>
+    <?php if (is_array($action) && !empty($action['url'])) : ?>
+        <a class="c-notice-action" href="<?= $escaper->escapeUrl((string)$action['url']) ?>"><?= $escaper->escapeHtml((string)($action['label'] ?? '')) ?></a>
+    <?php endif; ?>
+</p>

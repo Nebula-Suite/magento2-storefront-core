@@ -106,6 +106,13 @@
                     <item name="customer_account_login.xml" xsi:type="boolean">true</item>
                 </item>
             </argument>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Nebula_NftCore" xsi:type="array">
+                    <item name="nft_ui_gallery.xml" xsi:type="array">
+                        <item name="nft.ui.gallery" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
         </arguments>
     </type>
 

@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+use Nebula\NftCore\Model\Css\CustomProperties;
+
+/**
+ * Choice tile (`.c-choice`): a native radio or checkbox inside its label, so it works without JS.
+ * Data: name, value, label, type (radio, checkbox), variant (tile, segment, swatch), checked, status
+ * (blocked, forced), locked, delta {text, sign, current, ariaLabel}, badge {tone, label, icon}, reason,
+ * conflictHint, resolveUrl, detailId, noticeId, hidden, media (tile only), swatch (swatch only:
+ * {kind: colour|image, value}), partial (the NFT partial block) and icons (the NFT icons view model).
+ *
+ * A swatch colour is a value on the option and reaches CSS as `--swatch-bg` through CustomProperties,
+ * the same path the NFT swatch picker uses. A locked input is `aria-disabled`, not `disabled`, so it
+ * stays focusable and its reason is read out. The resolve link sits outside the label, since a link
+ * inside a label is a nested interactive. The data-c-* hooks are what a script updates after a
+ * recalculation.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Nebula\NftCore\Block\Partial|null $partial */
+$partial = $block->getData('partial');
+/** @var \Nebula\NftCore\ViewModel\Icons|null $icons */
+$icons = $block->getData('icons');
+$variant = (string)($block->getData('variant') ?: 'tile');
+$status = (string)$block->getData('status');
+$locked = (bool)$block->getData('locked');
+$reason = (string)$block->getData('reason');
+$hint = (string)$block->getData('conflictHint');
+$hasDetail = $reason !== '' || $hint !== '';
+$detailId = (string)$block->getData('detailId');
+$noticeId = (string)$block->getData('noticeId');
+$describedBy = trim(($status === 'forced' && $locked ? $noticeId : '') . ' ' . ($hasDetail ? $detailId : ''));
+$delta = (array)($block->getData('delta') ?? []);
+$badge = (array)($block->getData('badge') ?? []);
+$resolveUrl = (string)$block->getData('resolveUrl');
+$swatch = (array)($block->getData('swatch') ?? []);
+$swatchValue = (string)($swatch['value'] ?? '');
+$swatchStyle = match (true) {
+    $swatchValue === '' => '',
+    ($swatch['kind'] ?? 'colour') === 'image' => CustomProperties::attribute(['--swatch-img' => CustomProperties::url($swatchValue)]),
+    default => CustomProperties::attribute(['--swatch-bg' => $swatchValue]),
+};
+?>
+<div class="c-choice-cell" data-c-choice-cell<?= $block->getData('hidden') ? ' hidden' : '' ?>>
+    <label class="c-choice" data-variant="<?= $escaper->escapeHtmlAttr($variant) ?>"
+           data-status="<?= $locked ? $escaper->escapeHtmlAttr($status) : '' ?>">
+        <input type="<?= $block->getData('type') === 'checkbox' ? 'checkbox' : 'radio' ?>" class="c-choice-input" data-c-choice-option
+               name="<?= $escaper->escapeHtmlAttr((string)$block->getData('name')) ?>"
+               value="<?= $escaper->escapeHtmlAttr((string)$block->getData('value')) ?>"
+            <?= $block->getData('checked') ? 'checked="checked"' : '' ?>
+            <?= $locked ? 'aria-disabled="true"' : '' ?>
+            <?php if ($describedBy !== '') :
+?>aria-describedby="<?= $escaper->escapeHtmlAttr($describedBy) ?>"<?php endif; ?>/>
+        <?php if ($variant === 'swatch') : ?>
+            <span class="c-swatch c-choice-swatch" aria-hidden="true"<?= /* @noEscape */ $swatchStyle ?>></span>
+        <?php elseif ($variant === 'tile' && $partial) : ?>
+            <?= /* @noEscape */ $partial->render('Nebula_NftCore::ui/media.phtml', ['media' => $block->getData('media')]) ?>
+        <?php endif; ?>
+        <span class="c-choice-title"><?= $escaper->escapeHtml((string)$block->getData('label')) ?></span>
+        <?php if ($delta !== []) : ?>
+            <span class="c-delta" data-c-delta
+                  data-sign="<?= $escaper->escapeHtmlAttr((string)($delta['sign'] ?? 'zero')) ?>"
+                  data-current="<?= !empty($delta['current']) ? 'true' : 'false' ?>"
+                  <?php if (($delta['ariaLabel'] ?? '') !== '') :
+?>aria-label="<?= $escaper->escapeHtmlAttr((string)$delta['ariaLabel']) ?>"<?php endif; ?>
+                  <?= ($delta['text'] ?? '') === '' ? 'hidden' : '' ?>><?= $escaper->escapeHtml((string)($delta['text'] ?? '')) ?></span>
+        <?php endif; ?>
+        <span class="badge c-status" data-c-status data-tone="<?= $escaper->escapeHtmlAttr((string)($badge['tone'] ?? '')) ?>"
+            <?= $badge === [] ? 'hidden' : '' ?>>
+            <?php if ($icons && $icons->has('lock')) : ?>
+                <?= /* @noEscape */ $icons->render('lock', 'c-status-icon', 16, ['data-c-status-lock' => ''] + (($badge['icon'] ?? '') === 'lock' ? [] : ['hidden' => ''])) ?>
+            <?php endif; ?>
+            <span data-c-status-label><?= $escaper->escapeHtml((string)($badge['label'] ?? '')) ?></span>
+        </span>
+        <span id="<?= $escaper->escapeHtmlAttr($detailId) ?>" class="c-choice-reason" data-c-choice-detail
+            <?= $hasDetail ? '' : 'hidden' ?>><span data-c-choice-reason><?= $escaper->escapeHtml($reason) ?></span> <strong data-c-choice-hint><?= $escaper->escapeHtml($hint) ?></strong></span>
+    </label>
+    <a class="c-choice-action" data-c-choice-resolve href="<?= $escaper->escapeUrl($resolveUrl) ?>"
+        <?= $resolveUrl === '' ? 'hidden' : '' ?>><?= $escaper->escapeHtml(__('Make this work')) ?></a>
+</div>

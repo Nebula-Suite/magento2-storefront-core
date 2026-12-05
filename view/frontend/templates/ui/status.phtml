@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Status badge (`.c-status`). Data: tone (blocked, forced, included, valid, conflict, error, info), label,
+ * optional icon name, rendered through the NFT icons view model passed as `icons`.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Nebula\NftCore\ViewModel\Icons|null $icons */
+$icons = $block->getData('icons');
+$icon = (string)$block->getData('icon');
+?>
+<span class="badge c-status" data-tone="<?= $escaper->escapeHtmlAttr((string)$block->getData('tone')) ?>">
+    <?php if ($icon !== '' && $icons && $icons->has($icon)) : ?>
+        <?= /* @noEscape */ $icons->render($icon, 'c-status-icon', 16) ?>
+    <?php endif; ?>
+    <?= $escaper->escapeHtml((string)$block->getData('label')) ?>
+</span>

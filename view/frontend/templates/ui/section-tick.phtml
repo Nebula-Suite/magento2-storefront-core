@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Section heading with state (`.c-steps-item`): one item of a section jump list, rendered inside an
+ * `ol.c-steps-list`. Data: title, state (done, current, todo), href (the section anchor), optional
+ * summary (the chosen values, shown on a done section) and icons (the NFT icons view model). No step
+ * numbers, so a section that comes or goes never makes a count lie. The tick, the done text and the
+ * summary always render and show on a done item only, so a script restates an item by its data-state
+ * and summary text alone.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Nebula\NftCore\ViewModel\Icons|null $icons */
+$icons = $block->getData('icons');
+$state = (string)($block->getData('state') ?: 'todo');
+$summary = (string)$block->getData('summary');
+?>
+<li class="c-steps-item" data-state="<?= $escaper->escapeHtmlAttr($state) ?>">
+    <a class="c-steps-link" href="<?= $escaper->escapeUrl((string)$block->getData('href')) ?>"<?= $state === 'current' ? ' aria-current="step"' : '' ?>>
+        <span class="c-steps-mark" aria-hidden="true">
+            <?php if ($icons && $icons->has('check')) : ?>
+                <?= /* @noEscape */ $icons->render('check', 'c-steps-icon', 16) ?>
+            <?php endif; ?>
+        </span>
+        <span class="c-steps-label">
+            <?= $escaper->escapeHtml((string)$block->getData('title')) ?>
+            <span class="c-steps-done sr-only"><?= $escaper->escapeHtml(__('(done)')) ?></span>
+            <span class="c-steps-summary"><?= $escaper->escapeHtml($summary) ?></span>
+        </span>
+    </a>
+</li>

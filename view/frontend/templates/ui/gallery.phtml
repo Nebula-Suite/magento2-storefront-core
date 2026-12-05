@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Developer mode component gallery: each fixture case rendered through the NFT partial block, the
+ * same path a surface uses.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Nebula\NftCore\ViewModel\Ui\GalleryFixtures $fixtures */
+$fixtures = $block->getData('fixtures');
+$icons = $block->getData('icons');
+$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+?>
+<div class="grid gap-10 py-6">
+    <h1 class="text-3xl font-semibold"><?= $escaper->escapeHtml(__('Component gallery')) ?></h1>
+    <?php foreach ($fixtures->getSections() as $section) : ?>
+        <section class="grid gap-4" id="<?= $escaper->escapeHtmlAttr($section['id']) ?>">
+            <h2 class="text-xl font-semibold"><?= $escaper->escapeHtml($section['title']) ?></h2>
+            <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <?php foreach ($section['cases'] as $case) : ?>
+                    <div class="grid content-start gap-2 rounded-lg border border-dashed border-border p-3" data-case="<?= $escaper->escapeHtmlAttr($case['label']) ?>">
+                        <dt class="text-sm text-muted"><?= $escaper->escapeHtml($case['label']) ?></dt>
+                        <dd class="m-0">
+                            <?php if (!empty($section['list'])) :
+?><ol class="<?= $escaper->escapeHtmlAttr($section['list']) ?>"><?php endif; ?>
+                            <?= /* @noEscape */ $partial->render($section['template'], $case['data'] + ['icons' => $icons, 'partial' => $partial]) ?>
+                            <?php if (!empty($section['list'])) :
+?></ol><?php endif; ?>
+                        </dd>
+                    </div>
+                <?php endforeach; ?>
+            </dl>
+        </section>
+    <?php endforeach; ?>
+</div>

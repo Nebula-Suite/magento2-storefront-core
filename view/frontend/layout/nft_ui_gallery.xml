@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Nebula NFT — developer mode component gallery (nft/ui/gallery), see Controller\Ui\Gallery.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <meta name="robots" content="NOINDEX,NOFOLLOW"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block name="nft.ui.gallery" cacheable="false" template="Nebula_NftCore::ui/gallery.phtml">
+                <arguments>
+                    <argument name="fixtures" xsi:type="object">Nebula\NftCore\ViewModel\Ui\GalleryFixtures</argument>
+                    <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

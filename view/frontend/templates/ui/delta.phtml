@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Price line (`.c-delta`): what picking an option adds to or takes off the price. Data: amount
+ * (formatted server side, unsigned), sign (plus, minus, zero), current. The current option reads
+ * "Included" instead of a number.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$sign = (string)$block->getData('sign');
+$amount = (string)$block->getData('amount');
+?>
+<?php if ($block->getData('current')) : ?>
+    <span class="c-delta" data-current="true"><?= $escaper->escapeHtml(__('Included')) ?></span>
+<?php elseif ($sign === 'minus') : ?>
+    <span class="c-delta" data-sign="minus"
+          aria-label="<?= $escaper->escapeHtmlAttr(__('minus %1', $amount)) ?>">&minus;<?= $escaper->escapeHtml($amount) ?></span>
+<?php else : ?>
+    <span class="c-delta" data-sign="<?= $sign === 'plus' ? 'plus' : 'zero' ?>"><?= $sign === 'plus' ? '+' : '' ?><?= $escaper->escapeHtml($amount) ?></span>
+<?php endif; ?>

@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Option media (`.c-media`), the image in a choice tile. Data: media {src, alt, width, height} or
+ * null; renders nothing without a src.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$media = (array)($block->getData('media') ?? []);
+$src = (string)($media['src'] ?? '');
+if ($src === '') {
+    return;
+}
+$width = (int)($media['width'] ?? 0);
+$height = (int)($media['height'] ?? 0);
+?>
+<img class="c-media" src="<?= $escaper->escapeUrl($src) ?>" alt="<?= $escaper->escapeHtmlAttr((string)($media['alt'] ?? '')) ?>"
+     loading="lazy" decoding="async"<?php if ($width > 0 && $height > 0) :
+?> width="<?= $width ?>" height="<?= $height ?>"<?php endif; ?>/>
