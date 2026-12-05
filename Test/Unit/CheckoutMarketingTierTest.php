@@ -25,7 +25,7 @@ final class CheckoutMarketingTierTest extends TestCase
             $paths[] = 'nebula_checkout/marketing/' . (string) $field['id'];
         }
 
-        self::assertCount(17, $paths);
+        self::assertCount(18, $paths);
         self::assertSame([], array_values(array_diff($paths, ProTier::CONFIG_PATHS)));
     }
 

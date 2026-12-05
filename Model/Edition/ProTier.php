@@ -62,6 +62,7 @@ class ProTier
         'nebula_nft/product_highlights/fact_attributes',
         'nebula_nft/product_highlights/list_attribute',
         'nebula_nft/product_highlights/category_link',
+        'nebula_checkout/marketing/enabled',
         'nebula_checkout/marketing/banner_cms_block',
         'nebula_checkout/marketing/aside_cms_block',
         'nebula_checkout/marketing/footer_cms_block',
