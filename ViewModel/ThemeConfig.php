@@ -496,8 +496,9 @@ class ThemeConfig implements ArgumentInterface
     }
 
     /**
-     * CSS custom-property declarations applied to <html> (via the style attribute,
-     * covered by style-src-attr) so the storefront restyles with no asset rebuild.
+     * CSS custom-property declarations rendered as one :root rule in a <style> element
+     * (Block\ThemeHead::rootVarsCss(), hashed for style-src) so the storefront restyles
+     * with no asset rebuild.
      * Two sources, in this order:
      *   1. the active skin's declared fonts (--font-*), then its token overrides
      *      (any --token: --color-*, --radius-*, …), so a hand-set font token wins;
@@ -663,8 +664,8 @@ class ThemeConfig implements ArgumentInterface
     /**
      * The active skin's token overrides as "--name:value" declarations. Only
      * well-formed custom-property names are accepted and every value is sanitised
-     * the same way as brand colours, so a manifest cannot break out of the inline
-     * style attribute (defence in depth; manifests are developer-authored).
+     * the same way as brand colours, so a manifest cannot break out of the :root
+     * rule (defence in depth; manifests are developer-authored).
      *
      * @return string[]
      */
