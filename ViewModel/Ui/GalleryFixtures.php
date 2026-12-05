@@ -90,6 +90,43 @@ class GalleryFixtures implements ArgumentInterface
                 ],
             ],
             [
+                'id' => 'step-flow',
+                'title' => (string)__('Step flow'),
+                'template' => 'Nebula_NftCore::ui/step-flow.phtml',
+                'cases' => [
+                    ['label' => 'three steps', 'data' => [
+                        'id' => 'gallery-flow',
+                        'label' => (string)__('Choose your set'),
+                        'finish' => ['label' => (string)__('Your set'), 'href' => '#step-flow'],
+                        'steps' => [
+                            ['id' => 'gallery-step-frame', 'title' => (string)__('Frame'), 'state' => 'done', 'summary' => (string)__('Carbon, Large'), 'note' => (string)__('required, pick one'), 'html' => '<p>' . (string)__('Frame choices render here.') . '</p>'],
+                            ['id' => 'gallery-step-wheels', 'title' => (string)__('Wheels'), 'state' => 'current', 'note' => (string)__('required, pick one'), 'html' => '<p>' . (string)__('Wheel choices render here.') . '</p>'],
+                            ['id' => 'gallery-step-extras', 'title' => (string)__('Extras'), 'state' => 'todo', 'note' => (string)__('optional, pick any'), 'html' => '<p>' . (string)__('Extras render here.') . '</p>'],
+                        ],
+                    ]],
+                ],
+            ],
+            [
+                'id' => 'buy-bar',
+                'title' => (string)__('Buy bar'),
+                'template' => 'Nebula_NftCore::ui/buy-bar.phtml',
+                'cases' => [
+                    ['label' => 'incomplete', 'data' => [
+                        'total' => '€1,240.00',
+                        'status' => (string)__('1 required choice left'),
+                        'summaryHref' => '#step-flow',
+                        'summaryLabel' => (string)__('Review your choices'),
+                        'action' => '<button type="button" class="btn" disabled aria-disabled="true">' . (string)__('Add to Cart') . '</button>',
+                    ]],
+                    ['label' => 'complete', 'data' => [
+                        'total' => '€1,360.00',
+                        'status' => (string)__('All required choices made'),
+                        'summaryHref' => '#step-flow',
+                        'action' => '<button type="button" class="btn">' . (string)__('Add to Cart') . '</button>',
+                    ]],
+                ],
+            ],
+            [
                 'id' => 'status',
                 'title' => (string)__('Status badge'),
                 'template' => 'Nebula_NftCore::ui/status.phtml',

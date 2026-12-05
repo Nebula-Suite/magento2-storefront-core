@@ -14,6 +14,7 @@ Versions move in **lockstep** across every package in the NFT stack.
 - `ViewModel\LineDisplay` dispatches `nebula_nft_line_display` so a module can replace a cart or order line's displayed name, unit price and row total. The theme's cart and order view use it.
 
 - **Selection parts and a dev gallery.** Generic `Nebula_NftCore::ui/` templates: `choice` (tile, segment and swatch variants via `data-variant`), `media`, `status`, `notice`, `delta` (price line) and `section-tick` (section heading with state). Swatch colours and images go out as `--swatch-bg` / `--swatch-img` custom properties. In developer mode the route `nft/ui/gallery` renders every part from fixtures. Ported from the canopy add-on, whose `data-canopy-*` hooks are now `data-c-choice-*`, `data-c-delta` and `data-c-status*`. (`Controller\Ui\Gallery`, `ViewModel\Ui\GalleryFixtures`; the icons view model gained `lock`; the gallery layout is kept through the layout strip.)
+- **Step flow and buy bar parts.** `ui/step-flow` renders every step in full without JS: a jump list of section ticks, then the steps, each ending in a "Next: <destination>" link (the last one links to the target the caller names). `ui/buy-bar` shows the total, a status line, the action and a link to the summary, fixed to the viewport foot below 64rem. `ui/section-tick` takes an optional `id`, emitted as `data-step-tick`. Both parts are in the dev gallery.
 
 ## [1.2.0]
 

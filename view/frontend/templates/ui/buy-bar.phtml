@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Buy bar (`.c-buybar`): the total, the call to action and a link to the summary. On a narrow screen it is
+ * fixed to the viewport foot, so the total and the button stay in reach while the steps scroll; from the
+ * wide breakpoint on it sits in the flow where it was placed. Data: total, status and action (trusted HTML
+ * the caller built, so a script can bind them), summaryHref and summaryLabel (the link, omitted when empty).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$summaryHref = (string)$block->getData('summaryHref');
+?>
+<div class="c-buybar" data-buybar>
+    <div class="c-buybar-figures">
+        <span class="c-buybar-total"><?= /* @noEscape */ $block->getData('total') ?></span>
+        <span class="c-buybar-status"><?= /* @noEscape */ $block->getData('status') ?></span>
+        <?php if ($summaryHref !== '') : ?>
+            <a class="c-buybar-summary" href="<?= $escaper->escapeUrl($summaryHref) ?>"><?= $escaper->escapeHtml((string)($block->getData('summaryLabel') ?: __('View your set'))) ?></a>
+        <?php endif; ?>
+    </div>
+    <div class="c-buybar-action"><?= /* @noEscape */ $block->getData('action') ?></div>
+</div>

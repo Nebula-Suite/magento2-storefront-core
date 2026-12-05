@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Step flow (`.c-step-flow`): a jump list of section ticks above the steps they name. Every step renders
+ * in full without JS, so a visitor can read and answer them in any order. A step ends with a link to the
+ * next one, named by its destination ("Next: Wheels"); the last step links to the target the caller gives
+ * (the summary or the buy bar). No "Step X of Y", so a step that comes or goes never makes a count lie.
+ * Data: steps (id, title, state of done, current or todo, summary, html, optional note), id (anchor of the flow), label (the jump
+ * list's accessible name), finish (label and href of the link after the last step), partial, icons.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var array<int, array{id: string, title: string, state?: string, summary?: string, html: string, note?: string}> $steps */
+$steps = (array)$block->getData('steps');
+/** @var \Nebula\NftCore\Block\Partial $partial */
+$partial = $block->getData('partial');
+$icons = $block->getData('icons');
+$finish = (array)$block->getData('finish');
+$last = count($steps) - 1;
+?>
+<div class="c-step-flow"<?= $block->getData('id') ? ' id="' . $escaper->escapeHtmlAttr((string)$block->getData('id')) . '"' : '' ?> data-step-flow>
+    <nav aria-label="<?= $escaper->escapeHtmlAttr((string)($block->getData('label') ?: __('Steps'))) ?>">
+        <ol class="c-steps-list">
+            <?php foreach ($steps as $step) : ?>
+                <?= /* @noEscape */ $partial->render('Nebula_NftCore::ui/section-tick.phtml', [
+                    'id' => $step['id'],
+                    'title' => $step['title'],
+                    'state' => $step['state'] ?? 'todo',
+                    'summary' => $step['summary'] ?? '',
+                    'href' => '#' . $step['id'],
+                    'icons' => $icons,
+                ]) ?>
+            <?php endforeach; ?>
+        </ol>
+    </nav>
+    <?php foreach ($steps as $i => $step) : ?>
+        <section class="c-step" id="<?= $escaper->escapeHtmlAttr($step['id']) ?>" data-step="<?= $escaper->escapeHtmlAttr($step['id']) ?>" aria-labelledby="<?= $escaper->escapeHtmlAttr($step['id']) ?>-title">
+            <h3 class="c-step-title" id="<?= $escaper->escapeHtmlAttr($step['id']) ?>-title"><?= $escaper->escapeHtml($step['title']) ?></h3>
+            <?php if (!empty($step['note'])) : ?>
+                <p class="c-step-note"><?= $escaper->escapeHtml($step['note']) ?></p>
+            <?php endif; ?>
+            <?= /* @noEscape */ $step['html'] ?>
+            <?php $next = $i < $last
+                ? ['href' => '#' . $steps[$i + 1]['id'], 'label' => $steps[$i + 1]['title']]
+                : ($finish['href'] ?? '' ? $finish : null); ?>
+            <?php if ($next) : ?>
+                <p class="c-step-next">
+                    <a href="<?= $escaper->escapeUrl((string)$next['href']) ?>"><?= $escaper->escapeHtml(__('Next: %1', $next['label'])) ?></a>
+                </p>
+            <?php endif; ?>
+        </section>
+    <?php endforeach; ?>
+</div>
