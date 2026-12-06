@@ -12,6 +12,7 @@
     </type>
     <type name="Magento\Config\Block\System\Config\Form\Fieldset">
         <plugin name="nebula_nft_core_pro_group_lock" type="Nebula\NftCore\Plugin\Config\ProGroupLock"/>
+        <plugin name="nebula_nft_core_logo_design_config_button" type="Nebula\NftCore\Plugin\Config\LogoDesignConfigButton"/>
     </type>
     <type name="Magento\Config\Model\Config">
         <plugin name="nebula_nft_core_pro_field_save_guard" type="Nebula\NftCore\Plugin\Config\ProFieldSaveGuard"/>
