@@ -47,7 +47,7 @@ final class IconsTest extends TestCase
     {
         $names = [
             'menu', 'close', 'search', 'user', 'cart', 'chevron-down',
-            'chevron-right', 'sun', 'moon', 'heart', 'check', 'compare', 'trash', 'pencil', 'store',
+            'chevron-right', 'sun', 'moon', 'heart', 'check', 'lock', 'compare', 'trash', 'pencil', 'store',
         ];
 
         return array_combine($names, array_map(static fn (string $n): array => [$n], $names));
@@ -60,6 +60,7 @@ final class IconsTest extends TestCase
         $this->assertSame('', $icons->render('not-an-icon'), 'a missing icon must not fatal the page it is on');
         $this->assertFalse($icons->has('not-an-icon'));
         $this->assertTrue($icons->has('cart'));
+        $this->assertTrue($icons->has('lock'), 'callers such as the forced choice badge skip the icon when it is missing');
     }
 
     public function testTheSizeArgumentSetsBothDimensionsAndNotTheViewBox(): void
