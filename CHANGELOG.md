@@ -11,6 +11,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ### Added
 
+- **Back/forward cache headers.** On an NFT storefront with `nebula_nft/performance/bfcache` on (the default), a page the full page cache may store (a public `s-maxage`) no longer gets `no-store` from `setNoCacheHeaders()`, so the browser can restore it from its back/forward cache. Pages without a public `s-maxage` (cart, checkout, account) keep `no-store`. This is the header rule of magento/magento2#40750 (packaged as GrimLink/magento-patch-bfcache), rebuilt as a plugin (`Plugin\Response\BfcacheHeaders`). It only changes a header core just set with `no-store`, so on a Magento that ships the fix it does nothing. The theme's restore handler refreshes the private state; the switch now governs both halves and is labelled Back/Forward Cache.
+
 - `ViewModel\LineDisplay` dispatches `nebula_nft_line_display` so a module can replace a cart or order line's displayed name, unit price and row total. The theme's cart and order view use it.
 
 - **Selection parts and a dev gallery.** Generic `Nebula_NftCore::ui/` templates: `choice` (tile, segment and swatch variants via `data-variant`), `media`, `status`, `notice`, `delta` (price line) and `section-tick` (section heading with state). Swatch colours and images go out as `--swatch-bg` / `--swatch-img` custom properties. In developer mode the route `nft/ui/gallery` renders every part from fixtures. Ported from the canopy add-on, whose `data-canopy-*` hooks are now `data-c-choice-*`, `data-c-delta` and `data-c-status*`. (`Controller\Ui\Gallery`, `ViewModel\Ui\GalleryFixtures`; the icons view model gained `lock`; the gallery layout is kept through the layout strip.)

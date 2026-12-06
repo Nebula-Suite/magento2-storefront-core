@@ -16,6 +16,17 @@ Every 404 is served with `noindex,follow`. The page content comes from the CMS n
 page (`web/default/cms_no_route`). Free has no CMS translation, so make one page per
 language and assign each store view its own page at Store View scope.
 
+## Back/forward cache
+
+On an NFT storefront, pages the full page cache may store (home, category, product, CMS) are sent without
+`no-store`, so the browser can restore them instantly on Back and Forward. Cart, checkout and account pages keep
+`no-store`. The theme refreshes the cart, account and form key on a restore. Switch: Stores, Configuration,
+Nebula, Nebula Frontend Theme (NFT), Performance, Back/Forward Cache (default Yes).
+
+The header rule comes from Magento's own fix, [magento/magento2#40750](https://github.com/magento/magento2/pull/40750),
+packaged by GrimLink as [magento-patch-bfcache](https://github.com/GrimLink/magento-patch-bfcache). Thanks to both.
+Once a Magento release carries the fix, the plugin finds nothing to change and stays idle.
+
 ## Docs
 
 - Report site: `docs/nft-v2/`

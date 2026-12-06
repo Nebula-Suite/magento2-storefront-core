@@ -687,8 +687,8 @@
                     <depends><field id="speculation_method" separator=",">prefetch,prerender</field></depends>
                 </field>
                 <field id="bfcache" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Refresh on Back/Forward Cache Restore</label>
-                    <comment>When a shopper goes back to a page the browser kept in memory, refresh the cart, account and form key, and close open panels. Only takes effect when the server lets pages into the back/forward cache.</comment>
+                    <label>Back/Forward Cache</label>
+                    <comment>Lets the browser keep home, category, product and CMS pages in memory, so Back and Forward show them instantly. On a return NFT refreshes the cart, account and form key, and closes open panels. Cart, checkout and account pages are never kept. With No, pages keep Magento's no-store header.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
             </group>
