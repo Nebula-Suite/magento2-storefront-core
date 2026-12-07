@@ -9,6 +9,11 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Sharp bundle card pictures on Retina screens.** `BundleData::cards()` gives each card an `image2x` next to `image`, from the theme image ids `bundle_option_card` (280) and `bundle_option_card_large` (560). The card used `product_thumbnail_image` (75 px) for a picture shown at up to about 225 CSS px, so a Retina screen upscaled it about 6 times.
+
+
 ### Added
 
 - **Back/forward cache headers.** On an NFT storefront with `nebula_nft/performance/bfcache` on (the default), a page the full page cache may store (a public `s-maxage`) no longer gets `no-store` from `setNoCacheHeaders()`, so the browser can restore it from its back/forward cache. Pages without a public `s-maxage` (cart, checkout, account) keep `no-store`. This is the header rule of magento/magento2#40750 (packaged as GrimLink/magento-patch-bfcache), rebuilt as a plugin (`Plugin\Response\BfcacheHeaders`). It only changes a header core just set with `no-store`, so on a Magento that ships the fix it does nothing. The theme's restore handler refreshes the private state; the switch now governs both halves and is labelled Back/Forward Cache.

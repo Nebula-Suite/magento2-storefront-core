@@ -43,6 +43,9 @@ use Nebula\NftCore\Model\QtyLeft;
  */
 class BundleData implements ArgumentInterface
 {
+    private const ROLE_CARD = 'bundle_option_card';
+    private const ROLE_CARD_2X = 'bundle_option_card_large';
+
     /** @var array<int, array<string, mixed>> decoded jsonConfig per bundle product id */
     private array $configs = [];
 
@@ -98,7 +101,7 @@ class BundleData implements ArgumentInterface
      * One card per selection of the option the renderer block holds.
      *
      * @param OptionBlock $block a bundle option renderer (select, radio, checkbox, multi)
-     * @return list<array{id: int, name: string, image: string, initials: string, price: string,
+     * @return list<array{id: int, name: string, image: string, image2x: string, initials: string, price: string,
      *     tier: string, qty: float, salable: bool, stock: string, stockState: string, selected: bool,
      *     qtyDecimal: bool}>
      */
@@ -115,11 +118,13 @@ class BundleData implements ArgumentInterface
             $selectionConfig = $selectionConfigs[$id] ?? [];
             $amount = (float) ($selectionConfig['prices']['finalPrice']['amount'] ?? 0);
             [$stock, $stockState, $qtyDecimal] = $this->stock($selection);
+            [$image, $image2x] = $this->image($selection);
 
             $cards[] = [
                 'id' => $id,
                 'name' => (string) $selection->getName(),
-                'image' => $this->image($selection),
+                'image' => $image,
+                'image2x' => $image2x,
                 'initials' => $this->initials((string) $selection->getName()),
                 'price' => $this->priceLabel($amount, $isFixed),
                 'tier' => $this->tierLabel($selectionConfig['tierPrice'] ?? []),
@@ -262,17 +267,22 @@ class BundleData implements ArgumentInterface
     }
 
     /**
+     * The card picture at 1x and 2x, so a Retina screen gets real pixels instead of an upscale.
+     *
      * @param Product $selection
-     * @return string the thumbnail URL, or '' when the product has no picture
+     * @return array{0: string, 1: string} both URLs, or two '' when the product has no picture
      */
-    private function image(Product $selection): string
+    private function image(Product $selection): array
     {
         $file = (string) $selection->getData('thumbnail') ?: (string) $selection->getData('small_image');
         if ($file === '' || $file === 'no_selection') {
-            return '';
+            return ['', ''];
         }
 
-        return $this->productImage->url($selection, 'product_thumbnail_image');
+        return [
+            $this->productImage->url($selection, self::ROLE_CARD),
+            $this->productImage->url($selection, self::ROLE_CARD_2X),
+        ];
     }
 
     /**

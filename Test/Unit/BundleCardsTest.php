@@ -137,6 +137,18 @@ class BundleCardsTest extends TestCase
         $this->assertSame('In stock', $cards[0]['stock']);
     }
 
+    /** A card with a picture gets a 1x and a 2x URL, so a Retina screen is not served an upscale. */
+    public function testACardWithAPictureCarriesA1xAnd2xUrl(): void
+    {
+        $selection = $this->selection(101, 'Stasis Ball 55 cm');
+        $selection->setData('thumbnail', '/s/b/ball.jpg');
+
+        $cards = $this->viewModel()->cards($this->optionBlock([$selection]));
+
+        $this->assertSame('https://cdn.test/bundle_option_card/s/b/ball.jpg', $cards[0]['image']);
+        $this->assertSame('https://cdn.test/bundle_option_card_large/s/b/ball.jpg', $cards[0]['image2x']);
+    }
+
     private function viewModel(float $threshold = 0): BundleData
     {
         $currency = $this->createStub(PriceCurrencyInterface::class);
@@ -164,7 +176,12 @@ class BundleCardsTest extends TestCase
             static fn (Product $p): ?float => ['101' => 100.0, '102' => 3.0, '103' => 0.0][(string) $p->getId()] ?? null
         );
 
-        return new BundleData($this->createStub(ProductImage::class), $registry, $config, $currency, $qtyLeft);
+        $image = $this->createStub(ProductImage::class);
+        $image->method('url')->willReturnCallback(
+            static fn (Product $p, string $id): string => 'https://cdn.test/' . $id . $p->getData('thumbnail')
+        );
+
+        return new BundleData($image, $registry, $config, $currency, $qtyLeft);
     }
 
     /**
