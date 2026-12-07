@@ -6,6 +6,7 @@ namespace Nebula\NftCore\Test\Unit;
 
 use Magento\Catalog\Helper\Image as ImageHelper;
 use Magento\Catalog\Model\Product;
+use Magento\Catalog\Model\ResourceModel\Product as ProductResource;
 use Magento\ConfigurableProduct\Model\Product\Type\Configurable;
 use Magento\Swatches\Helper\Data as SwatchHelper;
 use Magento\Swatches\Helper\Media as SwatchMedia;
@@ -53,7 +54,7 @@ final class ProductCardTest extends TestCase
 
         $this->assertSame(
             'https://cdn.test/cart/thumb.jpg',
-            (new ProductImage($helper))->url($product, 'cart_page_product_thumbnail')
+            (new ProductImage($helper, $this->createStub(ProductResource::class)))->url($product, 'cart_page_product_thumbnail')
         );
     }
 
@@ -67,7 +68,75 @@ final class ProductCardTest extends TestCase
         $helper->expects($this->never())->method('setImageFile');
         $helper->method('getUrl')->willReturn('https://cdn.test/x.jpg');
 
-        (new ProductImage($helper))->url($this->createStub(Product::class), 'category_page_grid');
+        (new ProductImage($helper, $this->createStub(ProductResource::class)))->url($this->createStub(Product::class), 'category_page_grid');
+    }
+
+    /**
+     * @param string|null $own small_image already on the item
+     * @param array<string, mixed>|false $raw what the resource returns
+     * @return array{0: Product, 1: ImageHelper}
+     */
+    private function groupedItem(?string $own, array|false $raw, bool $expectLookup): array
+    {
+        $data = ['small_image' => $own];
+        $product = $this->createMock(Product::class);
+        $product->method('getId')->willReturn(7);
+        $product->method('getStoreId')->willReturn(1);
+        $product->method('getData')->willReturnCallback(fn (string $k) => $data[$k] ?? null);
+        $product->method('setData')->willReturnCallback(
+            function (string $k, mixed $v) use (&$data, $product) {
+                $data[$k] = $v;
+                return $product;
+            }
+        );
+
+        $resource = $this->createMock(ProductResource::class);
+        $resource->expects($expectLookup ? $this->once() : $this->never())
+            ->method('getAttributeRawValue')
+            ->with(7, ['small_image', 'thumbnail'], 1)
+            ->willReturn($raw);
+
+        $helper = $this->createMock(ImageHelper::class);
+        $helper->method('init')->willReturnSelf();
+        $helper->method('getUrl')->willReturnCallback(function () use (&$data) {
+            return 'https://cdn.test/' . ($data['small_image'] ?: 'placeholder');
+        });
+
+        $this->vm = new ProductImage($helper, $resource);
+
+        return [$product, $helper];
+    }
+
+    private ProductImage $vm;
+
+    public function testGroupedItemKeepsItsOwnSmallImageWithoutAQuery(): void
+    {
+        [$product] = $this->groupedItem('/a/own.jpg', [], false);
+
+        $this->assertSame('https://cdn.test//a/own.jpg', $this->vm->urlWithImageAttributes($product, 'x'));
+    }
+
+    public function testGroupedItemFetchesSmallImageWhenAbsent(): void
+    {
+        [$product] = $this->groupedItem(null, ['small_image' => '/a/fetched.jpg', 'thumbnail' => '/a/t.jpg'], true);
+
+        $this->assertSame('https://cdn.test//a/fetched.jpg', $this->vm->urlWithImageAttributes($product, 'x'));
+    }
+
+    public function testGroupedItemFallsBackToTheThumbnail(): void
+    {
+        [$product] = $this->groupedItem(null, ['small_image' => 'no_selection', 'thumbnail' => '/a/t.jpg'], true);
+
+        $this->assertSame('https://cdn.test//a/t.jpg', $this->vm->urlWithImageAttributes($product, 'x'));
+    }
+
+    public function testGroupedItemWithNoImageGetsThePlaceholder(): void
+    {
+        [$product] = $this->groupedItem(null, false, true);
+        $this->assertSame('https://cdn.test/placeholder', $this->vm->urlWithImageAttributes($product, 'x'));
+
+        [$product] = $this->groupedItem('', ['small_image' => '', 'thumbnail' => 'no_selection'], true);
+        $this->assertSame('https://cdn.test/placeholder', $this->vm->urlWithImageAttributes($product, 'x'));
     }
 
     // ── ListingSwatches ──────────────────────────────────────────────────────────────────────
