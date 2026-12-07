@@ -331,6 +331,12 @@ final class ProductDataJsonTest extends TestCase
 
         $this->assertSame('https://cdn.test/product_page_image_large//a/photo.jpg', $images[0]['large']);
         $this->assertSame(
+            'https://cdn.test/product_page_image_compact//a/photo.jpg 400w, '
+            . 'https://cdn.test/product_page_image_mid//a/photo.jpg 800w, '
+            . 'https://cdn.test/product_page_image_large//a/photo.jpg 1400w',
+            $images[0]['srcset']
+        );
+        $this->assertSame(
             [700, 700, 1400, 90, 90],
             [$images[0]['width'], $images[0]['height'], $images[0]['large_width'], $images[0]['thumb_width'], $images[0]['thumb_height']],
             'width/height come from each role\'s view.xml size, so the frame and thumbs reserve their box'
@@ -513,6 +519,8 @@ final class ProductDataJsonTest extends TestCase
             'product_page_image_small' => 90,
             'product_page_image_medium' => 700,
             'product_page_image_large' => 1400,
+            'product_page_image_compact' => 400,
+            'product_page_image_mid' => 800,
             'product_page_image_showcase' => 700,
             'product_page_image_showcase_large' => 1400,
         ];

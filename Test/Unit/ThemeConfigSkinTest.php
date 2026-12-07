@@ -431,6 +431,42 @@ class ThemeConfigSkinTest extends TestCase
     }
 
     /**
+     * A `sizes` value is media conditioned entries followed by one bare length.
+     *
+     * @param mixed $sizes
+     * @param string $label
+     */
+    private function assertWellFormedSizes(mixed $sizes, string $label): void
+    {
+        self::assertIsString($sizes, $label);
+        $entries = [];
+        $depth = 0;
+        $current = '';
+        foreach (str_split($sizes) as $char) {
+            $depth += $char === '(' ? 1 : ($char === ')' ? -1 : 0);
+            if ($char === ',' && $depth === 0) {
+                $entries[] = trim($current);
+                $current = '';
+                continue;
+            }
+            $current .= $char;
+        }
+        $entries[] = trim($current);
+        self::assertSame(0, $depth, $label . ' has unbalanced parentheses');
+        $length = '(?:\d+(?:\.\d+)?(?:px|rem|vw)|(?:calc|min|max|clamp)\(.+\))';
+        $bare = array_pop($entries);
+        self::assertMatchesRegularExpression('/^' . $length . '$/', $bare, $label . ' must end in a bare length');
+        self::assertNotEmpty($entries, $label . ' needs at least one media condition');
+        foreach ($entries as $entry) {
+            self::assertMatchesRegularExpression(
+                '/^\(min-width: [\d.]+rem\) ' . $length . '$/',
+                $entry,
+                $label . ': ' . $entry
+            );
+        }
+    }
+
+    /**
      * `mobile` picks one of the two narrow behaviours in the gallery template and `sizes` lands
      * verbatim on every slide, so a typo in either renders a layout that looks right on desktop.
      */
@@ -440,7 +476,7 @@ class ThemeConfigSkinTest extends TestCase
             $manifest = json_decode((string) file_get_contents($file), true);
             self::assertContains($manifest['mobile'] ?? 'thumbs', ['thumbs', 'slider'], basename($file));
             if (isset($manifest['sizes'])) {
-                self::assertMatchesRegularExpression('/^\(min-width: [\d.]+rem\) \d+vw, 100vw$/', $manifest['sizes'], basename($file));
+                $this->assertWellFormedSizes($manifest['sizes'], basename($file));
             }
             if (isset($manifest['stacked'])) {
                 self::assertIsBool($manifest['stacked'], basename($file));

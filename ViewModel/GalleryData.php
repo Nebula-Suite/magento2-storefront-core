@@ -49,6 +49,10 @@ class GalleryData implements ArgumentInterface
     private const ROLE_LARGE = 'product_page_image_large';
     private const ROLE_SHOWCASE_MAIN = 'product_page_image_showcase';
     private const ROLE_SHOWCASE_LARGE = 'product_page_image_showcase_large';
+    private const ROLE_COMPACT = 'product_page_image_compact';
+    private const ROLE_MID = 'product_page_image_mid';
+    private const ROLE_SHOWCASE_COMPACT = 'product_page_image_showcase_compact';
+    private const ROLE_SHOWCASE_MID = 'product_page_image_showcase_mid';
     private const SPIN_LABEL_PREFIX = '360:';
     private const FOCUS_LABEL_PREFIX = 'focus:';
 
@@ -62,12 +66,14 @@ class GalleryData implements ArgumentInterface
      * video support landed — invisible to PHPStan, and the two video keys with it. A test reading
      * `$images[0]['media_type']` was the first thing to ask.
      *
-     * @return array<int,array{main:string,large:string,full:string,thumb:string,width:int,height:int,large_width:int,thumb_width:int,thumb_height:int,caption:string,media_type:string,video_url?:string,provider?:string,video_title?:string,spin?:bool,focus?:string}>
+     * @return array<int,array{main:string,large:string,srcset:string,full:string,thumb:string,width:int,height:int,large_width:int,thumb_width:int,thumb_height:int,caption:string,media_type:string,video_url?:string,provider?:string,video_title?:string,spin?:bool,focus?:string}>
      */
     public function forProduct(ProductInterface $product, bool $unframed = false): array
     {
         $roleMain = $unframed ? self::ROLE_SHOWCASE_MAIN : self::ROLE_MAIN;
         $roleLarge = $unframed ? self::ROLE_SHOWCASE_LARGE : self::ROLE_LARGE;
+        $roleCompact = $unframed ? self::ROLE_SHOWCASE_COMPACT : self::ROLE_COMPACT;
+        $roleMid = $unframed ? self::ROLE_SHOWCASE_MID : self::ROLE_MID;
         $gallery = $product->getMediaGalleryImages();
         if (!$gallery) {
             return [];
@@ -87,6 +93,7 @@ class GalleryData implements ArgumentInterface
             $entry = [
                 'main' => $this->url($product, $roleMain, $file),
                 'large' => $this->url($product, $roleLarge, $file),
+                'srcset' => $this->srcset($product, $file, [$roleCompact, $roleMid, $roleLarge]),
                 // Original, full-resolution URL for the lightbox; the media-gallery
                 // item's `url` is the un-resized source, so no extra image is
                 // generated. Falls back to the medium `main` if it is ever absent.
@@ -208,6 +215,28 @@ class GalleryData implements ArgumentInterface
         $image = $this->imageHelper->init($product, $imageId);
 
         return [$widthKey => (int) $image->getWidth(), $heightKey => (int) $image->getHeight()];
+    }
+
+    /**
+     * A srcset of the given roles, each at its configured width, so a 2x screen on a narrow
+     * stage gets the nearest step instead of the largest file.
+     *
+     * @param ProductInterface $product
+     * @param string|null $file
+     * @param string[] $roles view.xml image ids, smallest first
+     * @return string
+     */
+    private function srcset(ProductInterface $product, ?string $file, array $roles): string
+    {
+        $candidates = [];
+        foreach ($roles as $role) {
+            $width = $this->size($product, $role, 'w', 'h')['w'];
+            if ($width > 0) {
+                $candidates[] = $this->url($product, $role, $file) . ' ' . $width . 'w';
+            }
+        }
+
+        return implode(', ', $candidates);
     }
 
     private function url(ProductInterface $product, string $imageId, ?string $file): string

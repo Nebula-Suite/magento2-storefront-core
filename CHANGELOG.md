@@ -11,6 +11,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ### Fixed
 
+- **PDP gallery images no longer jump from 700 to 1400 px.** The stage image's srcset was `product_page_image_medium` (700) and `_large` (1400), so a 2x screen on a 390 px stage (780 px needed) took the 1400 file, 309 KiB more than needed across a gallery. `GalleryData` now returns a `srcset` of `product_page_image_compact` (400), `_mid` (800) and `_large` (1400), with `showcase_` twins for the showcase layout. The `main`, `large` and `large_width` keys stay. The theme's default `sizes` was `(min-width: 64rem) 40vw, 100vw`, which claimed about 540 px for a stage that is 390 px wide from 72rem up; each gallery layout manifest (`rail`, `thumbs-below`, `slider`) now carries its own `sizes`, measured per layout, and the template default is the widest layout. Thumbs below and the slider are 520 to 584 px wide from 72rem, the rail stage up to 488 px.
+
 - **Sharp bundle card pictures on Retina screens.** `BundleData::cards()` gives each card an `image2x` next to `image`, from the theme image ids `bundle_option_card` (280) and `bundle_option_card_large` (560). The card used `product_thumbnail_image` (75 px) for a picture shown at up to about 225 CSS px, so a Retina screen upscaled it about 6 times.
 
 
