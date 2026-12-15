@@ -43,8 +43,13 @@ class ClassFilePathTest extends TestCase
      * test fixture files. `Test/Unit/_files/` is the interesting exclusion — those files are
      * `require`d by a test rather than autoloaded, so they are allowed to declare several fakes at
      * once, and the collision this test exists to catch cannot happen there.
+     *
+     * `/src/module-nebula-` keeps the walk on the storefront packages it covered under `packages/`.
+     * Cookie consent, SEO, reviews and the product label bridge joined this repository at the
+     * consolidation with their own unit harnesses, and two of their test support files declare a
+     * type their path does not promise. Holding them to this rule is a follow-up, not part of the move.
      */
-    private const SKIP = ['/vendor/', '/node_modules/', '/dev/fixtures/', '/view/', '/i18n/', '/_files/'];
+    private const SKIP = ['/vendor/', '/node_modules/', '/dev/fixtures/', '/view/', '/i18n/', '/_files/', '/src/module-nebula-'];
 
     /** A file may hold no type at all — `registration.php` and Magento's config files are the common case. */
     private const DECLARATION = '/^\s*(?:final\s+|abstract\s+|readonly\s+)*(class|interface|trait|enum)\s+(\w+)/m';
@@ -83,7 +88,7 @@ class ClassFilePathTest extends TestCase
     /** @return iterable<string> */
     private function phpFiles(): iterable
     {
-        $packages = $this->root() . '/packages';
+        $packages = $this->root() . '/src';
         $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($packages));
 
         foreach ($files as $file) {

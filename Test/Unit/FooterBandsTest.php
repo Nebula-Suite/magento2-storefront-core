@@ -71,7 +71,7 @@ final class FooterBandsTest extends TestCase
     /**
      * A manifest as the package ships it.
      *
-     * @param string $path Path under packages/
+     * @param string $path Path under src/
      * @return array<string, mixed>
      */
     private function shippedManifest(string $path): array

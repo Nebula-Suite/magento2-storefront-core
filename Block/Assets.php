@@ -95,7 +95,7 @@ class Assets extends Template
                 $this->_logger->warning(sprintf(
                     "Nebula Storefront: Vite entry '%s' did not resolve to a built asset — no <script> emitted. "
                     . 'Check the entry name against web/dist/.vite/manifest.json, or build the theme '
-                    . '(`npm run build` in packages/magento2-theme-storefront/web).',
+                    . '(`npm run build` in src/magento2-theme-storefront/web).',
                     $entry
                 ));
             }

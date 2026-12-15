@@ -10,7 +10,7 @@
  * `Navigation` type-hints the category collection factory, which is why it is here.
  *
  * DELIBERATELY A SECOND COPY of the same shape as
- * `packages/magento2-checkout/Test/Unit/_files/generated-code.php`, rather than a require across
+ * `src/magento2-checkout/Test/Unit/_files/generated-code.php`, rather than a require across
  * packages. magento2-checkout is standalone by design — no Siteation dependency, in either
  * direction, and a CI job enforces it — so a test in nft-core reaching into its files would make
  * the checkout package a test-time dependency of this one. The duplication is four lines; the
