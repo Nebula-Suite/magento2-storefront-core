@@ -20,6 +20,9 @@
     <type name="Magento\Framework\App\PageCache\Kernel">
         <plugin name="nft_bfcache_mark_cache_hit" type="Nebula\StorefrontCore\Plugin\PageCache\MarkCacheHit"/>
     </type>
+    <type name="Magento\PageCache\Model\PageCacheTagsPreprocessorComposite">
+        <plugin name="nft_ensure_page_tag" type="Nebula\StorefrontCore\Plugin\PageCache\EnsurePageTag"/>
+    </type>
     <type name="Magento\Framework\View\Result\Page">
         <plugin name="nebula_storefront_noindex_not_found" type="Nebula\StorefrontCore\Plugin\Result\NoindexNotFound"/>
     </type>
