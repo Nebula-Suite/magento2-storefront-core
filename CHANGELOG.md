@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Added
+
+- **Styles for the content blocks.** Row, grid, column, heading, text, button, image, divider, gap and video are styled. On a row or column with its own text colour the buttons, quotes, small text, code, accent phrase, divider and focus ring follow that colour, so they stay readable. A column on the page surface inside such a row keeps the page colours, its filled buttons included. A filled button on a row or column of its own colour swaps its two colours, so it stays visible. That also works through a transparent column. In a column with any other colour that is not a theme token, a tint for example, the button keeps its colours and gets a border in its text colour.
+
 ### Fixed
 
 - **Logo, menu, card label and search images carry width and height.** A new `MediaImageSize` model reads the size of a media file.

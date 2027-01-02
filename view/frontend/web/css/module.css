@@ -267,3 +267,369 @@
     }
 }
 }
+
+/*
+ * CMS blocks of the light editor: row, grid, column, heading, text, button, image, divider, gap,
+ * video, block, widget and variable. The templates also emit utilities, which the theme bundle
+ * compiles and which win over these rules because they sit in a later layer.
+ */
+@layer components {
+.nebula-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.nebula-columns {
+    display: grid;
+}
+
+/* --grid-max-cols and --_gap come inline from the editor's column count and gap. */
+.nebula-columns-fluid {
+    --_cols: var(--grid-max-cols, 4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--grid-card-min, 12.5rem), (100% - (var(--_cols) - 1) * var(--_gap, 1rem)) / var(--_cols))), 1fr));
+}
+
+@media (width < 48rem) {
+    .nebula-columns-narrow {
+        grid-template-columns: repeat(var(--grid-narrow-cols), minmax(0, 1fr));
+    }
+
+    .nebula-columns-narrow > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+.nebula-column {
+    min-inline-size: 0;
+}
+
+/* No size utility is emitted, so the level sets the size. :where() keeps an author's class stronger. */
+.nebula-heading {
+    color: var(--color-fg);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.nebula-heading:where(h1) {
+    font-size: var(--page-title-size, 1.875rem);
+    line-height: var(--page-title-line-height, 1.25);
+    letter-spacing: var(--page-title-letter-spacing, -0.02em);
+    text-transform: var(--page-title-transform, none);
+}
+
+.nebula-heading:where(h2) {
+    font-size: var(--section-title-size, 1.5rem);
+    line-height: var(--section-title-line-height, 1.25);
+    letter-spacing: var(--section-title-letter-spacing, -0.015em);
+    text-transform: var(--section-title-transform, none);
+}
+
+.nebula-heading:where(h3) {
+    font-size: 1.25rem;
+}
+
+.nebula-heading:where(h4) {
+    font-size: 1.125rem;
+}
+
+.nebula-heading:where(h5) {
+    font-size: 1rem;
+}
+
+.nebula-heading:where(h6) {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* An inline colour on the heading is the author's; without one a brand row's on-colour must reach h6 too. */
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] .nebula-heading {
+    color: var(--color-fg);
+}
+
+.nebula-title-accent {
+    color: var(--accent-color, inherit);
+    font-family: var(--font-accent, var(--font-heading, inherit));
+    font-style: var(--accent-style, italic);
+    font-weight: var(--accent-weight, inherit);
+}
+
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] .nebula-title-accent {
+    color: inherit;
+}
+
+:root {
+    --nebula-page-fg: var(--color-fg);
+    --nebula-page-accent: var(--color-accent);
+}
+
+/* The page surface inside a coloured row or column goes with the page colours, not the text colour around it. */
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] :is(.nebula-row, .nebula-column)[style*="background-color: var(--color-surface)"]:not([style*="--color-fg:"]) {
+    --color-fg: var(--nebula-page-fg);
+    --color-accent: var(--nebula-page-accent);
+    color: var(--color-fg);
+}
+
+/* The prose styles give these the page's muted text or surface fill, unreadable on the author's background. */
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] :is(blockquote, figcaption, small, code, kbd, samp, pre) {
+    color: inherit;
+}
+
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] :is(code, kbd, samp, pre) {
+    border-color: color-mix(in oklab, currentColor 45%, transparent);
+    background: transparent;
+}
+
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] li::marker {
+    color: currentColor;
+}
+
+.nebula-heading-intro {
+    margin-block-start: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .nebula-heading-group--beside,
+    .nebula-heading-group-beside {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    .nebula-heading-group--beside .nebula-heading-intro,
+    .nebula-heading-group-beside .nebula-heading-intro {
+        max-inline-size: var(--heading-intro-width, 22rem);
+        margin-block-start: 0;
+        text-align: end;
+    }
+}
+
+.nebula-text-icon {
+    display: inline-flex;
+    margin-block-end: 0.75rem;
+}
+
+.nebula-text-icon svg {
+    display: block;
+}
+
+/* Neighbouring buttons sit side by side; an aligned one needs the full width to align in. */
+.nebula-button {
+    display: inline-flex;
+    margin-block: 0.25rem;
+}
+
+.nebula-button.text-center {
+    display: flex;
+    justify-content: center;
+}
+
+.nebula-button.text-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nebula-btn {
+    border: 1px solid transparent;
+    border-radius: var(--radius-control, 0.375rem);
+    text-decoration: none;
+}
+
+.nebula-btn--icon,
+.nebula-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.nebula-link-arrow {
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+}
+
+.nebula-btn--primary,
+.nebula-btn-primary {
+    background: var(--color-primary, #2563eb);
+    color: var(--color-on-primary, #fff);
+}
+
+.nebula-btn--primary:hover,
+.nebula-btn-primary:hover {
+    background: var(--color-primary-hover, #1d4ed8);
+    color: var(--color-on-primary, #fff);
+}
+
+.nebula-btn--secondary,
+.nebula-btn-secondary {
+    border-color: var(--color-border, #d1d5db);
+    background: var(--color-surface, #fff);
+    color: var(--color-fg, #1f2937);
+}
+
+.nebula-btn--secondary:hover,
+.nebula-btn-secondary:hover {
+    background: var(--color-bg, #f9fafb);
+    color: var(--color-fg, #1f2937);
+}
+
+.nebula-btn--highlight,
+.nebula-btn-highlight {
+    background: var(--color-tertiary, #9ca3af);
+    color: var(--color-on-tertiary, #111827);
+}
+
+.nebula-btn--highlight:hover,
+.nebula-btn-highlight:hover {
+    background: color-mix(in oklab, var(--color-tertiary, #9ca3af), white 12%);
+    color: var(--color-on-tertiary, #111827);
+}
+
+.nebula-btn--subtle,
+.nebula-btn-subtle {
+    background: color-mix(in oklab, var(--color-fg, #111827) 6%, transparent);
+    color: var(--color-fg, #111827);
+}
+
+.nebula-btn--subtle:hover,
+.nebula-btn-subtle:hover {
+    background: color-mix(in oklab, var(--color-fg, #111827) 12%, transparent);
+    color: var(--color-fg, #111827);
+}
+
+.nebula-btn--link,
+.nebula-btn-link {
+    color: var(--color-accent, #2563eb);
+    text-decoration: underline;
+}
+
+.nebula-btn--link:hover,
+.nebula-btn-link:hover {
+    text-decoration: none;
+}
+
+.nebula-btn:focus-visible,
+.nebula-btn--link:focus-visible,
+.nebula-btn-link:focus-visible {
+    outline: 2px solid var(--ring-focus, currentColor);
+    outline-offset: 2px;
+}
+
+/* A row or column with its own text colour rebinds --color-fg, which a surface button would lose. */
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] :is(.nebula-btn--secondary, .nebula-btn-secondary, .nebula-btn--subtle, .nebula-btn-subtle) {
+    border-color: currentColor;
+    background: transparent;
+}
+
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] :is(.nebula-btn--secondary, .nebula-btn-secondary, .nebula-btn--subtle, .nebula-btn-subtle):hover {
+    text-decoration: underline;
+}
+
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] .nebula-btn--subtle:not(:hover),
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] .nebula-btn-subtle:not(:hover) {
+    border-color: color-mix(in oklab, currentColor 45%, transparent);
+}
+
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] :is(.nebula-btn, .nebula-btn--link, .nebula-btn-link):focus-visible {
+    outline-color: var(--color-fg);
+}
+
+/* A filled button on a row or column of its own colour would disappear, so it swaps the pair, unless another background lies in between. A transparent one does not count. */
+:is(.nebula-row, .nebula-column)[style*="background-color: var(--color-primary)"] :is(.nebula-btn--primary, .nebula-btn-primary):not(:where(:is(.nebula-row, .nebula-column)[style*="background-color: var(--color-primary)"] :is(.nebula-row, .nebula-column)[style*="background-color:"]:not([style*="background-color: var(--color-primary)"], [style*="background-color: transparent"]) *)) {
+    background: var(--color-on-primary, #fff);
+    color: var(--color-primary, #2563eb);
+}
+
+:is(.nebula-row, .nebula-column)[style*="background-color: var(--color-tertiary)"] :is(.nebula-btn--highlight, .nebula-btn-highlight):not(:where(:is(.nebula-row, .nebula-column)[style*="background-color: var(--color-tertiary)"] :is(.nebula-row, .nebula-column)[style*="background-color:"]:not([style*="background-color: var(--color-tertiary)"], [style*="background-color: transparent"]) *)) {
+    background: var(--color-on-tertiary, #111827);
+    color: var(--color-tertiary, #9ca3af);
+}
+
+/* CSS cannot tell a tint from a solid colour, and through a tint the button's own colour shows, so there the border keeps its shape visible. Token colours are solid. */
+:is(.nebula-row, .nebula-column)[style*="background-color: var(--color-primary)"] :is(.nebula-row, .nebula-column)[style*="background-color:"]:not([style*="background-color: var("], [style*="background-color: transparent"]) :is(.nebula-btn--primary, .nebula-btn-primary) {
+    border-color: var(--color-on-primary, #fff);
+}
+
+:is(.nebula-row, .nebula-column)[style*="background-color: var(--color-tertiary)"] :is(.nebula-row, .nebula-column)[style*="background-color:"]:not([style*="background-color: var("], [style*="background-color: transparent"]) :is(.nebula-btn--highlight, .nebula-btn-highlight) {
+    border-color: var(--color-on-tertiary, #111827);
+}
+
+.nebula-image-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+
+/* The prose styles round the image; the overlay above it has to follow. */
+.cms-content .nebula-image-frame {
+    border-radius: var(--radius-surface, 0.5rem);
+}
+
+/* A mosaic tile has a fixed height, which an image inside a column only fills through its wrapper. */
+.nebula-columns.auto-rows-\[13rem\] > .nebula-column > .nebula-image:only-child {
+    block-size: 100%;
+}
+
+.nebula-image-img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+
+.nebula-image-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+/* Editor preview only, like the .nebula-cms-placeholder rules below. */
+.nebula-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 8rem;
+    padding: 1.5rem 1rem;
+    border: 2px dashed var(--color-border, #d6d3d1);
+    border-radius: var(--radius-control, 0.5rem);
+    background: var(--color-surface, #f5f5f4);
+    color: var(--color-muted, #57534e);
+    text-align: center;
+}
+
+.nebula-image-placeholder-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.nebula-divider {
+    display: block;
+    inline-size: 100%;
+    border-color: var(--color-border, #d1d5db);
+}
+
+:is(.nebula-row, .nebula-column)[style*="--color-fg:"] .nebula-divider {
+    border-color: currentColor;
+}
+
+.nebula-spacer,
+.nebula-video {
+    display: block;
+    inline-size: 100%;
+}
+
+.nebula-cms-placeholder {
+    border-color: var(--color-border, #d1d5db);
+    color: var(--color-muted, #6b7280);
+}
+
+.nebula-cms-placeholder--warn,
+.nebula-cms-placeholder-warn {
+    border-color: var(--color-warning, #f59e0b);
+    background-color: color-mix(in oklab, var(--color-warning, #f59e0b) 12%, var(--color-surface, #fff));
+    color: var(--color-fg, #1f2937);
+}
+}
