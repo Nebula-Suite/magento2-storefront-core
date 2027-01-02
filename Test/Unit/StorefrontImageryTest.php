@@ -25,6 +25,7 @@ use Magento\Theme\ViewModel\Block\Html\Header\LogoSizeResolver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Nebula\StorefrontCore\ViewModel\CategoryBanner;
+use Nebula\StorefrontCore\Model\MediaImageSize;
 use Nebula\StorefrontCore\ViewModel\Logo;
 use Nebula\StorefrontCore\Model\QtyLeft;
 use Nebula\StorefrontCore\ViewModel\SwatchData;
@@ -245,6 +246,7 @@ final class StorefrontImageryTest extends TestCase
             $this->filesystem($filesystemError),
             $pathResolver,
             $sizeResolver,
+            new MediaImageSize($this->filesystem($filesystemError), $this->storeManager(error: $storeError)),
             $this->objectManager($optimiser, $optimiser === null ? new \RuntimeException('absent') : null)
         );
     }

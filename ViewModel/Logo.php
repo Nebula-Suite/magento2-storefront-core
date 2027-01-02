@@ -16,6 +16,7 @@ use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Theme\ViewModel\Block\Html\Header\LogoPathResolver;
 use Magento\Theme\ViewModel\Block\Html\Header\LogoSizeResolver;
+use Nebula\StorefrontCore\Model\MediaImageSize;
 
 /**
  * Single source of truth for the store logo across the Nebula Storefront shell (header and
@@ -56,6 +57,7 @@ class Logo implements ArgumentInterface
         private readonly Filesystem $filesystem,
         private readonly LogoPathResolver $logoPathResolver,
         private readonly LogoSizeResolver $logoSizeResolver,
+        private readonly MediaImageSize $imageSize,
         private readonly ObjectManagerInterface $objectManager
     ) {
     }
@@ -98,6 +100,20 @@ class Logo implements ArgumentInterface
     public function height(): ?int
     {
         return $this->logoSizeResolver->getHeight();
+    }
+
+    /**
+     * The `<img>` size of a logo: the configured one, else the file's own.
+     *
+     * @param string $url
+     * @return array{width: int, height: int}|null
+     */
+    public function imageSize(string $url): ?array
+    {
+        $width = $this->width();
+        $height = $this->height();
+
+        return $width && $height ? ['width' => $width, 'height' => $height] : $this->imageSize->of($url);
     }
 
     /** Configured store name (general/store_information/name), or '' if unset. */

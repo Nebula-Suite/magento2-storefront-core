@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Logo, menu, card label and search images carry width and height.** A new `MediaImageSize` model reads the size of a media file.
+
 ## [1.3.0] - 2026-12-13
 
 ### Changed

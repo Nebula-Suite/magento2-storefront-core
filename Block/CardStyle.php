@@ -8,6 +8,7 @@ use Magento\Catalog\Model\Product;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use Nebula\StorefrontCore\Model\Card\CardLabels;
+use Nebula\StorefrontCore\Model\MediaImageSize;
 use Nebula\StorefrontCore\Model\Product\NotSalableReasons;
 use Nebula\StorefrontCore\Model\Variant\Registry;
 use Nebula\StorefrontCore\ViewModel\CardFields;
@@ -32,6 +33,9 @@ use Nebula\StorefrontCore\ViewModel\ThemeConfig;
  */
 class CardStyle extends Template
 {
+    /** The 1.5rem height cap of a label image in the theme's card.css, in pixels. */
+    private const LABEL_IMAGE_HEIGHT = 24;
+
     private const TYPE = 'card';
 
     /**
@@ -44,6 +48,7 @@ class CardStyle extends Template
         private readonly CardFields $cardFields,
         private readonly CardLabels $cardLabels,
         private readonly NotSalableReasons $notSalableReasons,
+        private readonly MediaImageSize $imageSize,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -90,7 +95,22 @@ class CardStyle extends Template
      */
     public function labels(Product $product): array
     {
-        return $this->cardLabels->forProduct($product);
+        return array_map(
+            fn (array $corner): array => array_map($this->withImageSize(...), $corner),
+            $this->cardLabels->forProduct($product)
+        );
+    }
+
+    /**
+     * @param array{text: string, position: string, priority: int, class: string, image: string} $label
+     * @return array{text: string, position: string, priority: int, class: string, image: string, width?: int,
+     *     height?: int}
+     */
+    private function withImageSize(array $label): array
+    {
+        $image = $label['image'];
+
+        return $image === '' ? $label : $label + ($this->imageSize->of($image, self::LABEL_IMAGE_HEIGHT) ?? []);
     }
 
     /**

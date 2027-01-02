@@ -6,6 +6,7 @@ namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
+use Nebula\StorefrontCore\Model\MediaImageSize;
 
 /**
  * Markup for one menu node, shared by every menu variant (partials/menu-bar.phtml and
@@ -18,7 +19,8 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 class MenuEntry implements ArgumentInterface
 {
     public function __construct(
-        private readonly Escaper $escaper
+        private readonly Escaper $escaper,
+        private readonly MediaImageSize $imageSize
     ) {
     }
 
@@ -178,7 +180,10 @@ class MenuEntry implements ArgumentInterface
      */
     private function image(string $src, string $class): string
     {
-        return '<img class="' . $class . '" src="' . $this->escaper->escapeUrl($src)
-            . '" alt="" loading="lazy" decoding="async">';
+        $size = $this->imageSize->of($src);
+
+        return '<img class="' . $class . '" src="' . $this->escaper->escapeUrl($src) . '" alt=""'
+            . ($size ? ' width="' . $size['width'] . '" height="' . $size['height'] . '"' : '')
+            . ' loading="lazy" decoding="async">';
     }
 }

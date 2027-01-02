@@ -67,10 +67,13 @@ class ProductSuggestions
 
         $items = [];
         foreach ($collection as $product) {
+            $image = $this->imageFactory->create($product, self::IMAGE_ID);
             $items[] = [
                 'name' => (string) $product->getName(),
                 'url' => (string) $product->getProductUrl(),
-                'image' => (string) $this->imageFactory->create($product, self::IMAGE_ID)->getImageUrl(),
+                'image' => (string) $image->getImageUrl(),
+                'image_width' => (int) $image->getWidth(),
+                'image_height' => (int) $image->getHeight(),
                 'price' => $this->formatPrice($product),
             ];
         }

@@ -19,5 +19,5 @@ $width = (int)($media['width'] ?? 0);
 $height = (int)($media['height'] ?? 0);
 ?>
 <img class="c-media" src="<?= $escaper->escapeUrl($src) ?>" alt="<?= $escaper->escapeHtmlAttr((string)($media['alt'] ?? '')) ?>"
-     loading="lazy" decoding="async"<?php if ($width > 0 && $height > 0) :
-?> width="<?= $width ?>" height="<?= $height ?>"<?php endif; ?>/>
+     loading="lazy" decoding="async"
+     width="<?= $width > 0 && $height > 0 ? $width : 400 ?>" height="<?= $width > 0 && $height > 0 ? $height : 300 ?>"/>
